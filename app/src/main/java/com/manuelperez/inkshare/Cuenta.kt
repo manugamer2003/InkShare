@@ -69,6 +69,18 @@ class Cuenta : AppCompatActivity() {
                 if (!isDestroyed && !isFinishing && dialog.isShowing) dialog.setMessage(message)
             }
         }
+        findViewById<Button>(R.id.adminCatalogs).apply {
+            visibility = if (CatalogUpdates.isAdmin()) View.VISIBLE else View.GONE
+            setOnClickListener { startActivity(Intent(this@Cuenta, CatalogAdmin::class.java)) }
+        }
+        findViewById<Button>(R.id.updateCatalogs).setOnClickListener {
+            lifecycleScope.launch {
+                val button = findViewById<Button>(R.id.updateCatalogs)
+                button.isEnabled = false
+                try { findViewById<TextView>(R.id.catalogStatus).text = CatalogUpdates.refresh(applicationContext, true) }
+                finally { button.isEnabled = true }
+            }
+        }
         val collectionUid = Session.uid()
         lifecycleScope.launch {
             CollectionSync.account(collectionUid).load()

@@ -35,7 +35,7 @@ class CollectionViewModel(app: Application, state: SavedStateHandle) : AndroidVi
             busy.value = true
             try {
                 cards.value = withContext(Dispatchers.IO) {
-                    app.assets.open("allCardsLorcana.json").bufferedReader().use { CardCatalog.parse(it.readText()) }
+                    CardCatalog.parse(CatalogUpdates.read(app, CatalogPackage.CARDS))
                 }
                 message.value = "${cards.value!!.size} cartas · nombres en inglés"
                 if (!readOnly || viewing) startListening()

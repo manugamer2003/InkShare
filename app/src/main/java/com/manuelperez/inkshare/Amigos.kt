@@ -55,7 +55,7 @@ class Amigos : AppCompatActivity() {
                 }
                 val friend = model.friends.value.orEmpty().getOrNull(position) ?: return@setOnItemClickListener
                 AlertDialog.Builder(this@Amigos).setTitle("@${friend.username}")
-                    .setItems(arrayOf("Ver colección", "Ver Wishlist", "Eliminar amigo")) { _, option ->
+                    .setItems(arrayOf("Ver colección", "Ver Wishlist", "Ver cartas a la venta", "Eliminar amigo")) { _, option ->
                         if (option == 0) {
                             startActivity(android.content.Intent(this@Amigos, Coleccion::class.java)
                                 .putExtra("collectionOwnerUid", friend.uid)
@@ -63,6 +63,9 @@ class Amigos : AppCompatActivity() {
                         } else if (option == 1) {
                             startActivity(android.content.Intent(this@Amigos, Wishlist::class.java)
                                 .putExtra("wishlistOwnerUid", friend.uid).putExtra("wishlistOwnerName", friend.username))
+                        } else if (option == 2) {
+                            startActivity(android.content.Intent(this@Amigos, Sales::class.java)
+                                .putExtra("salesOwnerUid", friend.uid).putExtra("salesOwnerName", friend.username))
                         } else {
                             AlertDialog.Builder(this@Amigos).setTitle("Eliminar a @${friend.username}")
                                 .setMessage("Dejaréis de poder consultar vuestras colecciones compartidas. ¿Eliminar amigo?")

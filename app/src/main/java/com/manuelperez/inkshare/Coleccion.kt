@@ -17,6 +17,7 @@ import coil.load
 class Coleccion : AppCompatActivity() {
     private val model: CollectionViewModel by viewModels()
     private val loans: LoansViewModel by viewModels()
+    private val activeDecks: ActiveDecks by viewModels()
     private lateinit var adapter: CardsAdapter
     private var filters = CardFilters()
     private var filtersExpanded = false
@@ -42,7 +43,8 @@ class Coleccion : AppCompatActivity() {
         filters = CardFilters(
             savedInstanceState?.getStringArrayList("filterColors")?.toSet().orEmpty(),
             savedInstanceState?.getStringArrayList("filterSets")?.toSet().orEmpty(),
-            savedInstanceState?.getStringArrayList("filterTypes")?.toSet().orEmpty()
+            savedInstanceState?.getStringArrayList("filterTypes")?.toSet().orEmpty(),
+            savedInstanceState?.getStringArrayList("filterRarities")?.toSet().orEmpty()
         )
         filtersExpanded = savedInstanceState?.getBoolean("filtersExpanded") ?: false
         adapter = CardsAdapter()
@@ -72,7 +74,12 @@ class Coleccion : AppCompatActivity() {
         }
         model.cards.observe(this) { buildFilterOptions(); refresh() }
         model.counts.observe(this) { refresh() }
-        if (!model.readOnly) loans.lentCounts.observe(this) { refresh() }
+        if (!model.readOnly) {
+            loans.lentCounts.observe(this) { refresh() }
+            activeDecks.start()
+            activeDecks.usage.observe(this) { refresh() }
+            activeDecks.status.observe(this) { refresh() }
+        }
         model.message.observe(this) { findViewById<TextView>(R.id.status).text = it }
         model.syncStatus.observe(this) { findViewById<TextView>(R.id.syncStatus).text = it }
         model.busy.observe(this) { busy ->
@@ -105,6 +112,7 @@ class Coleccion : AppCompatActivity() {
         outState.putStringArrayList("filterColors", ArrayList(filters.colors))
         outState.putStringArrayList("filterSets", ArrayList(filters.sets))
         outState.putStringArrayList("filterTypes", ArrayList(filters.types))
+        outState.putStringArrayList("filterRarities", ArrayList(filters.rarities))
         outState.putBoolean("filtersExpanded", filtersExpanded)
         super.onSaveInstanceState(outState)
     }
@@ -154,6 +162,9 @@ class Coleccion : AppCompatActivity() {
         group("Tipos de carta", cards.map { it.type }.distinct().sorted().map { it to (typeLabels[it] ?: it) }, filters.types) {
             filters = filters.copy(types = it)
         }
+        group("Rarezas", CardRarity.options(cards), filters.rarities) {
+            filters = filters.copy(rarities = it)
+        }
         updateFilterHeader()
     }
     private fun refresh() {
@@ -180,8 +191,18 @@ class Coleccion : AppCompatActivity() {
         val content = layoutInflater.inflate(R.layout.dialog_card_preview, null)
         val picture = content.findViewById<ImageView>(R.id.largeCardImage)
         val loading = content.findViewById<TextView>(R.id.largeCardStatus)
-        content.findViewById<TextView>(R.id.largeCardDetails).text =
-            "${card.identifier} · ${card.setName}\nPellizca para ampliar · Doble toque para acercar\nNormal: ${model.count(card, false)} · Foil: ${model.count(card, true)}"
+        val details = content.findViewById<TextView>(R.id.largeCardDetails)
+        fun updateDetails() {
+            details.text = "${card.identifier} · ${card.setName}\nPellizca para ampliar · Doble toque para acercar\nNormal: ${model.count(card, false)} · Foil: ${model.count(card, true)}" +
+                if (model.readOnly) "" else "\n" + deckUsageText(card.id, true)
+        }
+        val usageObserver = androidx.lifecycle.Observer<Map<Int, List<CardDeckUsage>>> { updateDetails() }
+        val statusObserver = androidx.lifecycle.Observer<String> { updateDetails() }
+        updateDetails()
+        if (!model.readOnly) {
+            activeDecks.usage.observe(this, usageObserver)
+            activeDecks.status.observe(this, statusObserver)
+        }
         picture.contentDescription = "${card.name}, ${card.identifier}"
         // Bound the scroll area to the current window, including split-screen devices.
         val root = findViewById<View>(R.id.main)
@@ -208,7 +229,18 @@ class Coleccion : AppCompatActivity() {
                 onError = { _, _ -> loading.text = "No se pudo cargar la imagen. Comprueba tu conexión y vuelve a abrir la carta." }
             )
         }
-        dialog.setOnDismissListener { request.dispose() }
+        dialog.setOnDismissListener {
+            request.dispose()
+            activeDecks.usage.removeObserver(usageObserver)
+            activeDecks.status.removeObserver(statusObserver)
+        }
+    }
+    private fun deckUsageText(cardId: Int, detailed: Boolean = false): String {
+        val entries = activeDecks.usage.value?.get(cardId).orEmpty()
+        val total = entries.sumOf { it.quantity.toLong() }
+        val summary = "En mazos activos: $total" + if (detailed && entries.isNotEmpty())
+            "\n" + entries.joinToString("\n") { "${it.name}: ${it.quantity} copias" } + "\nSin distinguir normal y foil." else ""
+        return summary + activeDecks.status.value.orEmpty().takeIf { it.isNotBlank() }?.let { "\n$it" }.orEmpty()
     }
     private inner class CardsAdapter : BaseAdapter() {
         var rows: List<LorcanaCard> = emptyList()
@@ -219,7 +251,10 @@ class Coleccion : AppCompatActivity() {
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
             val row = convertView ?: LayoutInflater.from(this@Coleccion).inflate(R.layout.row_card, parent, false)
             val card = rows[position]
+            val hasPlayset = model.count(card, false).toLong() + model.count(card, true).toLong() >= 4L
+            row.setBackgroundResource(if (hasPlayset) R.drawable.ink_panel_playset else R.drawable.ink_panel)
             row.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) "Toca para ampliar la carta" else "Toca para editar · Mantén pulsado para ampliar"
+            if (hasPlayset) row.findViewById<TextView>(R.id.cardRowHint).text = "Playset completo · " + row.findViewById<TextView>(R.id.cardRowHint).text
             row.findViewById<TextView>(R.id.cardName).text = card.name
             row.findViewById<TextView>(R.id.cardIdentifier).text = card.identifier
             row.findViewById<TextView>(R.id.cardCounts).text = if (model.readOnly)
@@ -227,6 +262,7 @@ class Coleccion : AppCompatActivity() {
             else listOf(false, true).filter { if (it) card.hasFoil else card.hasNormal }.joinToString("\n") {
                 "${if (it) "Foil" else "Normal"}: ${loans.availability(card.id, it, model.count(card, it))}"
             }
+            if (!model.readOnly) row.findViewById<TextView>(R.id.cardCounts).append("\n" + deckUsageText(card.id))
             row.findViewById<ImageView>(R.id.cardImage).load(card.image) {
                 crossfade(true)
                 placeholder(R.drawable.home_collection)

@@ -6,6 +6,7 @@
         <Button android:id="@+id/reviewBatch" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="Revisar lote (0)" android:textColor="@color/white" android:backgroundTint="@null" android:visibility="gone" style="@style/InkShare.Button" android:background="@drawable/ink_button" app:backgroundTint="@null" />
     </LinearLayout>
     <CheckBox android:id="@+id/disableScanVibration" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Desactivar vibración" android:textColor="@color/white" />
+    <CheckBox android:id="@+id/disableScanSound" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="Desactivar sonido del escáner" android:textColor="@color/white" />
     <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginVertical="12dp" android:layout_weight="1">
         <androidx.camera.view.PreviewView android:id="@+id/cameraPreview" android:layout_width="match_parent" android:layout_height="match_parent" />
         <ImageView android:id="@+id/scannedCardPreview" android:layout_width="match_parent" android:layout_height="match_parent" android:background="#CC101018" android:padding="8dp" android:scaleType="fitCenter" android:visibility="gone" android:importantForAccessibility="yes" />

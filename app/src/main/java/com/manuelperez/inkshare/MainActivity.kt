@@ -1,6 +1,8 @@
 package com.manuelperez.inkshare
 
 import android.content.Intent
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 import android.os.Bundle
 import android.view.View
 import android.widget.TextView
@@ -43,7 +45,7 @@ class MainActivity : AppCompatActivity() {
     }
     override fun onSaveInstanceState(outState: Bundle) { panels?.save(outState); super.onSaveInstanceState(outState) }
     override fun onPause() { panels?.pause(); super.onPause() }
-    override fun onResume() { super.onResume(); panels?.resume() }
+    override fun onResume() { super.onResume(); panels?.resume(); lifecycleScope.launch { CatalogUpdates.refresh(applicationContext) } }
     override fun onDestroy() { panels?.destroy(); super.onDestroy() }
 }
 fun AppCompatActivity.applyInsets() {

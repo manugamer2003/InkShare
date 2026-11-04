@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { before, after, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, setDoc, getDoc, getDocs, collection, writeBatch, runTransaction, serverTimestamp, deleteDoc, onSnapshot, setLogLevel, query, where, updateDoc } from 'firebase/firestore';
+import { Bytes, doc, setDoc, getDoc, getDocs, collection, writeBatch, runTransaction, serverTimestamp, deleteDoc, onSnapshot, setLogLevel, query, where, updateDoc } from 'firebase/firestore';
 setLogLevel('silent');
 
 let env;
@@ -545,3 +545,81 @@ test('wishlist rejects invalid IDs, spoofed fields and unauthenticated access', 
   }
   await assertFails(getDocs(collection(env.unauthenticatedContext().firestore(),'users/alice/wishlist')));
 });
+
+test('catalogs: only the fixed administrator can publish, authenticated users can download', async () => {
+  const admin = google('YK1LvzUJprfmEVsk900U4DjEg2u1'), user = google('alice');
+  const meta = {schema: 1, chunks: 1, bytes: 3, sha256: 'a'.repeat(64), createdAt: serverTimestamp()};
+  await assertFails(setDoc(doc(user, 'catalogVersions/v1'), meta));
+  const batch = writeBatch(admin);
+  batch.set(doc(admin, 'catalogVersions/v1'), meta);
+  batch.set(doc(admin, 'catalogVersions/v1/chunks/0'), {data: Bytes.fromUint8Array(new Uint8Array([1,2,3]))});
+  await assertSucceeds(batch.commit());
+  await assertSucceeds(setDoc(doc(admin, 'catalogConfig/current'), {version: 'v1', previous: null, updatedAt: serverTimestamp()}));
+  await assertSucceeds(getDoc(doc(user, 'catalogConfig/current')));
+  await assertSucceeds(getDoc(doc(user, 'catalogVersions/v1/chunks/0')));
+  await assertFails(getDoc(doc(env.unauthenticatedContext().firestore(), 'catalogConfig/current')));
+  await assertFails(setDoc(doc(user, 'catalogConfig/current'), {version: 'v1', previous: null, updatedAt: serverTimestamp()}));
+  await assertFails(setDoc(doc(admin, 'catalogVersions/v1'), meta));
+  await assertFails(deleteDoc(doc(admin, 'catalogVersions/v1')));
+  await assertFails(setDoc(doc(admin, 'catalogVersions/v1/chunks/0'), {data: Bytes.fromUint8Array(new Uint8Array([9]))}));
+  await assertFails(setDoc(doc(admin, 'catalogVersions/v1/chunks/1'), {data: Bytes.fromUint8Array(new Uint8Array([9]))}));
+});
+test('catalogs: username does not grant administrator rights and invalid manifests are denied', async () => {
+  const user = google('impostor');
+  await register(user, 'impostor', 'manuugg2003');
+  await assertFails(setDoc(doc(user, 'catalogConfig/current'), {version:'v1', previous:null, updatedAt:serverTimestamp()}));
+  const admin = google('YK1LvzUJprfmEVsk900U4DjEg2u1');
+  await assertFails(setDoc(doc(admin, 'catalogConfig/current'), {version:'missing', previous:null, updatedAt:serverTimestamp()}));
+  await assertFails(setDoc(doc(admin, 'catalogVersions/v1'), {schema:1, chunks:21, bytes:3, sha256:'a'.repeat(64), createdAt:serverTimestamp()}));
+});
+test('catalogs: publication pointer supports rollback to an existing version', async () => {
+  const admin = google('YK1LvzUJprfmEVsk900U4DjEg2u1');
+  for (const version of ['v1','v2']) {
+    const b = writeBatch(admin);
+    b.set(doc(admin, `catalogVersions/${version}`), {schema:1, chunks:1, bytes:1, sha256:'b'.repeat(64), createdAt:serverTimestamp()});
+    b.set(doc(admin, `catalogVersions/${version}/chunks/0`), {data:Bytes.fromUint8Array(new Uint8Array([1]))});
+    await assertSucceeds(b.commit());
+  }
+  await assertSucceeds(setDoc(doc(admin,'catalogConfig/current'), {version:'v2', previous:'v1', updatedAt:serverTimestamp()}));
+  await assertSucceeds(setDoc(doc(admin,'catalogConfig/current'), {version:'v1', previous:'v2', updatedAt:serverTimestamp()}));
+});
+
+test('active decks: owner can synchronize the active flag, legacy decks remain valid, outsiders cannot read or change it', async () => {
+ const owner=google('alice'), other=google('bob');
+ await register(owner,'alice','alice');
+ const path=doc(owner,'users/alice/decks/test-deck');
+ const data={schemaVersion:1,name:'Activo',format:'CORE',commanderId:null,selectedInks:['Amber'],counts:{'1':4},revision:1,deleted:false,updatedAt:serverTimestamp()};
+ await assertSucceeds(setDoc(path,data));
+ await assertSucceeds(setDoc(path,{...data,active:true,revision:2}));
+ assert.equal((await getDoc(path)).data().active,true);
+ await assertFails(setDoc(path,{...data,active:'yes',revision:3}));
+ await assertFails(getDoc(doc(other,'users/alice/decks/test-deck')));
+ await assertFails(setDoc(doc(other,'users/alice/decks/test-deck'),{...data,active:false,revision:3}));
+ await assertSucceeds(setDoc(path,{...data,active:false,revision:3}));
+});
+
+test('sales is private, owner writable, and only mutual friends can view', async () => {
+  const {a,b,c}=await requestSetup();
+  const ref=doc(a,'users/alice/sales/1574');
+  await assertSucceeds(setDoc(ref,{cardId:1574,updatedAt:serverTimestamp()}));
+  await assertSucceeds(getDocs(collection(a,'users/alice/sales')));
+  await assertFails(getDocs(collection(b,'users/alice/sales')));
+  await seedLegacy(doc(a,'users/alice/friends/bob'),{uid:'bob',username:'bob',createdAt:serverTimestamp()});
+  await assertFails(getDocs(collection(b,'users/alice/sales')));
+  await seedLegacy(doc(b,'users/bob/friends/alice'),{uid:'alice',username:'alice',createdAt:serverTimestamp()});
+  await assertSucceeds(getDocs(collection(b,'users/alice/sales')));
+  await assertFails(getDocs(collection(c,'users/alice/sales')));
+  await assertFails(setDoc(doc(b,'users/alice/sales/1574'),{cardId:1574,updatedAt:serverTimestamp()}));
+  await assertFails(deleteDoc(doc(b,'users/alice/sales/1574')));
+  await assertSucceeds(deleteDoc(doc(a,'users/alice/friends/bob')));
+  await assertFails(getDocs(collection(b,'users/alice/sales')));
+  await assertSucceeds(deleteDoc(ref));
+});
+test('sales rejects invalid IDs, spoofed fields and unauthenticated access', async () => {
+  const {a}=await requestSetup();
+  for (const data of [{cardId:0,updatedAt:serverTimestamp()},{cardId:2,updatedAt:serverTimestamp()},{cardId:1,updatedAt:serverTimestamp(),uid:'bob'},{cardId:1}]) {
+    await assertFails(setDoc(doc(a,'users/alice/sales/1'),data));
+  }
+  await assertFails(getDocs(collection(env.unauthenticatedContext().firestore(),'users/alice/sales')));
+});
+

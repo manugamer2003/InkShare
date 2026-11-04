@@ -3,9 +3,9 @@ package com.manuelperez.inkshare
 import org.json.JSONObject
 import java.text.Normalizer
 
-data class LorcanaCard(val id: Int, val name: String, val number: Int, val set: String,
+data class LorcanaCard(val id: Int, val name: String, val number: Int?, val set: String,
     val identifier: String, val image: String, val hasNormal: Boolean, val hasFoil: Boolean,
-    val colors: Set<String> = emptySet(), val type: String = "", val setName: String = set, val fullImage: String = image) {
+    val colors: Set<String> = emptySet(), val type: String = "", val setName: String = set, val fullImage: String = image, val rarity: String = "") {
     val search = normalize("$name $identifier $set $setName")
 }
 fun normalize(value: String): String = Normalizer.normalize(value.lowercase(java.util.Locale.ROOT), Normalizer.Form.NFD)
@@ -20,7 +20,7 @@ object CardCatalog {
             val card = array.getJSONObject(i)
             val finishes = card.optJSONArray("foilTypes")
             val types = if (finishes == null) listOf("None", "Silver") else List(finishes.length()) { finishes.getString(it) }
-            LorcanaCard(card.getInt("id"), card.getString("fullName"), card.getInt("number"),
+            LorcanaCard(card.getInt("id"), card.getString("fullName"), if (card.isNull("number")) null else card.getInt("number"),
                 card.getString("setCode"), card.getString("fullIdentifier"),
                 card.getJSONObject("images").getString("thumbnail"), "None" in types, types.any { it != "None" },
                 card.optString("color", "").split("-").filter { it.isNotBlank() }.toSet(),
@@ -28,7 +28,7 @@ object CardCatalog {
                 sets?.optJSONObject(card.getString("setCode"))?.optString("name")
                     ?.takeIf { it.isNotBlank() } ?: card.getString("setCode"),
                 card.getJSONObject("images").optString("full").takeIf { it.isNotBlank() }
-                    ?: card.getJSONObject("images").getString("thumbnail"))
+                    ?: card.getJSONObject("images").getString("thumbnail"), card.optString("rarity", ""))
         }
     }
     // OCR suggests candidates only; reprints may have the same name/number.

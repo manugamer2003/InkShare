@@ -50,7 +50,7 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
     }
     private suspend fun merge(values: Map<String, Int>) {
         val cards = withContext(Dispatchers.IO) {
-            getApplication<Application>().assets.open("allCardsLorcana.json").bufferedReader().use { CardCatalog.parse(it.readText()) }
+            CardCatalog.parse(CatalogUpdates.read(getApplication<Application>(), CatalogPackage.CARDS))
         }
         repository.mergePrevious(values, cards) { done, total -> status.value = "Importando a Firebase: $done de $total…" }
         status.value = "Importación terminada en Firebase. Se conserva la cantidad mayor para cada carta y acabado."

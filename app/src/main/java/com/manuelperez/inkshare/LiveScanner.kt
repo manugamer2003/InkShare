@@ -87,6 +87,12 @@ class LiveScanner : AppCompatActivity() {
         vibrationToggle.setOnCheckedChangeListener { _, checked ->
             scannerPreferences.edit().putBoolean("disable_vibration", checked).apply()
         }
+        val soundToggle = findViewById<android.widget.CheckBox>(R.id.disableScanSound)
+        soundToggle.isChecked = scannerPreferences.getBoolean("disable_sound", false)
+        soundToggle.setOnCheckedChangeListener { _, checked ->
+            scannerPreferences.edit().putBoolean("disable_sound", checked).apply()
+            if (checked) scanSounds?.stop(dingStream)
+        }
         prepareScanSound()
         gate = LiveScanGate(savedInstanceState?.getBoolean("paused") ?: false)
         findViewById<Button>(R.id.closeScanner).setOnClickListener { requestExit() }
@@ -266,7 +272,7 @@ class LiveScanner : AppCompatActivity() {
         }
     }
     private fun detectionFeedback() {
-        if (dingReady) {
+        if (dingReady && !scannerPreferences.getBoolean("disable_sound", false)) {
             scanSounds?.stop(dingStream)
             dingStream = scanSounds?.play(dingId, 1f, 1f, 1, 0, 1f) ?: 0
         }
