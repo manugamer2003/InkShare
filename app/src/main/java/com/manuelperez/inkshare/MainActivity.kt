@@ -21,6 +21,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         applyInsets()
         panels = HomePanels(this, savedInstanceState)
+        if (savedInstanceState == null) AppUpdates.offer(this)
         PushNotifications.register(this)
         val noticePrefs = getSharedPreferences("push_notifications", MODE_PRIVATE)
         if (android.os.Build.VERSION.SDK_INT >= 33 &&

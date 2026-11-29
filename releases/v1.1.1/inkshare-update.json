@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "applicationId": "com.manuelperez.inkshare",
+  "versionCode": 3,
+  "versionName": "1.1.1",
+  "apkUrl": "https://github.com/manugamer2003/InkShare/releases/download/v1.1.1/InkShare-1.1.1.apk",
+  "size": 61442997,
+  "sha256": "ac0a18d878e66e1daed6259e1af5e8240596aea242aef57ba6f78ec02c5ea84d",
+  "notes": "Version de prueba para comprobar la actualizacion de InkShare desde la app conservando los datos."
+}

@@ -107,6 +107,13 @@ class Contador : AppCompatActivity() {
         }
         findViewById<Button>(R.id.newCounter).setOnClickListener { model.configuring = true; render() }
         findViewById<Button>(R.id.exitCounter).setOnClickListener { finish() }
+        findViewById<Button>(R.id.consultRules).setOnClickListener {
+            if (supportFragmentManager.findFragmentByTag("rulesAnswers") == null) {
+                val answers = androidx.lifecycle.ViewModelProvider(this)[RulesAnswersModel::class.java]
+                if (answers.entries.value.orEmpty().isEmpty()) answers.format = model.match.value?.mode?.name ?: "GENERAL"
+                RulesAnswersSheet().show(supportFragmentManager, "rulesAnswers")
+            }
+        }
         model.match.observe(this) { render() }
     }
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()

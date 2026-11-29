@@ -1,0 +1,1163 @@
+{
+  "metadata": {
+    "formatVersion": "2.4.0",
+    "generatedOn": "2026-10-10T17:54:17",
+    "language": "en"
+  },
+  "cards": [
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Scar - Finally King in your deck.",
+          "fullText": "(You can have up to 4 copies of Scar - Finally King\nin your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "During your turn, you pay 1 \u2b21 less for the first Ally character you play.",
+          "fullText": "During your turn, you pay 1 \u2b21 less for the first\nAlly character you play.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Kenneth Anderson"
+      ],
+      "artistsText": "Kenneth Anderson",
+      "associatedCardId": 2111,
+      "associatedCardName": "Scar - Finally King",
+      "color": "Steel",
+      "fullName": "Scar - \"Finally King\"",
+      "fullText": "(You can have up to 4 copies of Scar - Finally King\nin your deck.)\nDuring your turn, you pay 1 \u2b21 less for the first\nAlly character you play.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Scar - Finally King\nin your deck.)",
+        "During your turn, you pay 1 \u2b21 less for the first\nAlly character you play."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/001_03932ee89680c70a125ac0d111271a80b81dc7b6.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/001_73e8c08e6c148a5735c0eba38951381cf9902e1c.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/001_59af401a9a82333a7ef21cf84f3ca7de98cce61c.jpg"
+      },
+      "name": "Scar",
+      "number": 1,
+      "subtitle": "\"Finally King\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Ariel - Spectacular Singer in your deck.",
+          "fullText": "(You can have up to 4 copies of Ariel - Spectacular\nSinger in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever a Princess character of yours sings a song, gain lore equal to her \u25ca.",
+          "fullText": "Whenever a Princess character of yours sings a\nsong, gain lore equal to her \u25ca.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Alice Pisoni"
+      ],
+      "artistsText": "Alice Pisoni",
+      "associatedCardId": 2,
+      "associatedCardName": "Ariel - Spectacular Singer",
+      "color": "Amber",
+      "fullName": "Ariel - \"Spectacular Singer\"",
+      "fullText": "(You can have up to 4 copies of Ariel - Spectacular\nSinger in your deck.)\nWhenever a Princess character of yours sings a\nsong, gain lore equal to her \u25ca.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Ariel - Spectacular\nSinger in your deck.)",
+        "Whenever a Princess character of yours sings a\nsong, gain lore equal to her \u25ca."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/002_cb3979f1ee9aa00c90e0353fc28f97042d346ce3.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/002_2f4470f51ea534efc29020b3afe8c238ef5c12e1.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/002_fcc0c448bc9ec2e21d43b955badcc8c349f50edd.jpg"
+      },
+      "name": "Ariel",
+      "number": 2,
+      "subtitle": "\"Spectacular Singer\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Winnie the Pooh - Hunny Wizard in your deck.",
+          "fullText": "(You can have up to 4 copies of Winnie the Pooh -\nHunny Wizard in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever you play a character without an ability, you may pay 1 \u2b21 to draw a card.",
+          "fullText": "Whenever you play a character without an ability,\nyou may pay 1 \u2b21 to draw a card.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "John Loren"
+      ],
+      "artistsText": "John Loren",
+      "associatedCardId": 275,
+      "associatedCardName": "Winnie the Pooh - Hunny Wizard",
+      "color": "Amethyst",
+      "fullName": "Winnie the Pooh - \"Hunny Wizard\"",
+      "fullText": "(You can have up to 4 copies of Winnie the Pooh -\nHunny Wizard in your deck.)\nWhenever you play a character without an ability,\nyou may pay 1 \u2b21 to draw a card.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Winnie the Pooh -\nHunny Wizard in your deck.)",
+        "Whenever you play a character without an ability,\nyou may pay 1 \u2b21 to draw a card."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/003_3de93f62cb57e87949b70dd619a148a782fefc64.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/003_4a6a9a38378cec7e568533e5be1635ff4c072b23.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/003_8f24c65666a0365d1960a05c4e55e5337e59ba58.jpg"
+      },
+      "name": "Winnie the Pooh",
+      "number": 3,
+      "subtitle": "\"Hunny Wizard\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Stitch - Rock Star in your deck.",
+          "fullText": "(You can have up to 4 copies of Stitch - Rock Star in\nyour deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may play a character with cost 2 or less for free. If that character was named Lilo or Stitch, chosen character gets +1 \u25ca this turn.",
+          "fullText": "Once during your turn, you may play a character with\ncost 2 or less for free. If that character was named\nLilo or Stitch, chosen character gets +1 \u25ca this turn.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Simangaliso Sibaya"
+      ],
+      "artistsText": "Simangaliso Sibaya",
+      "associatedCardId": 23,
+      "associatedCardName": "Stitch - Rock Star",
+      "color": "Amber",
+      "fullName": "Stitch - \"Rock Star\"",
+      "fullText": "(You can have up to 4 copies of Stitch - Rock Star in\nyour deck.)\nOnce during your turn, you may play a character with\ncost 2 or less for free. If that character was named\nLilo or Stitch, chosen character gets +1 \u25ca this turn.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Stitch - Rock Star in\nyour deck.)",
+        "Once during your turn, you may play a character with\ncost 2 or less for free. If that character was named\nLilo or Stitch, chosen character gets +1 \u25ca this turn."
+      ],
+      "historicData": [
+        {
+          "abilities": [
+            {
+              "effect": "You can have up to 4 copies of Stitch - Rock Star in your deck.",
+              "fullText": "(You can have up to 4 copies of Stitch - Rock Star in\nyour deck.)",
+              "type": "static"
+            },
+            {
+              "effect": "Once during your turn, you may play a character with cost 2 or less from your hand for free. If you have a character named Stitch in play, you may play a character with cost 2 or less from your discard for free instead.",
+              "fullText": "Once during your turn, you may play a character\nwith cost 2 or less from your hand for free. If you\nhave a character named Stitch in play, you may play\na character with cost 2 or less from your discard for\nfree instead.",
+              "type": "activated"
+            }
+          ],
+          "fullText": "(You can have up to 4 copies of Stitch - Rock Star in\nyour deck.)\nOnce during your turn, you may play a character\nwith cost 2 or less from your hand for free. If you\nhave a character named Stitch in play, you may play\na character with cost 2 or less from your discard for\nfree instead.",
+          "fullTextSections": [
+            "(You can have up to 4 copies of Stitch - Rock Star in\nyour deck.)",
+            "Once during your turn, you may play a character\nwith cost 2 or less from your hand for free. If you\nhave a character named Stitch in play, you may play\na character with cost 2 or less from your discard for\nfree instead."
+          ],
+          "usedUntil": "2026-08-14"
+        }
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/004_ae6a313d4b7b3237f84cd1f91838b786248e3ed3.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/004_573961cdf4b9a3dbefdd25dfd8a23a612870b0e5.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/004_cae441449b59bff8c96d4a0f6d8e7118c209c828.jpg"
+      },
+      "name": "Stitch",
+      "number": 4,
+      "subtitle": "\"Rock Star\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Ursula - Deceiver of All in your deck.",
+          "fullText": "(You can have up to 4 copies of Ursula - Deceiver\nof All in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Your characters count as having +1 cost for singing songs. Your characters named Ursula count as having +2 cost instead.",
+          "fullText": "Your characters count as having +1 cost for\nsinging songs. Your characters named Ursula\ncount as having +2 cost instead.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Matthew Robert Davies"
+      ],
+      "artistsText": "Matthew Robert Davies",
+      "associatedCardId": 527,
+      "associatedCardName": "Ursula - Deceiver of All",
+      "color": "Emerald",
+      "fullName": "Ursula - \"Deceiver of All\"",
+      "fullText": "(You can have up to 4 copies of Ursula - Deceiver\nof All in your deck.)\nYour characters count as having +1 cost for\nsinging songs. Your characters named Ursula\ncount as having +2 cost instead.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Ursula - Deceiver\nof All in your deck.)",
+        "Your characters count as having +1 cost for\nsinging songs. Your characters named Ursula\ncount as having +2 cost instead."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/005_c3b041c68b6ef96153a01c82f7c51c0bf576abbd.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/005_f49cab196c3b842f59b79ccad5257e285c9f6138.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/005_52bfe3f62f16b46f2c0b124b59ca446eecfbfc9f.jpg"
+      },
+      "name": "Ursula",
+      "number": 5,
+      "subtitle": "\"Deceiver of All\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Mickey Mouse - Brave Little Tailor in your deck.",
+          "fullText": "(You can have up to 4 copies of Mickey Mouse -\nBrave Little Tailor in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Mickey Mouse character cards in your hand, deck, and discard gain Shift 2 \u2b21.",
+          "fullText": "Mickey Mouse character cards in your hand,\ndeck, and discard gain Shift 2 \u2b21.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Nicholas Kole"
+      ],
+      "artistsText": "Nicholas Kole",
+      "associatedCardId": 115,
+      "associatedCardName": "Mickey Mouse - Brave Little Tailor",
+      "color": "Ruby",
+      "fullName": "Mickey Mouse - \"Brave Little Tailor\"",
+      "fullText": "(You can have up to 4 copies of Mickey Mouse -\nBrave Little Tailor in your deck.)\nMickey Mouse character cards in your hand,\ndeck, and discard gain Shift 2 \u2b21.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Mickey Mouse -\nBrave Little Tailor in your deck.)",
+        "Mickey Mouse character cards in your hand,\ndeck, and discard gain Shift 2 \u2b21."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/006_26270da8c71d67300668d9368bd486460493dc67.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/006_37cdc07ac6a01230af46a60253ad507671bbe744.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/006_8f5525ac2b9278223c1b3c48b958a3ee44351380.jpg"
+      },
+      "name": "Mickey Mouse",
+      "number": 6,
+      "subtitle": "\"Brave Little Tailor\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Mufasa - Ruler of Pride Rock in your deck.",
+          "fullText": "(You can have up to 4 copies of Mufasa - Ruler of\nPride Rock in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may pay 5 \u2b21 to put the top 2 cards of your deck into your inkwell facedown and exerted.",
+          "fullText": "Once during your turn, you may pay 5 \u2b21 to put\nthe top 2 cards of your deck into your inkwell\nfacedown and exerted.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Jeanne Plounevez"
+      ],
+      "artistsText": "Jeanne Plounevez",
+      "associatedCardId": 1106,
+      "associatedCardName": "Mufasa - Ruler of Pride Rock",
+      "color": "Sapphire",
+      "fullName": "Mufasa - \"Ruler of Pride Rock\"",
+      "fullText": "(You can have up to 4 copies of Mufasa - Ruler of\nPride Rock in your deck.)\nOnce during your turn, you may pay 5 \u2b21 to put\nthe top 2 cards of your deck into your inkwell\nfacedown and exerted.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Mufasa - Ruler of\nPride Rock in your deck.)",
+        "Once during your turn, you may pay 5 \u2b21 to put\nthe top 2 cards of your deck into your inkwell\nfacedown and exerted."
+      ],
+      "historicData": [
+        {
+          "abilities": [
+            {
+              "effect": "You can have up to 4 copies of Mufasa - Ruler of Pride Rock in your deck.",
+              "fullText": "(You can have up to 4 copies of Mufasa - Ruler of\nPride Rock in your deck.)",
+              "type": "static"
+            },
+            {
+              "effect": "Once per game during your turn, you may pay 5 \u2b21 to put the top 3 cards of your deck into your inkwell facedown and exerted.",
+              "fullText": "Once per game during your turn, you may pay\n5 \u2b21 to put the top 3 cards of your deck into your\ninkwell facedown and exerted.",
+              "type": "activated"
+            }
+          ],
+          "fullText": "(You can have up to 4 copies of Mufasa - Ruler of\nPride Rock in your deck.)\nOnce per game during your turn, you may pay\n5 \u2b21 to put the top 3 cards of your deck into your\ninkwell facedown and exerted.",
+          "fullTextSections": [
+            "(You can have up to 4 copies of Mufasa - Ruler of\nPride Rock in your deck.)",
+            "Once per game during your turn, you may pay\n5 \u2b21 to put the top 3 cards of your deck into your\ninkwell facedown and exerted."
+          ],
+          "usedUntil": "2026-08-06"
+        }
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/007_3b2bec4e384c6739a6ed230a7015580454eb40f1.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/007_fa038890c73ce5770913991a67e62741ee237bdf.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/007_7a4da697898f19f00d30a4d6bb754f0c4c9dff55.jpg"
+      },
+      "name": "Mufasa",
+      "number": 7,
+      "subtitle": "\"Ruler of Pride Rock\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Nick Wilde - Wily Fox in your deck.",
+          "fullText": "(You can have up to 4 copies of Nick Wilde - Wily\nFox in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "You can have up to 4 copies of an item card named Pawpsicle in your deck.",
+          "fullText": "You can have up to 4 copies of an item card\nnamed Pawpsicle in your deck.",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may banish 4 of your items. If you do, gain 4 lore.",
+          "fullText": "Once during your turn, you may banish 4 of your\nitems. If you do, gain 4 lore.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Brian Weisz"
+      ],
+      "artistsText": "Brian Weisz",
+      "associatedCardId": 370,
+      "associatedCardName": "Nick Wilde - Wily Fox",
+      "color": "Sapphire",
+      "fullName": "Nick Wilde - \"Wily Fox\"",
+      "fullText": "(You can have up to 4 copies of Nick Wilde - Wily\nFox in your deck.)\nYou can have up to 4 copies of an item card\nnamed Pawpsicle in your deck.\nOnce during your turn, you may banish 4 of your\nitems. If you do, gain 4 lore.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Nick Wilde - Wily\nFox in your deck.)",
+        "You can have up to 4 copies of an item card\nnamed Pawpsicle in your deck.",
+        "Once during your turn, you may banish 4 of your\nitems. If you do, gain 4 lore."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/008_bf02d5810b141fa7582b0fdee72d390927cb102e.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/008_1a2ae37fa9982c436da2c82b8b93ea56b891c49a.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/008_f83ccdb06cbd7607b95932e94f91097d69ff5009.jpg"
+      },
+      "name": "Nick Wilde",
+      "number": 8,
+      "subtitle": "\"Wily Fox\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Snow White - Merry as the Morning in your deck.",
+          "fullText": "(You can have up to 4 copies of Snow White - Merry as the\nMorning in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once per game during your turn, you may reveal your hand. If you have a Snow White and 7 or more Seven Dwarfs character cards with different names among the cards in your hand, in your discard, and in play, this [Coconut] gains \"Your characters get +2 \u25ca.\"",
+          "fullText": "Once per game during your turn, you may reveal your hand.\nIf you have a Snow White and 7 or more Seven Dwarfs\ncharacter cards with different names among the cards in\nyour hand, in your discard, and in play, this [Coconut] gains\n\"Your characters get +2 \u25ca.\"",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Juan Diego Le\u00f3n"
+      ],
+      "artistsText": "Juan Diego Le\u00f3n",
+      "associatedCardId": 2752,
+      "associatedCardName": "Snow White - Merry as the Morning",
+      "color": "Amethyst",
+      "fullName": "Snow White - \"Merry as the Morning\"",
+      "fullText": "(You can have up to 4 copies of Snow White - Merry as the\nMorning in your deck.)\nOnce per game during your turn, you may reveal your hand.\nIf you have a Snow White and 7 or more Seven Dwarfs\ncharacter cards with different names among the cards in\nyour hand, in your discard, and in play, this [Coconut] gains\n\"Your characters get +2 \u25ca.\"",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Snow White - Merry as the\nMorning in your deck.)",
+        "Once per game during your turn, you may reveal your hand.\nIf you have a Snow White and 7 or more Seven Dwarfs\ncharacter cards with different names among the cards in\nyour hand, in your discard, and in play, this [Coconut] gains\n\"Your characters get +2 \u25ca.\""
+      ],
+      "historicData": [
+        {
+          "abilities": [
+            {
+              "effect": "You can have up to 4 copies of Snow White - Merry as the Morning in your deck.",
+              "fullText": "(You can have up to 4 copies of Snow White - Merry as\nthe Morning in your deck.)",
+              "type": "static"
+            },
+            {
+              "effect": "Once per game during your turn, you may reveal your hand. If you have a Snow White and 7 or more Seven Dwarfs character cards with different names among the cards in your hand, in your discard, and in play, your characters get +2 \u25ca for the rest of the game.",
+              "fullText": "Once per game during your turn, you may reveal your\nhand. If you have a Snow White and 7 or more Seven\nDwarfs character cards with different names among\nthe cards in your hand, in your discard, and in play, your\ncharacters get +2 \u25ca for the rest of the game.",
+              "type": "activated"
+            }
+          ],
+          "fullText": "(You can have up to 4 copies of Snow White - Merry as\nthe Morning in your deck.)\nOnce per game during your turn, you may reveal your\nhand. If you have a Snow White and 7 or more Seven\nDwarfs character cards with different names among\nthe cards in your hand, in your discard, and in play, your\ncharacters get +2 \u25ca for the rest of the game.",
+          "fullTextSections": [
+            "(You can have up to 4 copies of Snow White - Merry as\nthe Morning in your deck.)",
+            "Once per game during your turn, you may reveal your\nhand. If you have a Snow White and 7 or more Seven\nDwarfs character cards with different names among\nthe cards in your hand, in your discard, and in play, your\ncharacters get +2 \u25ca for the rest of the game."
+          ],
+          "usedUntil": "2026-09-25"
+        }
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/009_a1d948ecebcced3e83651a650736f92e2f028ce9.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/009_654c3a64bff9d8fbfb62a0e08faec835cb97599c.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/009_758e6f5638e8bf6a4c6d3387afc8c4454e483172.jpg"
+      },
+      "name": "Snow White",
+      "number": 9,
+      "subtitle": "\"Merry as the Morning\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Donald Duck - Fred Honeywell in your deck.",
+          "fullText": "(You can have up to 4 copies of Donald Duck -\nFred Honeywell in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "You pay 1 \u2b21 less to use Boost abilities and to play characters or locations with Boost.",
+          "fullText": "You pay 1 \u2b21 less to use Boost abilities and to play\ncharacters or locations with Boost.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Federico Maria Cugliari"
+      ],
+      "artistsText": "Federico Maria Cugliari",
+      "associatedCardId": 2556,
+      "associatedCardName": "Donald Duck - Fred Honeywell",
+      "color": "Emerald",
+      "fullName": "Donald Duck - \"Fred Honeywell\"",
+      "fullText": "(You can have up to 4 copies of Donald Duck -\nFred Honeywell in your deck.)\nYou pay 1 \u2b21 less to use Boost abilities and to play\ncharacters or locations with Boost.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Donald Duck -\nFred Honeywell in your deck.)",
+        "You pay 1 \u2b21 less to use Boost abilities and to play\ncharacters or locations with Boost."
+      ],
+      "historicData": [
+        {
+          "abilities": [
+            {
+              "effect": "You can have up to 4 copies of Donald Duck - Fred Honeywell in your deck.",
+              "fullText": "(You can have up to 4 copies of Donald Duck -\nFred Honeywell in your deck.)",
+              "type": "static"
+            },
+            {
+              "effect": "You pay 1 \u2b21 less to use Boost abilities.",
+              "fullText": "You pay 1 \u2b21 less to use Boost abilities.",
+              "type": "static"
+            }
+          ],
+          "fullText": "(You can have up to 4 copies of Donald Duck -\nFred Honeywell in your deck.)\nYou pay 1 \u2b21 less to use Boost abilities.",
+          "fullTextSections": [
+            "(You can have up to 4 copies of Donald Duck -\nFred Honeywell in your deck.)",
+            "You pay 1 \u2b21 less to use Boost abilities."
+          ],
+          "usedUntil": "2026-08-14"
+        }
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/010_523bb8d02e642fdf535db503f26b73b04a5f2f95.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/010_2f59dcc3720dbdef0e008e1c51e17d070a298b00.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/010_a51c93dcf344999192b85bbde09d2f9c2d53d6ec.jpg"
+      },
+      "name": "Donald Duck",
+      "number": 10,
+      "subtitle": "\"Fred Honeywell\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Mr. Incredible - Super Strong in your deck.",
+          "fullText": "(You can have up to 4 copies of Mr. Incredible -\nSuper Strong in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever you play a Super character, they gain Rush this turn and you may exert chosen opposing character with less \u00a4 than them.",
+          "fullText": "Whenever you play a Super character, they\ngain Rush this turn and you may exert chosen\nopposing character with less \u00a4 than them.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Hyuna Lee"
+      ],
+      "artistsText": "Hyuna Lee",
+      "associatedCardId": 2842,
+      "associatedCardName": "Mr. Incredible - Super Strong",
+      "color": "Ruby",
+      "fullName": "Mr. Incredible - \"Super Strong\"",
+      "fullText": "(You can have up to 4 copies of Mr. Incredible -\nSuper Strong in your deck.)\nWhenever you play a Super character, they\ngain Rush this turn and you may exert chosen\nopposing character with less \u00a4 than them.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Mr. Incredible -\nSuper Strong in your deck.)",
+        "Whenever you play a Super character, they\ngain Rush this turn and you may exert chosen\nopposing character with less \u00a4 than them."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/011_6e036683ec63530142a4ef043158411591e1c885.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/011_eb68273c38f312b66e54fcd284f4c57ae92dadf8.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/011_d3dc6a75a8d1492fafb4377db9f33fe98d067755.jpg"
+      },
+      "name": "Mr. Incredible",
+      "number": 11,
+      "subtitle": "\"Super Strong\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Moana - Curious Explorer in your deck.",
+          "fullText": "(You can have up to 4 copies of Moana - Curious\nExplorer in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "During your turn, if you have a Moana, Heihei, or Pua character in play, you may ink an additional card.",
+          "fullText": "During your turn, if you have a Moana, Heihei,\nor Pua character in play, you may ink an\nadditional card.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Rizal Badar"
+      ],
+      "artistsText": "Rizal Badar",
+      "associatedCardId": 2618,
+      "associatedCardName": "Moana - Curious Explorer",
+      "color": "Sapphire",
+      "fullName": "Moana - \"Curious Explorer\"",
+      "fullText": "(You can have up to 4 copies of Moana - Curious\nExplorer in your deck.)\nDuring your turn, if you have a Moana, Heihei,\nor Pua character in play, you may ink an\nadditional card.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Moana - Curious\nExplorer in your deck.)",
+        "During your turn, if you have a Moana, Heihei,\nor Pua character in play, you may ink an\nadditional card."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/012_e632b5452c8c931d5f39ac94eb57b38ecb74c3c9.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/012_42ea0e3a20508fabd4d07133463c3db8ecea482e.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/012_905c5793c512011030a727a92546fb273dca7989.jpg"
+      },
+      "name": "Moana",
+      "number": 12,
+      "subtitle": "\"Curious Explorer\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of John Silver - Greedy Treasure Seeker in your deck.",
+          "fullText": "(You can have up to 4 copies of John Silver -\nGreedy Treasure Seeker in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Each of your locations gains Resist +1 for each character there.",
+          "fullText": "Each of your locations gains Resist +1 for each\ncharacter there.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Gaku Kumatori"
+      ],
+      "artistsText": "Gaku Kumatori",
+      "associatedCardId": 612,
+      "associatedCardName": "John Silver - Greedy Treasure Seeker",
+      "color": "Steel",
+      "fullName": "John Silver - \"Greedy Treasure Seeker\"",
+      "fullText": "(You can have up to 4 copies of John Silver -\nGreedy Treasure Seeker in your deck.)\nEach of your locations gains Resist +1 for each\ncharacter there.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of John Silver -\nGreedy Treasure Seeker in your deck.)",
+        "Each of your locations gains Resist +1 for each\ncharacter there."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/013_cc7a597ca0e78da304280a77adfa72827c644b33.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/013_bd1af8902b0191ce867e7c2456f7cf5fe7bdc918.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/013_c58ce28b493db61f81d2f95e00e49659c5eb615a.jpg"
+      },
+      "name": "John Silver",
+      "number": 13,
+      "subtitle": "\"Greedy Treasure Seeker\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Robin Hood - Sneaky Sleuth in your deck.",
+          "fullText": "(You can have up to 4 copies of Robin Hood - Sneaky\nSleuth in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "At the start of your first turn, you may play an item card named Robin's Bow from your collection for free.",
+          "fullText": "At the start of your first turn, you may play an item card\nnamed Robin's Bow from your collection for free.",
+          "type": "activated"
+        },
+        {
+          "effect": "Whenever you play a character named Robin Hood, deal 1 damage to chosen opposing character or location.",
+          "fullText": "Whenever you play a character named Robin Hood, deal\n1 damage to chosen opposing character or location.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Nicholas Kole"
+      ],
+      "artistsText": "Nicholas Kole",
+      "associatedCardId": 1044,
+      "associatedCardName": "Robin Hood - Sneaky Sleuth",
+      "color": "Emerald",
+      "fullName": "Robin Hood - \"Sneaky Sleuth\"",
+      "fullText": "(You can have up to 4 copies of Robin Hood - Sneaky\nSleuth in your deck.)\nAt the start of your first turn, you may play an item card\nnamed Robin's Bow from your collection for free.\nWhenever you play a character named Robin Hood, deal\n1 damage to chosen opposing character or location.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Robin Hood - Sneaky\nSleuth in your deck.)",
+        "At the start of your first turn, you may play an item card\nnamed Robin's Bow from your collection for free.",
+        "Whenever you play a character named Robin Hood, deal\n1 damage to chosen opposing character or location."
+      ],
+      "historicData": [
+        {
+          "abilities": [
+            {
+              "effect": "You can have up to 4 copies of Robin Hood - Sneaky Sleuth in your deck.",
+              "fullText": "(You can have up to 4 copies of Robin Hood -\nSneaky Sleuth in your deck.)",
+              "type": "static"
+            },
+            {
+              "effect": "Once per game during your turn, you may deal 1 damage to each opposing character.",
+              "fullText": "Once per game during your turn, you may deal 1\ndamage to each opposing character.",
+              "type": "activated"
+            }
+          ],
+          "fullText": "(You can have up to 4 copies of Robin Hood -\nSneaky Sleuth in your deck.)\nOnce per game during your turn, you may deal 1\ndamage to each opposing character.",
+          "fullTextSections": [
+            "(You can have up to 4 copies of Robin Hood -\nSneaky Sleuth in your deck.)",
+            "Once per game during your turn, you may deal 1\ndamage to each opposing character."
+          ],
+          "usedUntil": "2026-08-06"
+        }
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/014_1c8f19aae650fad25de30fa78ea927e1fa552665.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/014_134c230ea7fe660d5b8635007ad7499db98e5a4a.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/014_4902f06f5c253244860f5ef82ba210398e23b447.jpg"
+      },
+      "name": "Robin Hood",
+      "number": 14,
+      "subtitle": "\"Sneaky Sleuth\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Tinker Bell - Giant Fairy in your deck.",
+          "fullText": "(You can have up to 4 copies of Tinker Bell - Giant\nFairy in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever one of your other abilities or actions deals damage to an opposing character, deal 1 damage to that character.",
+          "fullText": "Whenever one of your other abilities or actions\ndeals damage to an opposing character, deal 1\ndamage to that character.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Cookie"
+      ],
+      "artistsText": "Cookie",
+      "associatedCardId": 193,
+      "associatedCardName": "Tinker Bell - Giant Fairy",
+      "color": "Steel",
+      "fullName": "Tinker Bell - \"Giant Fairy\"",
+      "fullText": "(You can have up to 4 copies of Tinker Bell - Giant\nFairy in your deck.)\nWhenever one of your other abilities or actions\ndeals damage to an opposing character, deal 1\ndamage to that character.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Tinker Bell - Giant\nFairy in your deck.)",
+        "Whenever one of your other abilities or actions\ndeals damage to an opposing character, deal 1\ndamage to that character."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/015_d903bc7c93c197dc95e7d9feb5f21a69278c9b2c.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/015_0ec6ff1ceedcd6e0047f039dc2bcb2154fc05c02.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/015_ba69bd44b5aa3b97f5733fb889521f30191abd58.jpg"
+      },
+      "name": "Tinker Bell",
+      "number": 15,
+      "subtitle": "\"Giant Fairy\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Sisu - Emboldened Warrior in your deck.",
+          "fullText": "(You can have up to 4 copies of Sisu - Emboldened\nWarrior in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "All characters with more \u00a4 than each opposing character can quest the turn they're played.",
+          "fullText": "All characters with more \u00a4 than each opposing\ncharacter can quest the turn they're played.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "LadyShalirin"
+      ],
+      "artistsText": "LadyShalirin",
+      "associatedCardId": 815,
+      "associatedCardName": "Sisu - Emboldened Warrior",
+      "color": "Ruby",
+      "fullName": "Sisu - \"Emboldened Warrior\"",
+      "fullText": "(You can have up to 4 copies of Sisu - Emboldened\nWarrior in your deck.)\nAll characters with more \u00a4 than each opposing\ncharacter can quest the turn they're played.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Sisu - Emboldened\nWarrior in your deck.)",
+        "All characters with more \u00a4 than each opposing\ncharacter can quest the turn they're played."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/016_3590c03bfca3b3aae9e0cc1e60ba730525636deb.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/016_0e661acfa013cb4bf2e25829b4e61b4080f007d0.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/016_24fa03cea7178fcf604c257988583e76e9c48e83.jpg"
+      },
+      "name": "Sisu",
+      "number": 16,
+      "subtitle": "\"Emboldened Warrior\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Pocahontas - Peacekeeper in your deck.",
+          "fullText": "(You can have up to 4 copies of Pocahontas -\nPeacekeeper in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may choose a character. Until the start of your next turn, they get +1 \u25ca and can't challenge and must quest if able.",
+          "fullText": "Once during your turn, you may choose a\ncharacter. Until the start of your next turn,\nthey get +1 \u25ca and can't challenge and must\nquest if able.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Alice Pisoni"
+      ],
+      "artistsText": "Alice Pisoni",
+      "associatedCardId": 2485,
+      "associatedCardName": "Pocahontas - Peacekeeper",
+      "color": "Amber",
+      "fullName": "Pocahontas - \"Peacekeeper\"",
+      "fullText": "(You can have up to 4 copies of Pocahontas -\nPeacekeeper in your deck.)\nOnce during your turn, you may choose a\ncharacter. Until the start of your next turn,\nthey get +1 \u25ca and can't challenge and must\nquest if able.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Pocahontas -\nPeacekeeper in your deck.)",
+        "Once during your turn, you may choose a\ncharacter. Until the start of your next turn,\nthey get +1 \u25ca and can't challenge and must\nquest if able."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/017_8b2ed1ecbd6db7815cb64da396b1b45d3fe78909.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/017_3ed8598a5e8ef195e2a0e7feae5b034a73b70d05.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/017_571cf9ba7228e796a9e0752a0e533dceac11a606.jpg"
+      },
+      "name": "Poca\u00adhontas",
+      "number": 17,
+      "subtitle": "\"Peacekeeper\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Dumbo - Ninth Wonder of the Universe in your deck.",
+          "fullText": "(You can have up to 4 copies of Dumbo - Ninth\nWonder of the Universe in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "You may use the \u27f3 abilities of your characters the turn they're played.",
+          "fullText": "You may use the \u27f3 abilities of your characters\nthe turn they're played.",
+          "type": "static"
+        }
+      ],
+      "artists": [
+        "Mariana Moreno"
+      ],
+      "artistsText": "Mariana Moreno",
+      "associatedCardId": 1981,
+      "associatedCardName": "Dumbo - Ninth Wonder of the Universe",
+      "color": "Amethyst",
+      "fullName": "Dumbo - \"Ninth Wonder of the Universe\"",
+      "fullText": "(You can have up to 4 copies of Dumbo - Ninth\nWonder of the Universe in your deck.)\nYou may use the \u27f3 abilities of your characters\nthe turn they're played.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Dumbo - Ninth\nWonder of the Universe in your deck.)",
+        "You may use the \u27f3 abilities of your characters\nthe turn they're played."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/018_b7d305e04c0ae6a29c3ccc794505d49dd6cb5c51.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/018_fa5b8e53262a8fa4ae90493a086e6fb6a20066a4.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/018_b7eebf32b62d0092660ab0c6142330fa591814fe.jpg"
+      },
+      "name": "Dumbo",
+      "number": 18,
+      "subtitle": "\"Ninth Wonder of the Universe\""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Woody & Buzz Lightyear - Best Buddies in your deck.",
+          "fullText": "(You can have up to 4 copies of Woody & Buzz Lightyear\n- Best Buddies in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may pay 1 \u2b21 less for the next Toy character you play this turn. If you do and you have a character named Woody and a character named Buzz Lightyear in play, draw a card.",
+          "fullText": "Once during your turn, you may pay 1 \u2b21 less for the\nnext Toy character you play this turn. If you do and you\nhave a character named Woody and a character named\nBuzz Lightyear in play, draw a card.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Marcel Berg"
+      ],
+      "artistsText": "Marcel Berg",
+      "associatedCardId": 2999,
+      "associatedCardName": "Woody & Buzz Lightyear - Best Buddies",
+      "color": "Amber-Emerald",
+      "colors": [
+        "Amber",
+        "Emerald"
+      ],
+      "fullName": "Woody & Buzz Lightyear - Best Buddies",
+      "fullText": "(You can have up to 4 copies of Woody & Buzz Lightyear\n- Best Buddies in your deck.)\nOnce during your turn, you may pay 1 \u2b21 less for the\nnext Toy character you play this turn. If you do and you\nhave a character named Woody and a character named\nBuzz Lightyear in play, draw a card.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Woody & Buzz Lightyear\n- Best Buddies in your deck.)",
+        "Once during your turn, you may pay 1 \u2b21 less for the\nnext Toy character you play this turn. If you do and you\nhave a character named Woody and a character named\nBuzz Lightyear in play, draw a card."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/019_0ce4954c109df7ab55b427a80a18f7e9753d7b2d.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/019_5f466642423b561495e4cfb7fcb48523d19dbdc6.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/019_dfb4e8d1c5e27d9f26514bd54c842a4839c28db0.jpg"
+      },
+      "name": "Woody & Buzz Lightyear",
+      "number": 19,
+      "subtitle": "Best Buddies"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Belle & Beast - Certain as the Sun in your deck.",
+          "fullText": "(You can have up to 4 copies of Belle & Beast -\nCertain as the Sun in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever one of your characters with cost 5 or more readies, draw a card.",
+          "fullText": "Whenever one of your characters with cost 5 or\nmore readies, draw a card.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Ian MacDonald"
+      ],
+      "artistsText": "Ian MacDonald",
+      "associatedCardId": 3103,
+      "associatedCardName": "Belle & Beast - Certain as the Sun",
+      "color": "Ruby-Sapphire",
+      "colors": [
+        "Ruby",
+        "Sapphire"
+      ],
+      "fullName": "Belle & Beast - Certain as the Sun",
+      "fullText": "(You can have up to 4 copies of Belle & Beast -\nCertain as the Sun in your deck.)\nWhenever one of your characters with cost 5 or\nmore readies, draw a card.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Belle & Beast -\nCertain as the Sun in your deck.)",
+        "Whenever one of your characters with cost 5 or\nmore readies, draw a card."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/020_03fd1fe71bc58f112f2c1cf0b607f826a831c868.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/020_3898ed751ac9952bbe56c7d1ce6422c2fb5f32b3.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/020_be27cab039eec07a1a90b6c34475177a8667cccd.jpg"
+      },
+      "name": "Belle & Beast",
+      "number": 20,
+      "subtitle": "Certain as the Sun"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Peter Pan & Tinker Bell - Fast Friends in your deck.",
+          "fullText": "(You can have up to 4 copies of Peter Pan & Tinker\nBell - Fast Friends in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may give chosen character Evasive until the start of your next turn. If they already had Evasive, they get +1 \u25ca until the start of your next turn.",
+          "fullText": "Once during your turn, you may give chosen\ncharacter Evasive until the start of your next turn.\nIf they already had Evasive, they get +1 \u25ca until\nthe start of your next turn.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Alice Pisoni"
+      ],
+      "artistsText": "Alice Pisoni",
+      "associatedCardId": 3031,
+      "associatedCardName": "Peter Pan & Tinker Bell - Fast Friends",
+      "color": "Amethyst-Ruby",
+      "colors": [
+        "Amethyst",
+        "Ruby"
+      ],
+      "fullName": "Peter Pan & Tinker Bell - Fast Friends",
+      "fullText": "(You can have up to 4 copies of Peter Pan & Tinker\nBell - Fast Friends in your deck.)\nOnce during your turn, you may give chosen\ncharacter Evasive until the start of your next turn.\nIf they already had Evasive, they get +1 \u25ca until\nthe start of your next turn.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Peter Pan & Tinker\nBell - Fast Friends in your deck.)",
+        "Once during your turn, you may give chosen\ncharacter Evasive until the start of your next turn.\nIf they already had Evasive, they get +1 \u25ca until\nthe start of your next turn."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/021_1a149b57a23a7c318c1901a681560dc6ab706552.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/021_d5cfad2c548612a494c80e1066f2c60a40f35c67.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/021_89a16a6f243273c95361b94ba6f8d2db38dcf3d2.jpg"
+      },
+      "name": "Peter Pan & Tinker Bell",
+      "number": 21,
+      "subtitle": "Fast Friends"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of The Madrigal Family - Every Generation in your deck.",
+          "fullText": "(You can have up to 4 copies of The Madrigal\nFamily - Every Generation in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "During your turn, whenever you remove 1 or more damage from one of your characters, you may ready them. If you do, they can't quest or challenge for the rest of this turn.",
+          "fullText": "During your turn, whenever you remove 1 or\nmore damage from one of your characters, you\nmay ready them. If you do, they can't quest or\nchallenge for the rest of this turn.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "LadyShalirin"
+      ],
+      "artistsText": "LadyShalirin",
+      "associatedCardId": 3001,
+      "associatedCardName": "The Madrigal Family - Every Generation",
+      "color": "Amber-Sapphire",
+      "colors": [
+        "Amber",
+        "Sapphire"
+      ],
+      "fullName": "The Madrigal Family - Every Generation",
+      "fullText": "(You can have up to 4 copies of The Madrigal\nFamily - Every Generation in your deck.)\nDuring your turn, whenever you remove 1 or\nmore damage from one of your characters, you\nmay ready them. If you do, they can't quest or\nchallenge for the rest of this turn.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of The Madrigal\nFamily - Every Generation in your deck.)",
+        "During your turn, whenever you remove 1 or\nmore damage from one of your characters, you\nmay ready them. If you do, they can't quest or\nchallenge for the rest of this turn."
+      ],
+      "historicData": [
+        {
+          "abilities": [
+            {
+              "effect": "You can have up to 4 copies of The Madrigal Family - Every Generation in your deck.",
+              "fullText": "(You can have up to 4 copies of The Madrigal\nFamily - Every Generation in your deck.)",
+              "type": "static"
+            },
+            {
+              "effect": "During your turn, whenever you remove 1 or more damage from one of your characters, you may ready them. They can't quest or challenge for the rest of this turn.",
+              "fullText": "During your turn, whenever you remove 1 or more\ndamage from one of your characters, you may\nready them. They can't quest or challenge for the\nrest of this turn.",
+              "type": "triggered"
+            }
+          ],
+          "fullText": "(You can have up to 4 copies of The Madrigal\nFamily - Every Generation in your deck.)\nDuring your turn, whenever you remove 1 or more\ndamage from one of your characters, you may\nready them. They can't quest or challenge for the\nrest of this turn.",
+          "fullTextSections": [
+            "(You can have up to 4 copies of The Madrigal\nFamily - Every Generation in your deck.)",
+            "During your turn, whenever you remove 1 or more\ndamage from one of your characters, you may\nready them. They can't quest or challenge for the\nrest of this turn."
+          ],
+          "usedUntil": "2026-09-25"
+        }
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/022_d96d905eb19b5de6f42286120a66755c14e7142d.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/022_7929aa57d77626dda43743a9a144458a0256fdea.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/022_1453fbb892018a800eed94930bfe5079db0aedc9.jpg"
+      },
+      "name": "The Madrigal Family",
+      "number": 22,
+      "subtitle": "Every Generation"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Aladdin & Genie - Mischievous Pals in your deck.",
+          "fullText": "(You can have up to 4 copies of Aladdin & Genie -\nMischievous Pals in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever you draw a card during your turn, if it's the third card you drew this turn, gain 2 lore.",
+          "fullText": "Whenever you draw a card during your turn, if it's\nthe third card you drew this turn, gain 2 lore.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Natalia Trykowska"
+      ],
+      "artistsText": "Natalia Trykowska",
+      "associatedCardId": 3030,
+      "associatedCardName": "Aladdin & Genie - Mischievous Pals",
+      "color": "Amethyst-Emerald",
+      "colors": [
+        "Amethyst",
+        "Emerald"
+      ],
+      "fullName": "Aladdin & Genie - Mischievous Pals",
+      "fullText": "(You can have up to 4 copies of Aladdin & Genie -\nMischievous Pals in your deck.)\nWhenever you draw a card during your turn, if it's\nthe third card you drew this turn, gain 2 lore.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Aladdin & Genie -\nMischievous Pals in your deck.)",
+        "Whenever you draw a card during your turn, if it's\nthe third card you drew this turn, gain 2 lore."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/023_d8d88be08139f6b4da170e60b3cbde8cab8bfd8c.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/023_6878934856e62be6701fab31c56059938928fa47.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/023_e2e512f7658f4cd1aadf1f38dab116dfcd1bb9e6.jpg"
+      },
+      "name": "Aladdin & Genie",
+      "number": 23,
+      "subtitle": "Mischievous Pals"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of The Vine - Towering Stalk in your deck.",
+          "fullText": "(You can have up to 4 copies of The Vine -\nTowering Stalk in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, for each Floodborn character you have in play, you may pay 1 \u2b21 less for the next Floodborn character you play this turn.",
+          "fullText": "Once during your turn, for each Floodborn\ncharacter you have in play, you may pay 1 \u2b21\nless for the next Floodborn character you play\nthis turn.",
+          "type": "activated"
+        }
+      ],
+      "artists": [
+        "Nicholas Kole"
+      ],
+      "artistsText": "Nicholas Kole",
+      "associatedCardId": 3168,
+      "associatedCardName": "The Vine - Towering Stalk",
+      "color": "Steel",
+      "fullName": "The Vine - Towering Stalk",
+      "fullText": "(You can have up to 4 copies of The Vine -\nTowering Stalk in your deck.)\nOnce during your turn, for each Floodborn\ncharacter you have in play, you may pay 1 \u2b21\nless for the next Floodborn character you play\nthis turn.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of The Vine -\nTowering Stalk in your deck.)",
+        "Once during your turn, for each Floodborn\ncharacter you have in play, you may pay 1 \u2b21\nless for the next Floodborn character you play\nthis turn."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/024_90947d17f07b7fd2acfe8d146f74b676c575f544.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/024_e93eb512c55161fdcae2a328a158e25b6ea49daa.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/024_4029c6d70eef779ae6beb24e828bc64fc2500c14.jpg"
+      },
+      "name": "The Vine",
+      "number": 24,
+      "subtitle": "Towering Stalk"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Darkwing Duck & Launchpad - St. Canard's Finest in your deck.",
+          "fullText": "(You can have up to 4 copies of Darkwing Duck &\nLaunchpad - St. Canard's Finest in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "During your turn, whenever an opposing character is banished in a challenge, gain 1 lore. If they were a Villain character, gain 3 lore instead.",
+          "fullText": "During your turn, whenever an opposing\ncharacter is banished in a challenge, gain 1 lore.\nIf they were a Villain character, gain 3 lore instead.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Carlos Luzzi"
+      ],
+      "artistsText": "Carlos Luzzi",
+      "associatedCardId": 3136,
+      "associatedCardName": "Darkwing Duck & Launchpad - St. Canard's Finest",
+      "color": "Sapphire-Steel",
+      "colors": [
+        "Sapphire",
+        "Steel"
+      ],
+      "fullName": "Darkwing Duck & Launchpad - St. Canard's Finest",
+      "fullText": "(You can have up to 4 copies of Darkwing Duck &\nLaunchpad - St. Canard's Finest in your deck.)\nDuring your turn, whenever an opposing\ncharacter is banished in a challenge, gain 1 lore.\nIf they were a Villain character, gain 3 lore instead.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Darkwing Duck &\nLaunchpad - St. Canard's Finest in your deck.)",
+        "During your turn, whenever an opposing\ncharacter is banished in a challenge, gain 1 lore.\nIf they were a Villain character, gain 3 lore instead."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/025_e54a4bd84f7be0414f3707600d5f78d2e1600141.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/025_a4c0f0d5757057b6dfa30d7dc8096c1a424de786.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/025_ba58771ddc11e42a3ec21e0bdda4690011d0e983.jpg"
+      },
+      "name": "Darkwing Duck & Launchpad",
+      "number": 25,
+      "subtitle": "St. Canard's Finest"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Pete - Bad Guy in your deck.",
+          "fullText": "(You can have up to 4 copies of Pete - Bad Guy in\nyour deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever you play an action, if it's the second action you played this turn, chosen opposing character gains Reckless and can't challenge your characters or locations until the start of your next turn.",
+          "fullText": "Whenever you play an action, if it's the second action\nyou played this turn, chosen opposing character\ngains Reckless and can't challenge your characters or\nlocations until the start of your next turn.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Hedvig H\u00e4ggman-Sund"
+      ],
+      "artistsText": "Hedvig H\u00e4ggman-Sund",
+      "associatedCardId": 304,
+      "associatedCardName": "Pete - Bad Guy",
+      "color": "Emerald",
+      "fullName": "Pete - Bad Guy",
+      "fullText": "(You can have up to 4 copies of Pete - Bad Guy in\nyour deck.)\nWhenever you play an action, if it's the second action\nyou played this turn, chosen opposing character\ngains Reckless and can't challenge your characters or\nlocations until the start of your next turn.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Pete - Bad Guy in\nyour deck.)",
+        "Whenever you play an action, if it's the second action\nyou played this turn, chosen opposing character\ngains Reckless and can't challenge your characters or\nlocations until the start of your next turn."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/026_b237dc0c61917ab9bfbf5c765a826f7e3418bc85.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/026_d03ccde60045d7eb7d27704866571e39bed48879.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/026_73e788b055e965bc924feb20af1680879a9a9567.jpg"
+      },
+      "name": "Pete",
+      "number": 26,
+      "subtitle": "Bad Guy"
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of The Black Cauldron in your deck.",
+          "fullText": "(You can have up to 4 copies of The Black\nCauldron in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Whenever one of your characters is banished, you may put that card from your discard under one of your items named The Black Cauldron faceup.",
+          "fullText": "Whenever one of your characters is banished, you\nmay put that card from your discard under one of\nyour items named The Black Cauldron faceup.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Kaitlin Cuthbertson"
+      ],
+      "artistsText": "Kaitlin Cuthbertson",
+      "associatedCardId": 2221,
+      "associatedCardName": "The Black Cauldron",
+      "color": "Amber",
+      "fullName": "The Black Cauldron",
+      "fullText": "(You can have up to 4 copies of The Black\nCauldron in your deck.)\nWhenever one of your characters is banished, you\nmay put that card from your discard under one of\nyour items named The Black Cauldron faceup.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of The Black\nCauldron in your deck.)",
+        "Whenever one of your characters is banished, you\nmay put that card from your discard under one of\nyour items named The Black Cauldron faceup."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/027_89b9a72b44f58c447d864b73f7fbfe1f5f8e534f.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/027_20cc0163de69e799ef6358094ec619016a0f0189.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/027_26b188ac0aa10070ab5606823a3e408d51d59456.jpg"
+      },
+      "name": "The Black Cauldron",
+      "number": 27,
+      "subtitle": ""
+    },
+    {
+      "abilities": [
+        {
+          "effect": "You can have up to 4 copies of Merida - Wisp Conjurer in your deck.",
+          "fullText": "(You can have up to 4 copies of Merida - Wisp\nConjurer in your deck.)",
+          "type": "static"
+        },
+        {
+          "effect": "Once during your turn, you may have the next character you play this turn enter play exerted.",
+          "fullText": "Once during your turn, you may have the next\ncharacter you play this turn enter play exerted.",
+          "type": "activated"
+        },
+        {
+          "effect": "Whenever a character of yours enters play exerted, you may pay 1 \u2b21 to gain 1 lore.",
+          "fullText": "Whenever a character of yours enters play\nexerted, you may pay 1 \u2b21 to gain 1 lore.",
+          "type": "triggered"
+        }
+      ],
+      "artists": [
+        "Javi Salas"
+      ],
+      "artistsText": "Javi Salas",
+      "associatedCardId": 3021,
+      "associatedCardName": "Merida - Wisp Conjurer",
+      "color": "Amethyst",
+      "fullName": "Merida - Wisp Conjurer",
+      "fullText": "(You can have up to 4 copies of Merida - Wisp\nConjurer in your deck.)\nOnce during your turn, you may have the next\ncharacter you play this turn enter play exerted.\nWhenever a character of yours enters play\nexerted, you may pay 1 \u2b21 to gain 1 lore.",
+      "fullTextSections": [
+        "(You can have up to 4 copies of Merida - Wisp\nConjurer in your deck.)",
+        "Once during your turn, you may have the next\ncharacter you play this turn enter play exerted.",
+        "Whenever a character of yours enters play\nexerted, you may pay 1 \u2b21 to gain 1 lore."
+      ],
+      "images": {
+        "closeup": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/028_4eaff971958de9d6bf9b9e82e3fa410e6f458516.jpg",
+        "full": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/028_e83cfe4372e26f8d55ac6e59d8384b030f124e69.jpg",
+        "thumbnail": "https://api.lorcana.ravensburger.com/images/en/coconut-cards/028_9553867acda78f5eb31946056c67c552bd152cd4.jpg"
+      },
+      "name": "Merida",
+      "number": 28,
+      "subtitle": "Wisp Conjurer"
+    }
+  ]
+}

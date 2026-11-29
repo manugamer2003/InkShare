@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "applicationId": "com.manuelperez.inkshare",
+  "versionCode": 5,
+  "versionName": "1.1.3",
+  "apkUrl": "https://github.com/manugamer2003/InkShare/releases/download/v1.1.3/InkShare-1.1.3.apk",
+  "size": 61920571,
+  "sha256": "9a7c3a2be43b221c2c6fdb1fa962c5001cb8e14fa0892eadb97e8ce4b3ea721b",
+  "notes": "Asistente de reglas: consultas de IA en beta para administración, fuentes oficiales y borradores revisables."
+}

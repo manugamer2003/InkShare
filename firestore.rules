@@ -146,6 +146,45 @@ service cloud.firestore {
     function catalogAdmin() {
       return googleUser() && request.auth.uid == 'YK1LvzUJprfmEVsk900U4DjEg2u1';
     }
+    // Private versioned source corpus. No client access to request locks or quotas.
+    match /rulesKnowledgeVersions/{version} {
+      allow get: if catalogAdmin();
+      allow create: if catalogAdmin() && version.matches('[a-f0-9]{64}')
+        && request.resource.data.keys().hasOnly(['payload'])
+        && request.resource.data.payload is string && request.resource.data.payload.size() <= 850000;
+    }
+    match /rulesKnowledge/{id} {
+      allow get: if catalogAdmin() && id == 'current';
+      allow create, update: if catalogAdmin() && id == 'current'
+        && request.resource.data.keys().hasOnly(['version', 'updatedAt'])
+        && request.resource.data.version is string && request.resource.data.version.matches('[a-f0-9]{64}')
+        && existsAfter(/databases/$(database)/documents/rulesKnowledgeVersions/$(request.resource.data.version))
+        && request.resource.data.updatedAt == request.time;
+    }
+
+    match /rulesAnswers/{answerId} {
+      allow get: if googleUser();
+      allow list: if googleUser() && (catalogAdmin() || resource.data.active == true)
+        && request.query.limit != null && request.query.limit <= 20;
+      function validAnswer() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['question', 'answer', 'keywords', 'tokens', 'format',
+            'sourceTitle', 'sourceUrl', 'sourceVersion', 'revision', 'active', 'updatedAt', 'origin', 'reviewStatus', 'sources', 'knowledgeVersion'])
+          && d.question is string && d.question.size() > 0 && d.question.size() <= 500
+          && d.answer is string && d.answer.size() > 0 && d.answer.size() <= 6000
+          && d.keywords is string && d.keywords.size() <= 600
+          && d.tokens is list && d.tokens.size() <= 100
+          && d.format in ['GENERAL', 'STANDARD', 'PACK_RUSH', 'COCONUT']
+          && d.sourceTitle is string && d.sourceTitle.size() > 0 && d.sourceTitle.size() <= 200
+          && d.sourceVersion is string && d.sourceVersion.size() > 0 && d.sourceVersion.size() <= 100
+          && d.sourceUrl is string && d.sourceUrl.size() <= 1000 && d.sourceUrl.matches('https://.+')
+          && d.active is bool && d.revision is int && d.updatedAt == request.time;
+      }
+      allow create: if catalogAdmin() && validAnswer() && request.resource.data.revision == 1;
+      allow update: if catalogAdmin() && validAnswer()
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+
     match /catalogConfig/current {
       allow read: if googleUser();
       allow create, update: if catalogAdmin()
@@ -316,11 +355,16 @@ service cloud.firestore {
         allow read: if (owner(uid) && hasProfile()) || mutualFriend(uid);
         allow delete: if owner(uid) && hasProfile();
         allow create, update: if owner(uid) && hasProfile()
-          && request.resource.data.keys().hasOnly(['cardId', 'updatedAt'])
+          && request.resource.data.keys().hasOnly(['cardId', 'normal', 'foil', 'updatedAt'])
           && request.resource.data.cardId is int && request.resource.data.cardId > 0
           && request.resource.data.cardId <= 2147483647
           && cardId == string(request.resource.data.cardId)
-          && request.resource.data.updatedAt == request.time;
+          && request.resource.data.updatedAt == request.time
+          && ((!('normal' in request.resource.data) && !('foil' in request.resource.data))
+            || (request.resource.data.normal is int && request.resource.data.foil is int
+              && request.resource.data.normal >= 0 && request.resource.data.normal <= 9999
+              && request.resource.data.foil >= 0 && request.resource.data.foil <= 9999
+              && request.resource.data.normal + request.resource.data.foil > 0));
       }
       match /collection/{entryId} {
         allow read: if (owner(uid) && hasProfile()) || mutualFriend(uid);

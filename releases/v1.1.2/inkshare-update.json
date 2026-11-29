@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "applicationId": "com.manuelperez.inkshare",
+  "versionCode": 4,
+  "versionName": "1.1.2",
+  "apkUrl": "https://github.com/manugamer2003/InkShare/releases/download/v1.1.2/InkShare-1.1.2.apk",
+  "size": 61459573,
+  "sha256": "96bee3f925420803f418c5124a1be4cd33a9e2e5e16f728de7ae6d932bde7ab3",
+  "notes": "Primera fase del asistente de reglas: historial comunitario, busqueda por palabras y formato, fuentes y publicacion de respuestas por el administrador."
+}

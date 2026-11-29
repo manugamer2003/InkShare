@@ -81,6 +81,11 @@ class Cuenta : AppCompatActivity() {
                 finally { button.isEnabled = true }
             }
         }
+        findViewById<Button>(R.id.checkAppUpdate).setOnClickListener { startActivity(Intent(this, AppUpdateActivity::class.java)) }
+        findViewById<Button>(R.id.adminRules).apply {
+            visibility = if (CatalogUpdates.isAdmin()) View.VISIBLE else View.GONE
+            setOnClickListener { RulesAnswersSheet().show(supportFragmentManager, "rulesAnswers") }
+        }
         val collectionUid = Session.uid()
         lifecycleScope.launch {
             CollectionSync.account(collectionUid).load()

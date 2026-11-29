@@ -1,0 +1,6 @@
+<resources>
+    <style name="Base.Theme.InkShare" parent="Fixed.Theme.InkShare">
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

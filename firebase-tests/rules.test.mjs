@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { before, after, beforeEach, test } from 'node:test';
 import assert from 'node:assert/strict';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { Bytes, doc, setDoc, getDoc, getDocs, collection, writeBatch, runTransaction, serverTimestamp, deleteDoc, onSnapshot, setLogLevel, query, where, updateDoc } from 'firebase/firestore';
+import { Bytes, doc, setDoc, getDoc, getDocs, collection, writeBatch, runTransaction, serverTimestamp, deleteDoc, onSnapshot, setLogLevel, query, where, updateDoc, limit, orderBy, documentId } from 'firebase/firestore';
 setLogLevel('silent');
 
 let env;
@@ -623,3 +623,77 @@ test('sales rejects invalid IDs, spoofed fields and unauthenticated access', asy
   await assertFails(getDocs(collection(env.unauthenticatedContext().firestore(),'users/alice/sales')));
 });
 
+
+test('rules answers: admin publication, paged search and withdrawal', async () => {
+  const admin = google('YK1LvzUJprfmEVsk900U4DjEg2u1'), reader = google('alice');
+  const data = {question:'Pregunta', answer:'Respuesta', keywords:'desafiar', tokens:['desafiar'],
+    format:'GENERAL', sourceTitle:'Regla 1', sourceUrl:'https://www.disneylorcana.com/en/resources/',
+    sourceVersion:'2026', revision:1, active:true, updatedAt:serverTimestamp()};
+  await assertFails(setDoc(doc(reader,'rulesAnswers','test'),data));
+  await assertSucceeds(setDoc(doc(admin,'rulesAnswers','test'),data));
+  const q = db => query(collection(db,'rulesAnswers'),where('active','==',true),
+    where('tokens','array-contains-any',['desafiar']),orderBy(documentId()),limit(20));
+  assert.equal((await assertSucceeds(getDocs(q(reader)))).size,1);
+  await assertFails(getDocs(q(env.unauthenticatedContext().firestore())));
+  await assertFails(getDocs(collection(reader,'rulesAnswers')));
+  await assertFails(updateDoc(doc(admin,'rulesAnswers','test'),{active:false,updatedAt:serverTimestamp()}));
+  await assertSucceeds(updateDoc(doc(admin,'rulesAnswers','test'),{active:false,revision:2,updatedAt:serverTimestamp()}));
+  assert.equal((await getDocs(q(reader))).size,0);
+  await assertFails(setDoc(doc(admin,'rulesAnswers','bad'),{...data,sourceUrl:'http://example.com'}));
+});
+
+test('AI corpus: only admin can publish an immutable version and point to it', async () => {
+  const admin=google('YK1LvzUJprfmEVsk900U4DjEg2u1'), user=google('alice'), version='c'.repeat(64);
+  const data={payload:'{"schema":1,"chunks":[]}'};
+  await assertFails(setDoc(doc(user,'rulesKnowledgeVersions',version),data));
+  await assertFails(setDoc(doc(admin,'rulesKnowledge/current'),{version,updatedAt:serverTimestamp()}));
+  const batch=writeBatch(admin);
+  batch.set(doc(admin,'rulesKnowledgeVersions',version),data);
+  batch.set(doc(admin,'rulesKnowledge/current'),{version,updatedAt:serverTimestamp()});
+  await assertSucceeds(batch.commit());
+  await assertSucceeds(getDoc(doc(admin,'rulesKnowledge/current')));
+  await assertFails(getDoc(doc(user,'rulesKnowledgeVersions',version)));
+  await assertFails(setDoc(doc(admin,'rulesKnowledgeVersions',version),data));
+  await assertFails(deleteDoc(doc(admin,'rulesKnowledgeVersions',version)));
+});
+test('AI quota and requests cannot be read or altered by Android clients, including admin',async()=>{
+  for(const db of [google('alice'),google('YK1LvzUJprfmEVsk900U4DjEg2u1'),env.unauthenticatedContext().firestore()]) {
+    for(const path of ['rulesAiQuota/today','rulesAiRequests/test']) {
+      await assertFails(getDoc(doc(db,path)));
+      await assertFails(setDoc(doc(db,path),{count:0,state:'completed'}));
+    }
+  }
+});
+test('AI answer can be read by signed-in users and reviewed only by admin',async()=>{
+  const admin=google('YK1LvzUJprfmEVsk900U4DjEg2u1'),user=google('alice');
+  const data={question:'Pregunta',answer:'Respuesta',keywords:'',tokens:['pregunta'],format:'GENERAL',
+    sourceTitle:'Reglas',sourceUrl:'https://files.disneylorcana.com/test.pdf',sourceVersion:'1',
+    revision:1,active:true,origin:'ai',reviewStatus:'pending',sources:[],updatedAt:serverTimestamp()};
+  await env.withSecurityRulesDisabled(async context=>{await setDoc(doc(context.firestore(),'rulesAnswers/ai_test'),data)});
+  await assertSucceeds(getDoc(doc(user,'rulesAnswers/ai_test')));
+  await assertFails(updateDoc(doc(user,'rulesAnswers/ai_test'),{reviewStatus:'reviewed',revision:2,updatedAt:serverTimestamp()}));
+  await assertSucceeds(updateDoc(doc(admin,'rulesAnswers/ai_test'),{reviewStatus:'reviewed',revision:2,updatedAt:serverTimestamp()}));
+});
+
+test('AI draft queue is admin-only and legacy public searches exclude drafts',async()=>{
+  const admin=google('YK1LvzUJprfmEVsk900U4DjEg2u1'), user=google('alice');
+  await env.withSecurityRulesDisabled(async ctx=>setDoc(doc(ctx.firestore(),'rulesAnswers/draft'),{active:false,origin:'ai',reviewStatus:'pending'}));
+  const q=db=>query(collection(db,'rulesAnswers'),where('active','==',false),orderBy(documentId()),limit(20));
+  assert.equal((await assertSucceeds(getDocs(q(admin)))).size,1);
+  await assertFails(getDocs(q(user)));
+  assert.equal((await getDocs(query(collection(user,'rulesAnswers'),where('active','==',true),limit(20)))).size,0);
+});
+
+test('sales quantities: owner can specify normal and foil; invalid and foreign writes fail',async()=>{
+ const {a,b}=await requestSetup();
+ const ref=doc(a,'users/alice/sales/1574');
+ const good={cardId:1574,normal:3,foil:0,updatedAt:serverTimestamp()};
+ await assertSucceeds(setDoc(ref,good));
+ await assertSucceeds(setDoc(ref,{...good,normal:0,foil:2}));
+ for(const change of [{normal:-1},{foil:10000},{normal:0,foil:0},{normal:'3'},{foil:0.5}])
+   await assertFails(setDoc(ref,{...good,...change}));
+ await assertFails(setDoc(ref,{cardId:1574,normal:3,updatedAt:serverTimestamp()}));
+ await assertFails(setDoc(doc(b,'users/alice/sales/1574'),good));
+ await assertFails(getDoc(doc(b,'users/alice/sales/1574')));
+ await assertSucceeds(deleteDoc(ref));
+});

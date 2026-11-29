@@ -1,0 +1,13 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@drawable/home_background">
+    <TextView android:id="@+id/wishlistTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mi Wishlist" android:textSize="26sp" android:fontFamily="serif" android:textColor="@color/ink_heading" />
+    <TextView android:id="@+id/wishlistStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:layout_marginVertical="8dp" android:accessibilityLiveRegion="polite" />
+    <EditText android:id="@+id/wishlistSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:hint="Buscar carta o colección" android:inputType="text" android:maxLines="1" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <CheckBox android:id="@+id/wishlistOnly" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Solo deseadas" android:textColor="@color/white" />
+        <Button android:id="@+id/wishlistFilters" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Filtros" android:layout_marginStart="8dp" />
+    </LinearLayout>
+    <TextView android:id="@+id/wishlistCount" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" />
+    <TextView android:id="@+id/wishlistEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="No hay cartas para mostrar con estos filtros." android:textColor="@color/white" android:visibility="gone" android:layout_marginVertical="8dp" />
+    <ListView android:id="@+id/wishlistCards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="8dp" />
+    <Button android:id="@+id/wishlistBack" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Volver" android:layout_marginTop="8dp" />
+</LinearLayout>
