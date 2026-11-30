@@ -25,7 +25,7 @@ class Wishlist : AppCompatActivity() {
         ink = savedInstanceState?.getString("ink").orEmpty()
         type = savedInstanceState?.getString("type").orEmpty()
         rarity = savedInstanceState?.getString("rarity")
-        findViewById<TextView>(R.id.wishlistTitle).text = if (model.readOnly) "Wishlist de @${model.ownerName}" else "Mi Wishlist"
+        findViewById<TextView>(R.id.wishlistTitle).text = if (model.readOnly) getString(R.string.wishlist_wishlist_de, model.ownerName) else getString(R.string.wishlist_wishlisttitle)
         adapter = WishesAdapter()
         findViewById<ListView>(R.id.wishlistCards).apply {
             adapter = this@Wishlist.adapter
@@ -58,41 +58,41 @@ class Wishlist : AppCompatActivity() {
                 (set.isEmpty() || card.set == set) && (ink.isEmpty() || ink in card.colors) && (type.isEmpty() || card.type == type) && (rarity == null || card.rarity == rarity)
         }
         adapter.notifyDataSetChanged()
-        findViewById<TextView>(R.id.wishlistCount).text = "${wanted.size} cartas deseadas · ${adapter.rows.size} resultados"
+        findViewById<TextView>(R.id.wishlistCount).text = getString(R.string.wishlist_cartas_deseadas_resultados, wanted.size, adapter.rows.size)
         findViewById<TextView>(R.id.wishlistEmpty).visibility = if (adapter.rows.isEmpty()) View.VISIBLE else View.GONE
     }
     private fun filters() {
-        AlertDialog.Builder(this).setTitle("Filtrar Wishlist").setItems(arrayOf("Colección", "Tinta", "Tipo", "Rareza", "Quitar filtros")) { _, option ->
+        AlertDialog.Builder(this).setTitle(getString(R.string.wishlist_filtrar_wishlist)).setItems(arrayOf(getString(R.string.common_coleccion), getString(R.string.common_tinta), getString(R.string.common_tipo), getString(R.string.common_rareza), getString(R.string.common_quitar_filtros))) { _, option ->
             val cards = model.cards.value.orEmpty()
             if (option == 3) {
-                val options = listOf<Pair<String?, String>>(null to "Todas las rarezas") + CardRarity.options(cards)
-                AlertDialog.Builder(this).setTitle("Rareza").setSingleChoiceItems(options.map { it.second }.toTypedArray(), options.indexOfFirst { it.first == rarity }) { dialog, index ->
+                val options = listOf<Pair<String?, String>>(null to getString(R.string.common_todas_las_rarezas)) + CardRarity.options(cards)
+                AlertDialog.Builder(this).setTitle(getString(R.string.common_rareza)).setSingleChoiceItems(options.map { it.second }.toTypedArray(), options.indexOfFirst { it.first == rarity }) { dialog, index ->
                     rarity = options[index].first; dialog.dismiss(); refresh()
-                }.setNegativeButton("Cancelar", null).show()
+                }.setNegativeButton(getString(R.string.common_cancelar), null).show()
                 return@setItems
             }
             val choices = when (option) {
-                0 -> listOf("" to "Todas las colecciones") + cards.distinctBy { it.set }.map { it.set to it.setName }
-                1 -> listOf("" to "Todas las tintas", "Amber" to "Ámbar", "Amethyst" to "Amatista", "Emerald" to "Esmeralda", "Ruby" to "Rubí", "Sapphire" to "Zafiro", "Steel" to "Acero")
-                2 -> listOf("" to "Todos los tipos") + cards.map { it.type }.filter { it.isNotBlank() }.distinct().map { it to it }
+                0 -> listOf("" to getString(R.string.common_todas_las_colecciones)) + cards.distinctBy { it.set }.map { it.set to it.setName }
+                1 -> listOf("" to getString(R.string.common_todas_las_tintas), "Amber" to getString(R.string.common_ambar), "Amethyst" to getString(R.string.common_amatista), "Emerald" to getString(R.string.common_esmeralda), "Ruby" to getString(R.string.common_rubi), "Sapphire" to getString(R.string.common_zafiro), "Steel" to getString(R.string.common_acero))
+                2 -> listOf("" to getString(R.string.common_todos_los_tipos)) + cards.map { it.type }.filter { it.isNotBlank() }.distinct().map { it to it }
                 else -> { set = ""; ink = ""; type = ""; rarity = null; refresh(); return@setItems }
             }
-            AlertDialog.Builder(this).setTitle("Elige filtro").setItems(choices.map { it.second }.toTypedArray()) { _, index ->
+            AlertDialog.Builder(this).setTitle(getString(R.string.wishlist_elige_filtro)).setItems(choices.map { it.second }.toTypedArray()) { _, index ->
                 when (option) { 0 -> set = choices[index].first; 1 -> ink = choices[index].first; 2 -> type = choices[index].first }; refresh()
-            }.setNegativeButton("Cancelar", null).show()
-        }.setNegativeButton("Cerrar", null).show()
+            }.setNegativeButton(getString(R.string.common_cancelar), null).show()
+        }.setNegativeButton(getString(R.string.common_cerrar), null).show()
     }
     private fun preview(card: LorcanaCard) {
         val view = layoutInflater.inflate(R.layout.dialog_card_preview, null)
-        view.findViewById<TextView>(R.id.largeCardDetails).text = "${card.identifier} · ${card.setName}\nPellizca para ampliar"
+        view.findViewById<TextView>(R.id.largeCardDetails).text = getString(R.string.wishlist_pellizca_para_ampliar, card.identifier, card.setName)
         val loading = view.findViewById<TextView>(R.id.largeCardStatus)
-        val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(view).setPositiveButton("Cerrar", null).create()
+        val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(view).setPositiveButton(getString(R.string.common_cerrar), null).create()
         dialog.show()
         val root = findViewById<View>(R.id.main)
         dialog.window?.setLayout((root.width * .95).toInt(), (root.height * .9).toInt())
         val request = view.findViewById<ImageView>(R.id.largeCardImage).load(card.fullImage) {
             size(coil.size.Size.ORIGINAL)
-            listener(onSuccess = { _, _ -> loading.visibility = View.GONE }, onError = { _, _ -> loading.text = "No se pudo cargar la imagen." })
+            listener(onSuccess = { _, _ -> loading.visibility = View.GONE }, onError = { _, _ -> loading.text = getString(R.string.wishlist_no_se_pudo_cargar_la) })
         }
         dialog.setOnDismissListener { request.dispose() }
     }
@@ -106,9 +106,9 @@ class Wishlist : AppCompatActivity() {
             val card = rows[position]
             val marked = card.id in model.wanted.value.orEmpty()
             view.findViewById<TextView>(R.id.cardName).text = card.name
-            view.findViewById<TextView>(R.id.cardIdentifier).text = "${card.identifier} · ${card.setName}"
-            view.findViewById<TextView>(R.id.cardCounts).text = if (marked) "★ En Wishlist" else "☆ Sin marcar"
-            view.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) "Toca para ampliar" else "Toca para marcar/quitar · Mantén para ampliar"
+            view.findViewById<TextView>(R.id.cardIdentifier).text = getString(R.string.wishlist_texto, card.identifier, card.setName)
+            view.findViewById<TextView>(R.id.cardCounts).text = if (marked) getString(R.string.wishlist_en_wishlist) else getString(R.string.wishlist_sin_marcar)
+            view.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) getString(R.string.wishlist_toca_para_ampliar) else getString(R.string.wishlist_toca_para_marcar_quitar_manten)
             view.findViewById<ImageView>(R.id.cardImage).load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
             return view
         }

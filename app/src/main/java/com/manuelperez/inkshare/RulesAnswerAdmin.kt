@@ -31,23 +31,23 @@ class RulesAnswerAdmin : AppCompatActivity() {
                 body.addView(this)
             }
         }
-        label("Administrar respuestas de reglas").textSize = 24f
-        label("Publica una pregunta resuelta y su fuente. Comprueba el texto y la versión antes de publicarlos para la comunidad.")
-        val question = input("Pregunta", 500)
-        val answer = input("Respuesta revisada", 6000, true)
-        val keywords = input("Palabras clave y nombres de cartas", 600)
-        label("Formato")
+        label(getString(R.string.rules_answer_admin_administrar_respuestas_de_reglas)).textSize = 24f
+        label(getString(R.string.rules_answer_admin_publica_una_pregunta_resuelta_y))
+        val question = input(getString(R.string.rules_answer_admin_pregunta), 500)
+        val answer = input(getString(R.string.rules_answer_admin_respuesta_revisada), 6000, true)
+        val keywords = input(getString(R.string.rules_answer_admin_palabras_clave_y_nombres_de), 600)
+        label(getString(R.string.rules_answer_admin_formato))
         val format = Spinner(this).apply {
             adapter = ArrayAdapter(this@RulesAnswerAdmin, android.R.layout.simple_spinner_dropdown_item, RulesAnswer.labels)
             body.addView(this)
         }
-        val source = input("Documento y sección de la fuente", 200)
-        val url = input("Enlace HTTPS a la fuente", 1000)
-        val version = input("Versión o fecha del documento", 100)
-        val active = CheckBox(this).apply { text = "Visible en el historial"; setTextColor(Color.WHITE); isChecked = true; body.addView(this) }
+        val source = input(getString(R.string.rules_answer_admin_documento_y_seccion_de_la), 200)
+        val url = input(getString(R.string.rules_answer_admin_enlace_https_a_la_fuente), 1000)
+        val version = input(getString(R.string.rules_answer_admin_version_o_fecha_del_documento), 100)
+        val active = CheckBox(this).apply { text = getString(R.string.rules_answer_admin_visible_en_el_historial); setTextColor(Color.WHITE); isChecked = true; body.addView(this) }
         val status = label("")
-        val save = Button(this).apply { text = "Guardar respuesta"; body.addView(this) }
-        body.addView(Button(this).apply { text = "Volver"; setOnClickListener { finish() } })
+        val save = Button(this).apply { text = getString(R.string.rules_answer_admin_guardar_respuesta); body.addView(this) }
+        body.addView(Button(this).apply { text = getString(R.string.common_volver); setOnClickListener { finish() } })
         val id = savedInstanceState?.getString("draftId") ?: intent.getStringExtra("answerId") ?: UUID.randomUUID().toString()
         intent.putExtra("draftId", id)
         var revision = 0L
@@ -61,7 +61,7 @@ class RulesAnswerAdmin : AppCompatActivity() {
             lifecycleScope.launch {
                 try {
                     val doc = FirebaseFirestore.getInstance().collection("rulesAnswers").document(id).get(Source.SERVER).await()
-                    check(doc.exists()) { "La respuesta ya no existe." }
+                    check(doc.exists()) { getString(R.string.rules_answer_admin_la_respuesta_ya_no_existe) }
                     val item = RulesAnswersModel.decode(doc)
                     question.setText(item.question); answer.setText(item.answer); keywords.setText(item.keywords)
                     source.setText(item.sourceTitle); url.setText(item.sourceUrl); version.setText(item.sourceVersion)
@@ -69,7 +69,7 @@ class RulesAnswerAdmin : AppCompatActivity() {
                     active.isChecked = item.active; revision = item.revision
                     editEnabled(true)
                 } catch (e: CancellationException) { throw e }
-                catch (e: Exception) { status.text = "No se pudo abrir: ${e.localizedMessage}" }
+                catch (e: Exception) { status.text = getString(R.string.rules_answer_admin_no_se_pudo_abrir, e.localizedMessage) }
             }
         }
         save.setOnClickListener {
@@ -84,10 +84,10 @@ class RulesAnswerAdmin : AppCompatActivity() {
                 try {
                     RulesAnswersModel.publish(item)
                     revision++
-                    status.text = "Guardada. Vuelve al historial y pulsa Buscar para actualizarlo."
+                    status.text = getString(R.string.rules_answer_admin_guardada_vuelve_al_historial_y)
                     intent.putExtra("answerId", id)
                 } catch (e: CancellationException) { throw e }
-                catch (e: Exception) { status.text = "No se pudo guardar: ${e.localizedMessage}" }
+                catch (e: Exception) { status.text = getString(R.string.rules_answer_admin_no_se_pudo_guardar, e.localizedMessage) }
                 finally { busy = false; editEnabled(true) }
             }
         }

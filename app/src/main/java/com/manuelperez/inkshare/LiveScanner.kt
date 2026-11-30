@@ -72,7 +72,7 @@ class LiveScanner : AppCompatActivity() {
     private var torchPending = false
     private val permission = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (granted) startCamera() else {
-            status("Necesitamos permiso de cámara. Puedes activarlo en Ajustes o volver y usar Abrir foto.")
+            status(getString(R.string.live_scanner_necesitamos_permiso_de_camara_puedes))
             findViewById<Button>(R.id.cameraSettings).visibility = View.VISIBLE
         }
     }
@@ -102,7 +102,7 @@ class LiveScanner : AppCompatActivity() {
         findViewById<Button>(R.id.nextCard).setOnClickListener {
             batch.gate.next()
             gate.next()
-            status("Apunta a una sola carta y mantén el móvil quieto.")
+            status(getString(R.string.live_scanner_apunta_a_una_sola_carta))
             updateNext()
         }
         findViewById<Button>(R.id.toggleTorch).setOnClickListener { toggleTorch() }
@@ -113,7 +113,7 @@ class LiveScanner : AppCompatActivity() {
             batch.enabled.value = checked
             gate.next()
             batch.gate.next()
-            status(if (checked) "Cambia la carta durante la pausa de 2,5 segundos. Después puede contar otra copia igual. Revisa las ediciones al terminar." else "Apunta a una carta.")
+            status(if (checked) getString(R.string.live_scanner_cambia_la_carta_durante_la) else getString(R.string.live_scanner_apunta_a_una_carta))
             updateNext()
         }
         findViewById<Button>(R.id.reviewBatch).setOnClickListener { reviewBatch() }
@@ -127,7 +127,7 @@ class LiveScanner : AppCompatActivity() {
         model.cards.observe(this) { updateNext() }
         model.busy.observe(this) { updateNext() }
         model.message.observe(this) { if (gate.paused || model.cards.value.isNullOrEmpty()) status(it) }
-        if (gate.paused) status("Escaneo en pausa. Cambia la carta y pulsa Escanear siguiente.")
+        if (gate.paused) status(getString(R.string.live_scanner_escaneo_en_pausa_cambia_la))
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
             permission.launch(Manifest.permission.CAMERA)
         }
@@ -162,7 +162,7 @@ class LiveScanner : AppCompatActivity() {
                 preview = cameraPreview
                 analysis = imageAnalysis
             } catch (e: Exception) {
-                status("No se pudo abrir la cámara. Vuelve a la colección y usa Abrir foto, o vuelve a intentarlo.")
+                status(getString(R.string.live_scanner_no_se_pudo_abrir_la))
             }
         }, ContextCompat.getMainExecutor(this))
     }
@@ -197,7 +197,7 @@ class LiveScanner : AppCompatActivity() {
                                         detectionFeedback()
                                     }
                                 } else if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED) && batch.enabled.value != true && gate.accept(matches.firstOrNull()?.id)) {
-                                    status("Comprueba la carta y su edición. Después cambia la carta y pulsa Escanear siguiente.")
+                                    status(getString(R.string.live_scanner_comprueba_la_carta_y_su))
                                     detectionFeedback()
                                     showCardPreview(matches.first()) { showCandidates(matches) }
                                     updateNext()
@@ -211,7 +211,7 @@ class LiveScanner : AppCompatActivity() {
                     if (!isDestroyed) {
                         batch.gate.accept(null)
                         gate.accept(null)
-                        status("No se pudo leer. Mejora la luz y evita reflejos; volveremos a intentarlo.")
+                        status(getString(R.string.live_scanner_no_se_pudo_leer_mejora))
                     }
                 }
                 .addOnCompleteListener { frame.close() }
@@ -243,7 +243,7 @@ class LiveScanner : AppCompatActivity() {
                     delay((2500L - (SystemClock.elapsedRealtime() - detectedAt)).coerceAtLeast(0L))
                     batch.gate.next()
                     if (!gate.paused && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
-                        status("Listo para la siguiente carta, aunque sea igual.")
+                        status(getString(R.string.live_scanner_listo_para_la_siguiente_carta))
                     }
                 }
                 if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) after()
@@ -301,10 +301,10 @@ class LiveScanner : AppCompatActivity() {
         }
     }
     private fun showCandidates(cards: List<LorcanaCard>) {
-        val candidateDialog = AlertDialog.Builder(this).setTitle("Confirma nombre y edición")
-            .setItems(cards.map { "${it.name}\n${it.identifier} · ${it.setName}" }.toTypedArray()) { _, index -> confirm(cards[index]) }
-            .setNeutralButton("Buscar otra") { _, _ -> searchCard() }
-            .setNegativeButton("Descartar", null).create()
+        val candidateDialog = AlertDialog.Builder(this).setTitle(getString(R.string.live_scanner_confirma_nombre_y_edicion))
+            .setItems(cards.map { getString(R.string.live_scanner_texto, it.name, it.identifier, it.setName) }.toTypedArray()) { _, index -> confirm(cards[index]) }
+            .setNeutralButton(getString(R.string.live_scanner_buscar_otra)) { _, _ -> searchCard() }
+            .setNegativeButton(getString(R.string.live_scanner_descartar), null).create()
         dialog = candidateDialog
         candidateDialog.setOnDismissListener { if (dialog === candidateDialog) { dialog = null; updateNext() } }
         candidateDialog.show()
@@ -322,14 +322,14 @@ class LiveScanner : AppCompatActivity() {
     private fun searchCard() {
         if (model.busy.value == true || model.cards.value.isNullOrEmpty()) return
         gate.paused = true
-        status("Selecciona la carta y comprueba la edición antes de añadirla.")
+        status(getString(R.string.live_scanner_selecciona_la_carta_y_comprueba))
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             val padding = (16 * resources.displayMetrics.density).toInt()
             setPadding(padding, 0, padding, 0)
         }
         val search = EditText(this).apply {
-            hint = "Nombre, edición o número"
+            hint = getString(R.string.live_scanner_nombre_edicion_o_numero)
             inputType = android.text.InputType.TYPE_CLASS_TEXT
             maxLines = 1
         }
@@ -343,24 +343,24 @@ class LiveScanner : AppCompatActivity() {
             val matches = model.cards.value.orEmpty().filter { card -> terms.all { it in card.search } }
             visible = matches.take(100)
             summary.text = when {
-                matches.isEmpty() -> "Sin resultados. Prueba el nombre en inglés o el número de carta."
-                matches.size > visible.size -> "${matches.size} coincidencias. Se muestran 100; escribe más para concretar."
-                else -> "${matches.size} coincidencias · comprueba la edición"
+                matches.isEmpty() -> getString(R.string.live_scanner_sin_resultados_prueba_el_nombre)
+                matches.size > visible.size -> getString(R.string.live_scanner_coincidencias_se_muestran_100_escribe, matches.size)
+                else -> getString(R.string.live_scanner_coincidencias_comprueba_la_edicion, matches.size)
             }
             adapter.clear()
-            adapter.addAll(visible.map { "${it.name}\n${it.identifier} · ${it.setName}" })
+            adapter.addAll(visible.map { getString(R.string.live_scanner_texto, it.name, it.identifier, it.setName) })
         }
         box.addView(search)
         box.addView(summary)
         val height = (resources.displayMetrics.heightPixels * 0.35f).toInt()
         box.addView(results, LinearLayout.LayoutParams(-1, height))
-        val searchDialog = AlertDialog.Builder(this).setTitle("Buscar carta")
-            .setView(box).setNegativeButton("Volver al escáner", null).create()
+        val searchDialog = AlertDialog.Builder(this).setTitle(getString(R.string.live_scanner_manualcard))
+            .setView(box).setNegativeButton(getString(R.string.live_scanner_volver_al_escaner), null).create()
         dialog = searchDialog
         searchDialog.setOnDismissListener {
             if (dialog === searchDialog) {
                 dialog = null
-                status("Escaneo en pausa. Pulsa Escanear siguiente para continuar.")
+                status(getString(R.string.live_scanner_escaneo_en_pausa_pulsa_escanear))
                 updateNext()
             }
         }
@@ -379,10 +379,10 @@ class LiveScanner : AppCompatActivity() {
         val enabled = camera?.cameraInfo?.torchState?.value == TorchState.ON
         button.isEnabled = available && !torchPending
         button.text = when {
-            camera == null -> "Linterna"
-            !available -> "Sin linterna"
-            enabled -> "Apagar linterna"
-            else -> "Encender linterna"
+            camera == null -> getString(R.string.live_scanner_toggletorch)
+            !available -> getString(R.string.live_scanner_sin_linterna)
+            enabled -> getString(R.string.live_scanner_apagar_linterna)
+            else -> getString(R.string.live_scanner_encender_linterna)
         }
     }
     private fun toggleTorch() {
@@ -395,7 +395,7 @@ class LiveScanner : AppCompatActivity() {
             torchPending = false
             if (!isDestroyed) {
                 try { future.get() }
-                catch (e: Exception) { if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) status("No se pudo cambiar la linterna. Inténtalo de nuevo.") }
+                catch (e: Exception) { if (lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) status(getString(R.string.live_scanner_no_se_pudo_cambiar_la)) }
                 updateTorch()
             }
         }, ContextCompat.getMainExecutor(this))
@@ -409,14 +409,14 @@ class LiveScanner : AppCompatActivity() {
     }
     private fun status(text: String) { findViewById<TextView>(R.id.liveStatus).text = text }
     private fun requestExit() {
-        if (batch.busy.value == true) { status("Espera a que termine el guardado."); return }
+        if (batch.busy.value == true) { status(getString(R.string.live_scanner_espera_a_que_termine_el)); return }
         if (batch.quantities.value.isNullOrEmpty()) { finish(); return }
         gate.paused = true
-        AlertDialog.Builder(this).setTitle("Hay cartas en el lote")
-            .setMessage(if (batch.locked.value == true) "El guardado no está confirmado. Reintenta antes de salir para comprobarlo sin duplicar cartas." else "Todavía no se han guardado en tu colección.")
-            .setPositiveButton("Revisar lote") { _, _ -> reviewBatch() }
-            .setNegativeButton("Seguir escaneando") { _, _ -> updateNext() }
-            .setNeutralButton("Salir sin guardar") { _, _ -> finish() }.show()
+        AlertDialog.Builder(this).setTitle(getString(R.string.live_scanner_hay_cartas_en_el_lote))
+            .setMessage(if (batch.locked.value == true) getString(R.string.live_scanner_el_guardado_no_esta_confirmado) else getString(R.string.live_scanner_todavia_no_se_han_guardado))
+            .setPositiveButton(getString(R.string.live_scanner_revisar_lote)) { _, _ -> reviewBatch() }
+            .setNegativeButton(getString(R.string.live_scanner_seguir_escaneando)) { _, _ -> updateNext() }
+            .setNeutralButton(getString(R.string.live_scanner_salir_sin_guardar)) { _, _ -> finish() }.show()
         updateNext()
     }
     private fun reviewBatch() {
@@ -424,7 +424,7 @@ class LiveScanner : AppCompatActivity() {
         gate.paused = true
         val entries = batch.quantities.value.orEmpty().map { CollectionEntry.fromKey(it.key, it.value) }
         val catalog = model.cards.value.orEmpty().associateBy { it.id }
-        val review = AlertDialog.Builder(this).setTitle("Revisar lote · ${entries.sumOf { it.quantity }} cartas")
+        val review = AlertDialog.Builder(this).setTitle(getString(R.string.live_scanner_revisar_lote_cartas, entries.sumOf { it.quantity }))
             .setItems(entries.map { entry ->
                 val card = catalog[entry.cardId]
                 "${entry.quantity} × ${card?.name} · ${if (entry.foil) "Foil" else "Normal"}\n${card?.identifier} · ${card?.setName}"
@@ -432,9 +432,9 @@ class LiveScanner : AppCompatActivity() {
                 val entry = entries[index]
                 catalog[entry.cardId]?.let { editBatchCard(it, entry.foil) }
             }
-            .setPositiveButton(if (batch.locked.value == true) "Reintentar guardado" else "Guardar lote") { _, _ ->
+            .setPositiveButton(if (batch.locked.value == true) getString(R.string.live_scanner_reintentar_guardado) else getString(R.string.live_scanner_guardar_lote)) { _, _ ->
                 batch.save(model.cards.value.orEmpty())
-            }.setNegativeButton("Volver", null).create()
+            }.setNegativeButton(getString(R.string.common_volver), null).create()
         dialog = review
         review.setOnDismissListener { if (dialog === review) { dialog = null; updateNext() } }
         review.show()
@@ -448,20 +448,20 @@ class LiveScanner : AppCompatActivity() {
             val pad = (20 * resources.displayMetrics.density).toInt()
             setPadding(pad, 0, pad, 0)
         }
-        box.addView(TextView(this).apply { text = "${card.identifier} · ${card.setName}\nComprueba la edición. Si es otra carta, elimínala y usa Buscar carta." })
+        box.addView(TextView(this).apply { text = getString(R.string.live_scanner_comprueba_la_edicion_si_es, card.identifier, card.setName) })
         fun quantity(foil: Boolean): EditText = EditText(this).apply {
             inputType = android.text.InputType.TYPE_CLASS_NUMBER
-            hint = if (foil) "Copias foil" else "Copias normales"
+            hint = if (foil) getString(R.string.live_scanner_copias_foil) else getString(R.string.live_scanner_copias_normales)
             setText((batch.quantities.value?.get(CollectionEntry(card.id, foil, 0).key) ?: 0).toString())
         }
         val normal = quantity(false)
         val foil = quantity(true)
-        if (card.hasNormal) { box.addView(TextView(this).apply { text = "Normales" }); box.addView(normal) }
-        if (card.hasFoil) { box.addView(TextView(this).apply { text = "Foil" }); box.addView(foil) }
+        if (card.hasNormal) { box.addView(TextView(this).apply { text = getString(R.string.live_scanner_normales) }); box.addView(normal) }
+        if (card.hasFoil) { box.addView(TextView(this).apply { text = getString(R.string.common_foil) }); box.addView(foil) }
         val edit = AlertDialog.Builder(this).setTitle(card.name).setView(box)
-            .setPositiveButton("Aplicar", null)
-            .setNeutralButton("Quitar esta fila") { _, _ -> batch.setQuantity(card, selectedFoil, 0); reviewBatch() }
-            .setNegativeButton("Volver") { _, _ -> reviewBatch() }.create()
+            .setPositiveButton(getString(R.string.common_aplicar), null)
+            .setNeutralButton(getString(R.string.live_scanner_quitar_esta_fila)) { _, _ -> batch.setQuantity(card, selectedFoil, 0); reviewBatch() }
+            .setNegativeButton(getString(R.string.common_volver)) { _, _ -> reviewBatch() }.create()
         dialog = edit
         edit.setOnDismissListener { if (dialog === edit) { dialog = null; updateNext() } }
         edit.show()
@@ -469,10 +469,10 @@ class LiveScanner : AppCompatActivity() {
             try {
                 val n = if (card.hasNormal) normal.text.toString().toIntOrNull() else 0
                 val f = if (card.hasFoil) foil.text.toString().toIntOrNull() else 0
-                require(n != null && n in 0..9999 && f != null && f in 0..9999) { "Introduce cantidades entre 0 y 9999" }
+                require(n != null && n in 0..9999 && f != null && f in 0..9999) { getString(R.string.live_scanner_introduce_cantidades_entre_0_y) }
                 // Validate the resulting size before applying either field.
                 val other = batch.quantities.value.orEmpty().keys.count { it != "${card.id}_normal" && it != "${card.id}_foil" }
-                require(other + (if (n > 0) 1 else 0) + (if (f > 0) 1 else 0) <= 100) { "Máximo de 100 filas por lote" }
+                require(other + (if (n > 0) 1 else 0) + (if (f > 0) 1 else 0) <= 100) { getString(R.string.live_scanner_maximo_de_100_filas_por) }
                 if (card.hasNormal) batch.setQuantity(card, false, 0)
                 if (card.hasFoil) batch.setQuantity(card, true, 0)
                 if (card.hasNormal) batch.setQuantity(card, false, n)
@@ -487,7 +487,7 @@ class LiveScanner : AppCompatActivity() {
         findViewById<android.widget.CheckBox>(R.id.batchMode).isEnabled = !showingCard && batch.quantities.value.isNullOrEmpty() && batch.busy.value != true && dialog == null
         findViewById<Button>(R.id.reviewBatch).apply {
             visibility = if (batch.enabled.value == true) View.VISIBLE else View.GONE
-            text = "Revisar lote (${batch.quantities.value.orEmpty().values.sum()})"
+            text = getString(R.string.live_scanner_revisar_lote_2, batch.quantities.value.orEmpty().values.sum())
             isEnabled = !showingCard && dialog == null && batch.busy.value != true && !model.cards.value.isNullOrEmpty()
         }
         findViewById<Button>(R.id.manualCard).isEnabled = !showingCard && dialog == null && model.busy.value != true && batch.busy.value != true && batch.locked.value != true && !model.cards.value.isNullOrEmpty()

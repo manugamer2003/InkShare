@@ -31,7 +31,7 @@ class Torneos : AppCompatActivity() {
         if (savedInstanceState == null) { url.setText(prefs.getString("url", "")); user.setText(prefs.getString("user", Session.username)) }
         val rounds = findViewById<EditText>(R.id.tournamentRounds)
         val cut = findViewById<Spinner>(R.id.tournamentCut)
-        cut.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, listOf("Corte publicado / sugerido", "Top 4", "Top 8"))
+        cut.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, listOf(getString(R.string.torneos_corte_publicado_sugerido), "Top 4", "Top 8"))
         findViewById<Button>(R.id.tournamentSearch).setOnClickListener {
             val total = rounds.text.toString().trim().takeIf { it.isNotEmpty() }?.toIntOrNull()
             if (rounds.text.isNotBlank() && (total == null || total !in 1..15)) { rounds.error = "Entre 1 y 15 rondas"; return@setOnClickListener }
@@ -43,7 +43,7 @@ class Torneos : AppCompatActivity() {
         findViewById<Button>(R.id.tournamentOfficial).setOnClickListener {
             val link = model.officialUrl ?: return@setOnClickListener
             try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(link))) }
-            catch (_: android.content.ActivityNotFoundException) { Toast.makeText(this, "No hay navegador disponible", Toast.LENGTH_SHORT).show() }
+            catch (_: android.content.ActivityNotFoundException) { Toast.makeText(this, getString(R.string.torneos_no_hay_navegador_disponible), Toast.LENGTH_SHORT).show() }
         }
         findViewById<Button>(R.id.tournamentBack).setOnClickListener { finish() }
         model.odds.observe(this) { findViewById<TextView>(R.id.tournamentOdds).text = it }

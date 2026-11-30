@@ -41,7 +41,7 @@ class InicioSesion : AppCompatActivity() {
             lifecycleScope.launch {
                 try { CredentialManager.create(this@InicioSesion).clearCredentialState(ClearCredentialStateRequest()) }
                 catch (e: CancellationException) { throw e }
-                catch (_: Exception) { model.report("Sesión cerrada. Puedes elegir otra cuenta Google.") }
+                catch (_: Exception) { model.report(getString(R.string.inicio_sesion_sesion_cerrada_puedes_elegir_otra)) }
                 finally { selectingAccount = false; if (!isDestroyed) render(model.state.value!!) }
             }
         }
@@ -73,7 +73,7 @@ class InicioSesion : AppCompatActivity() {
     }
     private fun googleLogin() {
         val clientIdResource = resources.getIdentifier("default_web_client_id", "string", packageName)
-        if (clientIdResource == 0) { model.report("Falta el cliente OAuth web. Habilita Google en Firebase y descarga de nuevo google-services.json."); return }
+        if (clientIdResource == 0) { model.report(getString(R.string.inicio_sesion_falta_el_cliente_oauth_web)); return }
         selectingAccount = true
         render(model.state.value!!)
         lifecycleScope.launch {
@@ -82,15 +82,15 @@ class InicioSesion : AppCompatActivity() {
                 val result = CredentialManager.create(this@InicioSesion).getCredential(this@InicioSesion,
                     GetCredentialRequest.Builder().addCredentialOption(option).build())
                 val credential = result.credential
-                require(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) { "La respuesta de Google no es válida" }
+                require(credential is CustomCredential && credential.type == GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL) { getString(R.string.inicio_sesion_la_respuesta_de_google_no) }
                 model.signIn(GoogleIdTokenCredential.createFrom(credential.data).idToken)
             } catch (e: GetCredentialCancellationException) {
                 android.util.Log.w("InkShareAuth", "Google no completó la autorización. Tipo: ${e.type}; causa: ${e.cause?.javaClass?.simpleName ?: "sin causa adicional"}")
-                model.report("Google no completó el inicio de sesión. Si no cerraste la ventana, comprueba Google, el paquete y la huella SHA en Firebase y descarga google-services.json actualizado.")
+                model.report(getString(R.string.inicio_sesion_google_no_completo_el_inicio))
             }
-            catch (_: NoCredentialException) { model.report("No hay una cuenta Google disponible. Añade una en el dispositivo y comprueba la configuración SHA de Firebase.") }
+            catch (_: NoCredentialException) { model.report(getString(R.string.inicio_sesion_no_hay_una_cuenta_google)) }
             catch (e: CancellationException) { throw e }
-            catch (e: Exception) { model.report("No se pudo iniciar con Google. Comprueba Google y SHA en Firebase. ${e.localizedMessage}") }
+            catch (e: Exception) { model.report(getString(R.string.inicio_sesion_no_se_pudo_iniciar_con, e.localizedMessage)) }
             finally { selectingAccount = false; if (!isDestroyed) render(model.state.value!!) }
         }
     }

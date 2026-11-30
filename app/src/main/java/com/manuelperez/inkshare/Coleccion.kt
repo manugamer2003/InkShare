@@ -34,11 +34,11 @@ class Coleccion : AppCompatActivity() {
             setOnClickListener { startActivity(android.content.Intent(this@Coleccion, DeckBuilder::class.java)) }
         }
         if (model.readOnly) {
-            findViewById<TextView>(R.id.collectionTitle).text = "Colección de @${model.ownerName}"
+            findViewById<TextView>(R.id.collectionTitle).text = getString(R.string.coleccion_coleccion_de, model.ownerName)
             findViewById<View>(R.id.scanCamera).visibility = View.GONE
             findViewById<View>(R.id.scanGallery).visibility = View.GONE
             findViewById<CheckBox>(R.id.onlyOwned).apply { isChecked = true; visibility = View.GONE }
-            findViewById<TextView>(R.id.empty).text = "No hay cartas para mostrar. Revisa los filtros y el estado del acceso."
+            findViewById<TextView>(R.id.empty).text = getString(R.string.coleccion_no_hay_cartas_para_mostrar)
         }
         filters = CardFilters(
             savedInstanceState?.getStringArrayList("filterColors")?.toSet().orEmpty(),
@@ -90,10 +90,10 @@ class Coleccion : AppCompatActivity() {
         }
         model.candidates.observe(this) { matches ->
             if (matches != null && candidateDialog == null) {
-                candidateDialog = AlertDialog.Builder(this).setTitle("Confirma nombre y edición")
+                candidateDialog = AlertDialog.Builder(this).setTitle(getString(R.string.coleccion_confirma_nombre_y_edicion))
                     .setItems(matches.map { "${it.name}\n${it.identifier}" }.toTypedArray()) { _, which -> edit(matches[which]) }
-                    .setNegativeButton("Cerrar", null).create().also { dialog ->
-                        if (matches.isEmpty()) dialog.setMessage("No se encontraron coincidencias. Prueba otra fotografía o busca manualmente.")
+                    .setNegativeButton(getString(R.string.common_cerrar), null).create().also { dialog ->
+                        if (matches.isEmpty()) dialog.setMessage(getString(R.string.coleccion_no_se_encontraron_coincidencias_prueba))
                         dialog.setOnDismissListener { candidateDialog = null; if (!isChangingConfigurations) model.candidates.value = null }
                         dialog.show()
                     }
@@ -154,21 +154,21 @@ class Coleccion : AppCompatActivity() {
                 })
             }
         }
-        val colorLabels = mapOf("Amber" to "Ámbar", "Amethyst" to "Amatista", "Emerald" to "Esmeralda",
-            "Ruby" to "Rubí", "Sapphire" to "Zafiro", "Steel" to "Acero", "" to "Sin color")
+        val colorLabels = mapOf("Amber" to getString(R.string.common_ambar), "Amethyst" to getString(R.string.common_amatista), "Emerald" to getString(R.string.common_esmeralda),
+            "Ruby" to getString(R.string.common_rubi), "Sapphire" to getString(R.string.common_zafiro), "Steel" to getString(R.string.common_acero), "" to getString(R.string.coleccion_sin_color))
         val colors = cards.flatMap { it.colors.ifEmpty { setOf("") } }.distinct()
-        group("Colores", colors.sortedBy { colorLabels[it] ?: it }.map { it to (colorLabels[it] ?: it) }, filters.colors) {
+        group(getString(R.string.coleccion_colores), colors.sortedBy { colorLabels[it] ?: it }.map { it to (colorLabels[it] ?: it) }, filters.colors) {
             filters = filters.copy(colors = it)
         }
         val sets = cards.distinctBy { it.set }.sortedWith(compareBy<LorcanaCard> { it.set.toIntOrNull() ?: Int.MAX_VALUE }.thenBy { it.set })
-        group("Colecciones", sets.map { it.set to "${it.set} · ${it.setName}" }, filters.sets) {
+        group(getString(R.string.coleccion_colecciones), sets.map { it.set to getString(R.string.coleccion_texto, it.set, it.setName) }, filters.sets) {
             filters = filters.copy(sets = it)
         }
-        val typeLabels = mapOf("Character" to "Personaje", "Action" to "Acción", "Item" to "Objeto", "Location" to "Lugar", "" to "Sin tipo")
-        group("Tipos de carta", cards.map { it.type }.distinct().sorted().map { it to (typeLabels[it] ?: it) }, filters.types) {
+        val typeLabels = mapOf("Character" to getString(R.string.common_personaje), "Action" to getString(R.string.common_accion), "Item" to getString(R.string.common_objeto), "Location" to getString(R.string.common_lugar), "" to getString(R.string.common_sin_tipo))
+        group(getString(R.string.coleccion_tipos_de_carta), cards.map { it.type }.distinct().sorted().map { it to (typeLabels[it] ?: it) }, filters.types) {
             filters = filters.copy(types = it)
         }
-        group("Rarezas", CardRarity.options(cards), filters.rarities) {
+        group(getString(R.string.coleccion_rarezas), CardRarity.options(cards), filters.rarities) {
             filters = filters.copy(rarities = it)
         }
         updateFilterHeader()
@@ -198,7 +198,7 @@ class Coleccion : AppCompatActivity() {
         val loading = content.findViewById<TextView>(R.id.largeCardStatus)
         val details = content.findViewById<TextView>(R.id.largeCardDetails)
         fun updateDetails() {
-            details.text = "${card.identifier} · ${card.setName}\nPellizca para ampliar · Doble toque para acercar\nNormal: ${model.count(card, false)} · Foil: ${model.count(card, true)}" +
+            details.text = getString(R.string.coleccion_pellizca_para_ampliar_doble_toque, card.identifier, card.setName, model.count(card, false), model.count(card, true)) +
                 if (model.readOnly) "" else "\n" + deckUsageText(card.id, true)
         }
         val usageObserver = androidx.lifecycle.Observer<Map<Int, List<CardDeckUsage>>> { updateDetails() }
@@ -214,8 +214,8 @@ class Coleccion : AppCompatActivity() {
         val availableHeight = root.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
         content.layoutParams = ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, (availableHeight * 0.70f).toInt())
         val builder = AlertDialog.Builder(this).setTitle(card.name).setView(content)
-            .setPositiveButton("Cerrar", null)
-        if (model.readOnly) builder.setNeutralButton("Pedir préstamo") { _, _ ->
+            .setPositiveButton(getString(R.string.common_cerrar), null)
+        if (model.readOnly) builder.setNeutralButton(getString(R.string.coleccion_pedir_prestamo)) { _, _ ->
                 startActivity(android.content.Intent(this, Prestamos::class.java)
                     .putExtra("collectionOwnerUid", intent.getStringExtra("collectionOwnerUid"))
                     .putExtra("collectionOwnerName", model.ownerName)
@@ -231,7 +231,7 @@ class Coleccion : AppCompatActivity() {
             crossfade(true)
             listener(
                 onSuccess = { _, _ -> loading.visibility = View.GONE },
-                onError = { _, _ -> loading.text = "No se pudo cargar la imagen. Comprueba tu conexión y vuelve a abrir la carta." }
+                onError = { _, _ -> loading.text = getString(R.string.coleccion_no_se_pudo_cargar_la) }
             )
         }
         dialog.setOnDismissListener {
@@ -243,8 +243,8 @@ class Coleccion : AppCompatActivity() {
     private fun deckUsageText(cardId: Int, detailed: Boolean = false): String {
         val entries = activeDecks.usage.value?.get(cardId).orEmpty()
         val total = entries.sumOf { it.quantity.toLong() }
-        val summary = "En mazos activos: $total" + if (detailed && entries.isNotEmpty())
-            "\n" + entries.joinToString("\n") { "${it.name}: ${it.quantity} copias" } + "\nSin distinguir normal y foil." else ""
+        val summary = getString(R.string.coleccion_en_mazos_activos, total) + if (detailed && entries.isNotEmpty())
+            "\n" + entries.joinToString("\n") { "${it.name}: ${it.quantity} copias" } + getString(R.string.coleccion_sin_distinguir_normal_y_foil) else ""
         return summary + activeDecks.status.value.orEmpty().takeIf { it.isNotBlank() }?.let { "\n$it" }.orEmpty()
     }
     private inner class CardsAdapter : BaseAdapter() {

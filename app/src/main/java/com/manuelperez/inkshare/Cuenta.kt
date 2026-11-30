@@ -25,14 +25,14 @@ class Cuenta : AppCompatActivity() {
         applyInsets()
         findViewById<TextView>(R.id.account).text = "@${Session.username}\n${model.email.value}\nUID: ${Session.uid()}"
         findViewById<Button>(R.id.backup).setOnClickListener {
-            confirm("Crear copia adicional", "Primero se enviarán los cambios pendientes. Esta copia adicional sustituirá la copia de seguridad anterior de esta cuenta.") { model.backup() }
+            confirm(getString(R.string.cuenta_backup), getString(R.string.cuenta_primero_se_enviaran_los_cambios)) { model.backup() }
         }
         findViewById<Button>(R.id.restore).setOnClickListener {
-            confirm("Importar copia", "Se combinará la copia con tu colección de Firebase, conservando la cantidad mayor para cada carta y acabado. No se suman ni se borran las cantidades existentes.") { model.restore() }
+            confirm(getString(R.string.cuenta_importar_copia), getString(R.string.cuenta_se_combinara_la_copia_con)) { model.restore() }
         }
         findViewById<Button>(R.id.importLegacy).apply {
             visibility = if (model.hasPrevious) View.VISIBLE else View.GONE
-            setOnClickListener { confirm("Importar colección anterior", "Se subirán las cartas antiguas del móvil a Firebase para @${Session.username}, conservando la cantidad mayor por carta y acabado. El original se conserva.") { model.importLegacy() } }
+            setOnClickListener { confirm(getString(R.string.cuenta_importlegacy), getString(R.string.cuenta_se_subiran_las_cartas_antiguas, Session.username)) { model.importLegacy() } }
         }
         findViewById<Button>(R.id.logout).setOnClickListener {
             if (model.busy.value == true) return@setOnClickListener
@@ -50,14 +50,14 @@ class Cuenta : AppCompatActivity() {
             }
         }
         findViewById<Button>(R.id.checkNotifications).setOnClickListener {
-            val dialog = AlertDialog.Builder(this).setTitle("Notificaciones")
-                .setMessage("Comprobando permisos y registro del móvil…")
-                .setPositiveButton("Cerrar", null)
-                .setNegativeButton("Probar aviso") { _, _ ->
+            val dialog = AlertDialog.Builder(this).setTitle(getString(R.string.cuenta_notificaciones))
+                .setMessage(getString(R.string.cuenta_comprobando_permisos_y_registro_del))
+                .setPositiveButton(getString(R.string.common_cerrar), null)
+                .setNegativeButton(getString(R.string.cuenta_probar_aviso)) { _, _ ->
                     PushNotifications.localTest(applicationContext)
-                    android.widget.Toast.makeText(this, "Revisa la bandeja de notificaciones. Esta prueba no usa Firebase.", android.widget.Toast.LENGTH_LONG).show()
+                    android.widget.Toast.makeText(this, getString(R.string.cuenta_revisa_la_bandeja_de_notificaciones), android.widget.Toast.LENGTH_LONG).show()
                 }
-                .setNeutralButton("Ajustes") { _, _ ->
+                .setNeutralButton(getString(R.string.cuenta_ajustes)) { _, _ ->
                     val settings = if (android.os.Build.VERSION.SDK_INT >= 26)
                         Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
                             .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, packageName)
@@ -101,11 +101,11 @@ class Cuenta : AppCompatActivity() {
             val store = CollectionSync.account(collectionUid)
             val pending = store.updates.value
             val conflictId = pending.conflictId ?: return@setOnClickListener
-            confirm("Resolver cambio pendiente", pending.text + "\n\n¿Descartar SOLO este cambio o lote en conflicto? Se conservarán las cantidades de Firebase y se enviarán después los demás cambios pendientes. Necesita conexión.") {
+            confirm(getString(R.string.cuenta_resolver_cambio_pendiente), pending.text + getString(R.string.cuenta_descartar_solo_este_cambio_o)) {
                 lifecycleScope.launch {
                     try { store.synchronize(discardConflictId = conflictId) }
                     catch (e: CancellationException) { throw e }
-                    catch (e: Exception) { store.report("No se pudo resolver. Los cambios siguen guardados: ${e.localizedMessage}", conflictId) }
+                    catch (e: Exception) { store.report(getString(R.string.cuenta_no_se_pudo_resolver_los, e.localizedMessage), conflictId) }
                 }
             }
         }
@@ -116,6 +116,6 @@ class Cuenta : AppCompatActivity() {
         }
     }
     private fun confirm(title: String, text: String, action: () -> Unit) {
-        AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton("Continuar") { _, _ -> action() }.setNegativeButton("Cancelar", null).show()
+        AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton(getString(R.string.common_continuar)) { _, _ -> action() }.setNegativeButton(getString(R.string.common_cancelar), null).show()
     }
 }

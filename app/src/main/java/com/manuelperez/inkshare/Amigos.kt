@@ -24,7 +24,7 @@ class Amigos : AppCompatActivity() {
         if (savedInstanceState == null && intent.hasExtra("pushTab")) {
             model.tab = intent.getIntExtra("pushTab", 0).coerceIn(0, 2)
             intent.getStringExtra("pushBody")?.let { body ->
-                AlertDialog.Builder(this).setTitle("InkShare").setMessage(body).setPositiveButton("Ver", null).show()
+                AlertDialog.Builder(this).setTitle("InkShare").setMessage(body).setPositiveButton(getString(R.string.amigos_ver), null).show()
             }
         }
         val adapter = ArrayAdapter<String>(
@@ -40,22 +40,22 @@ class Amigos : AppCompatActivity() {
                 if (model.tab != 0) {
                     val rows = if (model.tab == 1) model.incoming.value.orEmpty() else model.outgoing.value.orEmpty()
                     val request = rows.getOrNull(position) ?: return@setOnItemClickListener
-                    val title = if (model.tab == 1) "Solicitud de @${request.senderName}" else "Solicitud a @${request.receiverName}"
+                    val title = if (model.tab == 1) getString(R.string.amigos_solicitud_de, request.senderName) else getString(R.string.amigos_solicitud_a, request.receiverName)
                     val dialog = AlertDialog.Builder(this@Amigos).setTitle(title)
                     if (model.tab == 1) {
-                        dialog.setMessage("Al aceptar, ambos podréis consultar vuestras colecciones.")
-                            .setPositiveButton("Aceptar") { _, _ -> model.accept(request) }
-                            .setNegativeButton("Rechazar") { _, _ -> model.dismiss(request) }
-                            .setNeutralButton("Volver", null)
-                    } else dialog.setMessage("Está pendiente de que la otra persona acepte.")
-                        .setPositiveButton("Cancelar solicitud") { _, _ -> model.dismiss(request) }
-                        .setNegativeButton("Volver", null)
+                        dialog.setMessage(getString(R.string.amigos_al_aceptar_ambos_podreis_consultar))
+                            .setPositiveButton(getString(R.string.common_aceptar)) { _, _ -> model.accept(request) }
+                            .setNegativeButton(getString(R.string.common_rechazar)) { _, _ -> model.dismiss(request) }
+                            .setNeutralButton(getString(R.string.common_volver), null)
+                    } else dialog.setMessage(getString(R.string.amigos_esta_pendiente_de_que_la))
+                        .setPositiveButton(getString(R.string.amigos_cancelar_solicitud)) { _, _ -> model.dismiss(request) }
+                        .setNegativeButton(getString(R.string.common_volver), null)
                     dialog.show()
                     return@setOnItemClickListener
                 }
                 val friend = model.friends.value.orEmpty().getOrNull(position) ?: return@setOnItemClickListener
                 AlertDialog.Builder(this@Amigos).setTitle("@${friend.username}")
-                    .setItems(arrayOf("Ver colección", "Ver Wishlist", "Ver cartas a la venta", "Eliminar amigo")) { _, option ->
+                    .setItems(arrayOf(getString(R.string.amigos_ver_coleccion), getString(R.string.amigos_ver_wishlist), getString(R.string.amigos_ver_cartas_a_la_venta), getString(R.string.amigos_eliminar_amigo))) { _, option ->
                         if (option == 0) {
                             startActivity(android.content.Intent(this@Amigos, Coleccion::class.java)
                                 .putExtra("collectionOwnerUid", friend.uid)
@@ -67,34 +67,34 @@ class Amigos : AppCompatActivity() {
                             startActivity(android.content.Intent(this@Amigos, Sales::class.java)
                                 .putExtra("salesOwnerUid", friend.uid).putExtra("salesOwnerName", friend.username))
                         } else {
-                            AlertDialog.Builder(this@Amigos).setTitle("Eliminar a @${friend.username}")
-                                .setMessage("Dejaréis de poder consultar vuestras colecciones compartidas. ¿Eliminar amigo?")
-                                .setPositiveButton("Eliminar") { _, _ -> model.remove(friend) }
-                                .setNegativeButton("Cancelar", null).show()
+                            AlertDialog.Builder(this@Amigos).setTitle(getString(R.string.amigos_eliminar_a, friend.username))
+                                .setMessage(getString(R.string.amigos_dejareis_de_poder_consultar_vuestras))
+                                .setPositiveButton(getString(R.string.common_eliminar)) { _, _ -> model.remove(friend) }
+                                .setNegativeButton(getString(R.string.common_cancelar), null).show()
                         }
-                    }.setNegativeButton("Volver", null).show()
+                    }.setNegativeButton(getString(R.string.common_volver), null).show()
             }
         }
-        findViewById<TextView>(R.id.myUsername).text = "Tu nombre: @${Session.username}"
+        findViewById<TextView>(R.id.myUsername).text = getString(R.string.amigos_tu_nombre, Session.username)
         findViewById<Button>(R.id.addFriend).setOnClickListener { model.add(findViewById<EditText>(R.id.friendUsername).text.toString()) }
         val tabs = findViewById<TabLayout>(R.id.friendTabs)
-        tabs.addTab(tabs.newTab().setText("Amigos"))
-        tabs.addTab(tabs.newTab().setText("Recibidas"))
-        tabs.addTab(tabs.newTab().setText("Enviadas"))
+        tabs.addTab(tabs.newTab().setText(getString(R.string.amigos_amigos)))
+        tabs.addTab(tabs.newTab().setText(getString(R.string.amigos_recibidas)))
+        tabs.addTab(tabs.newTab().setText(getString(R.string.amigos_enviadas)))
         tabs.getTabAt(model.tab)?.select()
         fun refresh() {
             tabs.getTabAt(0)?.text = "Amigos (${model.friends.value.orEmpty().size})"
             tabs.getTabAt(1)?.text = "Recibidas (${model.incoming.value.orEmpty().size})"
             tabs.getTabAt(2)?.text = "Enviadas (${model.outgoing.value.orEmpty().size})"
             val rows = when (model.tab) {
-                1 -> model.incoming.value.orEmpty().map { "@${it.senderName} · toca para responder" }
-                2 -> model.outgoing.value.orEmpty().map { "@${it.receiverName} · pendiente" }
+                1 -> model.incoming.value.orEmpty().map { getString(R.string.amigos_toca_para_responder, it.senderName) }
+                2 -> model.outgoing.value.orEmpty().map { getString(R.string.amigos_pendiente, it.receiverName) }
                 else -> model.friends.value.orEmpty().map { "@${it.username}" }
             }
             adapter.clear(); adapter.addAll(rows)
             findViewById<TextView>(R.id.emptyFriends).apply {
                 visibility = if (rows.isEmpty()) View.VISIBLE else View.GONE
-                text = when (model.tab) { 1 -> "No hay solicitudes recibidas."; 2 -> "No hay solicitudes enviadas."; else -> "Todavía no tienes amigos en la lista." }
+                text = when (model.tab) { 1 -> getString(R.string.amigos_no_hay_solicitudes_recibidas); 2 -> getString(R.string.amigos_no_hay_solicitudes_enviadas); else -> getString(R.string.amigos_todavia_no_tienes_amigos_en) }
             }
         }
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {

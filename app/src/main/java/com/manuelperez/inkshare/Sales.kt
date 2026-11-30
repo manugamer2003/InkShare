@@ -24,7 +24,7 @@ class Sales : AppCompatActivity() {
             savedInstanceState?.getStringArrayList("types")?.toSet().orEmpty(),
             savedInstanceState?.getStringArrayList("rarities")?.toSet().orEmpty()),
             savedInstanceState?.getIntegerArrayList("quantities")?.toSet().orEmpty())
-        findViewById<TextView>(R.id.salesTitle).text = if (model.readOnly) "Cartas a la venta de @${model.ownerName}" else "Mis cartas a la venta"
+        findViewById<TextView>(R.id.salesTitle).text = if (model.readOnly) getString(R.string.sales_cartas_a_la_venta_de, model.ownerName) else getString(R.string.sales_salestitle)
         adapter = WishesAdapter()
         findViewById<ListView>(R.id.salesCards).apply {
             adapter = this@Sales.adapter
@@ -73,36 +73,36 @@ class Sales : AppCompatActivity() {
         }
         adapter.notifyDataSetChanged()
         val unspecified = wanted.count { model.saleTotal(it) == null }
-        val copies = "${wanted.sumOf { model.saleTotal(it) ?: 0L }} copias en venta" +
-            if (unspecified > 0) " · $unspecified anuncios sin cantidad" else ""
-        findViewById<TextView>(R.id.salesCount).text = "${wanted.size} cartas distintas en venta · $copies · ${adapter.rows.size} resultados"
-        findViewById<Button>(R.id.salesFilters).text = if (selection.count == 0) "Filtros" else "Filtros (${selection.count})"
+        val copies = getString(R.string.sales_copias_en_venta, wanted.sumOf { model.saleTotal(it) ?: 0L }) +
+            if (unspecified > 0) getString(R.string.sales_anuncios_sin_cantidad, unspecified) else ""
+        findViewById<TextView>(R.id.salesCount).text = getString(R.string.sales_cartas_distintas_en_venta_resultados, wanted.size, copies, adapter.rows.size)
+        findViewById<Button>(R.id.salesFilters).text = if (selection.count == 0) getString(R.string.common_filtros) else "Filtros (${selection.count})"
         findViewById<TextView>(R.id.salesEmpty).visibility = if (adapter.rows.isEmpty()) View.VISIBLE else View.GONE
     }
     private fun updateStatus() {
         findViewById<TextView>(R.id.salesStatus).text = model.status.value.orEmpty() + "\n" + model.countStatus.value.orEmpty()
     }
-    private fun quantities(card: LorcanaCard): String = if (model.total(card.id) == null) "Cantidades no disponibles" else
-        "Colección — Normal: ${model.count(card.id, false)} · Foil: ${model.count(card.id, true)} · Total: ${model.total(card.id)}"
+    private fun quantities(card: LorcanaCard): String = if (model.total(card.id) == null) getString(R.string.sales_cantidades_no_disponibles) else
+        getString(R.string.sales_coleccion_normal_foil_total, model.count(card.id, false), model.count(card.id, true), model.total(card.id))
     private fun editSale(card: LorcanaCard) {
         if (model.editable.value != true) return
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(24, 12, 24, 12) }
-        box.addView(TextView(this).apply { text = quantities(card) + "\nIndica solo las copias que vendes. Tu colección no se modifica." })
+        box.addView(TextView(this).apply { text = quantities(card) + getString(R.string.sales_indica_solo_las_copias_que) })
         fun input(label: String, value: Int): EditText {
             box.addView(TextView(this).apply { text = label })
             return EditText(this).apply { inputType = android.text.InputType.TYPE_CLASS_NUMBER; setText(value.toString()); box.addView(this) }
         }
         val offer = model.offers.value?.get(card.id)
-        val normal = input("Normales a la venta", offer?.first ?: 0)
-        val foil = input("Foil a la venta", offer?.second ?: 0)
+        val normal = input(getString(R.string.sales_normales_a_la_venta), offer?.first ?: 0)
+        val foil = input(getString(R.string.sales_foil_a_la_venta), offer?.second ?: 0)
         val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(box)
-            .setPositiveButton("Guardar", null).setNegativeButton("Cancelar", null)
-            .setNeutralButton("Quitar de ventas") { _, _ -> model.setSale(card, 0, 0) }.create()
+            .setPositiveButton(getString(R.string.common_guardar), null).setNegativeButton(getString(R.string.common_cancelar), null)
+            .setNeutralButton(getString(R.string.sales_quitar_de_ventas)) { _, _ -> model.setSale(card, 0, 0) }.create()
         dialog.setOnShowListener {
             dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
                 val n = normal.text.toString().toIntOrNull(); val f = foil.text.toString().toIntOrNull()
                 if (n == null || f == null || n !in 0..9999 || f !in 0..9999) {
-                    Toast.makeText(this, "Introduce cantidades entre 0 y 9999.", Toast.LENGTH_LONG).show()
+                    Toast.makeText(this, getString(R.string.sales_introduce_cantidades_entre_0_y), Toast.LENGTH_LONG).show()
                 } else { model.setSale(card, n, f); dialog.dismiss() }
             }
         }
@@ -116,7 +116,7 @@ class Sales : AppCompatActivity() {
         val rarities = selection.cards.rarities.toMutableSet()
         val amounts = selection.quantities.map { it.toString() }.toMutableSet()
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(24, 12, 24, 12) }
-        box.addView(TextView(this).apply { text = "Puedes marcar varias opciones. Sin marcar = todas. Cantidad = normal + foil a la venta. Los anuncios antiguos sin cantidad no coinciden con este filtro."; setTextColor(android.graphics.Color.WHITE) })
+        box.addView(TextView(this).apply { text = getString(R.string.sales_puedes_marcar_varias_opciones_sin); setTextColor(android.graphics.Color.WHITE) })
         fun group(title: String, choices: List<Pair<String, String>>, selected: MutableSet<String>) {
             box.addView(TextView(this).apply { text = title; textSize = 18f; setTextColor(android.graphics.Color.WHITE); setPadding(0, 24, 0, 8) })
             choices.forEach { (key, label) -> box.addView(CheckBox(this).apply {
@@ -126,33 +126,33 @@ class Sales : AppCompatActivity() {
                 setOnCheckedChangeListener { _, checked -> if (checked) selected.add(key) else selected.remove(key) }
             }) }
         }
-        group("Cantidad", listOf("1" to "1 copia", "2" to "2 copias", "3" to "3 copias", "4" to "4+ copias"), amounts)
-        group("Rareza", CardRarity.options(cards), rarities)
-        group("Tinta", listOf("Amber" to "Ámbar", "Amethyst" to "Amatista", "Emerald" to "Esmeralda", "Ruby" to "Rubí", "Sapphire" to "Zafiro", "Steel" to "Acero", "" to "Sin tinta"), colors)
-        val typeLabels = mapOf("Character" to "Personaje", "Action" to "Acción", "Item" to "Objeto", "Location" to "Lugar", "" to "Sin tipo")
-        group("Tipo", cards.map { it.type }.distinct().sorted().map { it to (typeLabels[it] ?: it) }, types)
-        group("Colección", cards.distinctBy { it.set }.sortedWith(compareBy<LorcanaCard> { it.set.toIntOrNull() ?: Int.MAX_VALUE }.thenBy { it.set }).map { it.set to "${it.set} · ${it.setName}" }, sets)
-        AlertDialog.Builder(this).setTitle("Filtros de ventas")
+        group(getString(R.string.sales_cantidad), listOf("1" to "1 copia", "2" to "2 copias", "3" to "3 copias", "4" to "4+ copias"), amounts)
+        group(getString(R.string.common_rareza), CardRarity.options(cards), rarities)
+        group(getString(R.string.common_tinta), listOf("Amber" to getString(R.string.common_ambar), "Amethyst" to getString(R.string.common_amatista), "Emerald" to getString(R.string.common_esmeralda), "Ruby" to getString(R.string.common_rubi), "Sapphire" to getString(R.string.common_zafiro), "Steel" to getString(R.string.common_acero), "" to getString(R.string.common_sin_tinta)), colors)
+        val typeLabels = mapOf("Character" to getString(R.string.common_personaje), "Action" to getString(R.string.common_accion), "Item" to getString(R.string.common_objeto), "Location" to getString(R.string.common_lugar), "" to getString(R.string.common_sin_tipo))
+        group(getString(R.string.common_tipo), cards.map { it.type }.distinct().sorted().map { it to (typeLabels[it] ?: it) }, types)
+        group(getString(R.string.common_coleccion), cards.distinctBy { it.set }.sortedWith(compareBy<LorcanaCard> { it.set.toIntOrNull() ?: Int.MAX_VALUE }.thenBy { it.set }).map { it.set to getString(R.string.sales_texto, it.set, it.setName) }, sets)
+        AlertDialog.Builder(this).setTitle(getString(R.string.sales_filtros_de_ventas))
             .setView(ScrollView(this).apply { addView(box) })
-            .setPositiveButton("Aplicar") { _, _ ->
+            .setPositiveButton(getString(R.string.common_aplicar)) { _, _ ->
                 selection = SalesFilters(CardFilters(colors.toSet(), sets.toSet(), types.toSet(), rarities.toSet()), amounts.map { it.toInt() }.toSet()); refresh()
-            }.setNeutralButton("Quitar filtros") { _, _ -> selection = SalesFilters(); refresh() }
-            .setNegativeButton("Cancelar", null).show()
+            }.setNeutralButton(getString(R.string.common_quitar_filtros)) { _, _ -> selection = SalesFilters(); refresh() }
+            .setNegativeButton(getString(R.string.common_cancelar), null).show()
     }
     private fun preview(card: LorcanaCard) {
         val view = layoutInflater.inflate(R.layout.dialog_card_preview, null)
         val countsObserver = androidx.lifecycle.Observer<Map<String, Int>?> {
-            view.findViewById<TextView>(R.id.largeCardDetails).text = "${card.identifier} · ${card.setName}\n${quantities(card)}\n${model.saleLabel(card.id)}\nPellizca para ampliar"
+            view.findViewById<TextView>(R.id.largeCardDetails).text = getString(R.string.sales_pellizca_para_ampliar, card.identifier, card.setName, quantities(card), model.saleLabel(card.id))
         }
         model.counts.observe(this, countsObserver)
         val loading = view.findViewById<TextView>(R.id.largeCardStatus)
-        val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(view).setPositiveButton("Cerrar", null).create()
+        val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(view).setPositiveButton(getString(R.string.common_cerrar), null).create()
         dialog.show()
         val root = findViewById<View>(R.id.main)
         dialog.window?.setLayout((root.width * .95).toInt(), (root.height * .9).toInt())
         val request = view.findViewById<ImageView>(R.id.largeCardImage).load(card.fullImage) {
             size(coil.size.Size.ORIGINAL)
-            listener(onSuccess = { _, _ -> loading.visibility = View.GONE }, onError = { _, _ -> loading.text = "No se pudo cargar la imagen." })
+            listener(onSuccess = { _, _ -> loading.visibility = View.GONE }, onError = { _, _ -> loading.text = getString(R.string.sales_no_se_pudo_cargar_la) })
         }
         dialog.setOnDismissListener { request.dispose(); model.counts.removeObserver(countsObserver) }
     }
@@ -168,10 +168,10 @@ class Sales : AppCompatActivity() {
             val playset = (model.total(card.id) ?: 0L) >= 4
             view.setBackgroundResource(if (playset) R.drawable.ink_panel_playset else R.drawable.ink_panel)
             view.findViewById<TextView>(R.id.cardName).text = card.name
-            view.findViewById<TextView>(R.id.cardIdentifier).text = "${card.identifier} · ${card.setName}"
+            view.findViewById<TextView>(R.id.cardIdentifier).text = getString(R.string.sales_texto, card.identifier, card.setName)
             view.findViewById<TextView>(R.id.cardCounts).text = model.saleLabel(card.id) + "\n" + quantities(card)
-            view.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) "Toca para ampliar" else "Toca para editar cantidades · Mantén para ampliar"
-            if (playset) view.findViewById<TextView>(R.id.cardRowHint).text = "Playset completo · " + view.findViewById<TextView>(R.id.cardRowHint).text
+            view.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) getString(R.string.sales_toca_para_ampliar) else getString(R.string.sales_toca_para_editar_cantidades_manten)
+            if (playset) view.findViewById<TextView>(R.id.cardRowHint).text = getString(R.string.sales_playset_completo) + view.findViewById<TextView>(R.id.cardRowHint).text
             view.findViewById<ImageView>(R.id.cardImage).load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
             return view
         }

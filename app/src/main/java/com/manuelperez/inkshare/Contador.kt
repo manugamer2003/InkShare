@@ -54,7 +54,7 @@ class Contador : AppCompatActivity() {
         val modes = findViewById<Spinner>(R.id.counterMode)
         val players = findViewById<Spinner>(R.id.counterPlayers)
         modes.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item,
-            LoreMode.entries.map { "${it.label} · ${it.target} lore" })
+            LoreMode.entries.map { getString(R.string.contador_lore, it.label, it.target) })
         modes.setSelection(model.draftMode.ordinal)
         fun playerOptions() {
             val allowed = if (model.draftMode == LoreMode.PACK_RUSH) listOf(2) else listOf(2, 3, 4)
@@ -90,20 +90,20 @@ class Contador : AppCompatActivity() {
         findViewById<Button>(R.id.startCounter).setOnClickListener {
             val minutes = timerMinutes.text.toString().toIntOrNull()
             if (timerEnabled.isChecked && (minutes == null || minutes !in 1..999)) {
-                timerMinutes.error = "Introduce entre 1 y 999 minutos"; return@setOnClickListener
+                timerMinutes.error = getString(R.string.contador_introduce_entre_1_y_999); return@setOnClickListener
             }
             model.draftMinutes = minutes?.takeIf { it in 1..999 } ?: 55
             if (model.match.value == null) model.start()
-            else AlertDialog.Builder(this).setTitle("¿Empezar otra partida?")
-                .setMessage("La nueva partida sustituirá al contador guardado.")
-                .setPositiveButton("Empezar") { _, _ -> boardSize = 0; model.start() }.setNegativeButton("Cancelar", null).show()
+            else AlertDialog.Builder(this).setTitle(getString(R.string.contador_empezar_otra_partida))
+                .setMessage(getString(R.string.contador_la_nueva_partida_sustituira_al))
+                .setPositiveButton(getString(R.string.contador_empezar)) { _, _ -> boardSize = 0; model.start() }.setNegativeButton(getString(R.string.common_cancelar), null).show()
         }
         findViewById<Button>(R.id.resumeCounter).setOnClickListener { model.configuring = false; render() }
         findViewById<Button>(R.id.undoCounter).setOnClickListener { model.undo() }
         findViewById<Button>(R.id.resetCounter).setOnClickListener {
-            AlertDialog.Builder(this).setTitle("¿Reiniciar los puntos?")
-                .setMessage("Todos volverán a 0. Se conservarán el modo y los jugadores.")
-                .setPositiveButton("Reiniciar") { _, _ -> model.restart() }.setNegativeButton("Cancelar", null).show()
+            AlertDialog.Builder(this).setTitle(getString(R.string.contador_reiniciar_los_puntos))
+                .setMessage(getString(R.string.contador_todos_volveran_a_0_se))
+                .setPositiveButton(getString(R.string.contador_resetcounter)) { _, _ -> model.restart() }.setNegativeButton(getString(R.string.common_cancelar), null).show()
         }
         findViewById<Button>(R.id.newCounter).setOnClickListener { model.configuring = true; render() }
         findViewById<Button>(R.id.exitCounter).setOnClickListener { finish() }
@@ -129,10 +129,10 @@ class Contador : AppCompatActivity() {
         if (setup || match?.winner == null) winnerAudio.stop()
         if (setup) return
         if (boardSize != match.scores.size) buildBoard(match.scores.size)
-        findViewById<TextView>(R.id.counterHeading).text = "${match.mode.label} · Objetivo: ${match.mode.target} lore"
+        findViewById<TextView>(R.id.counterHeading).text = getString(R.string.contador_objetivo_lore, match.mode.label, match.mode.target)
         findViewById<TextView>(R.id.counterWinner).apply {
             visibility = if (match.winner != null) View.VISIBLE else View.GONE
-            text = match.winner?.let { "¡Posición ${it + 1}: ${match.names[it]} gana! Puedes deshacer o restar para corregir." }.orEmpty()
+            text = match.winner?.let { getString(R.string.contador_posicion_gana_puedes_deshacer_o, it + 1, match.names[it]) }.orEmpty()
         }
         findViewById<Button>(R.id.undoCounter).isEnabled = match.history.isNotEmpty()
         match.scores.forEachIndexed { i, score ->
@@ -142,12 +142,12 @@ class Contador : AppCompatActivity() {
                 score * 100 >= match.mode.target * 60 -> Color.parseColor("#FFEB3B")
                 else -> Color.WHITE
             })
-            scoreViews[i].contentDescription = "${match.names[i]}: $score de ${match.mode.target} lore. Mantén pulsado para cambiar el color del fondo."
+            scoreViews[i].contentDescription = getString(R.string.contador_de_lore_manten_pulsado_para, match.names[i], score, match.mode.target)
             nameViews[i].text = "Posición ${i + 1} · ${match.names[i]}${if (match.winner == i) " ★" else ""}"
             plusButtons[i].isEnabled = match.winner == null
             minusButtons[i].isEnabled = score > 0
-            plusButtons[i].contentDescription = "Sumar un lore a ${match.names[i]}"
-            minusButtons[i].contentDescription = "Restar un lore a ${match.names[i]}"
+            plusButtons[i].contentDescription = getString(R.string.contador_sumar_un_lore_a, match.names[i])
+            minusButtons[i].contentDescription = getString(R.string.contador_restar_un_lore_a, match.names[i])
         }
     }
     private fun buildBoard(players: Int) {
@@ -182,7 +182,7 @@ class Contador : AppCompatActivity() {
                 val name = TextView(this).apply {
                     gravity = Gravity.CENTER; textSize = 16f; setTextColor(Color.WHITE)
                     setTypeface(null, Typeface.BOLD); maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
-                    contentDescription = "Cambiar nombre del jugador ${index + 1}"
+                    contentDescription = getString(R.string.contador_cambiar_nombre_del_jugador, index + 1)
                     setOnClickListener { rename(index) }
                 }
                 val score = OutlinedScoreView(this).apply {
@@ -204,9 +204,9 @@ class Contador : AppCompatActivity() {
                         if (winner != null) {
                             winnerAudio.play(winner + 1)
                             AlertDialog.Builder(this@Contador)
-                            .setTitle("¡Posición ${winner + 1}: ${model.match.value!!.names[winner]} gana!")
-                            .setMessage("Ha alcanzado ${model.match.value!!.mode.target} lore.")
-                            .setPositiveButton("Entendido", null).setNegativeButton("Deshacer punto") { _, _ -> model.undo() }.show()
+                            .setTitle(getString(R.string.contador_posicion_gana, winner + 1, model.match.value!!.names[winner]))
+                            .setMessage(getString(R.string.contador_ha_alcanzado_lore, model.match.value!!.mode.target))
+                            .setPositiveButton(getString(R.string.contador_entendido), null).setNegativeButton(getString(R.string.contador_deshacer_punto)) { _, _ -> model.undo() }.show()
                         }
                     }
                 }
@@ -229,11 +229,11 @@ class Contador : AppCompatActivity() {
         findViewById<View>(R.id.timerBar).visibility = if (model.timerEnabled) View.VISIBLE else View.GONE
         val seconds = (model.timer.remaining(System.currentTimeMillis()) + 999) / 1000
         findViewById<Button>(R.id.timerTime).apply {
-            text = if (seconds == 0L) "Tiempo agotado" else String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)
-            contentDescription = "Temporizador: $text. Toca para cambiar la duración."
+            text = if (seconds == 0L) getString(R.string.contador_tiempo_agotado) else String.format(java.util.Locale.ROOT, "%02d:%02d", seconds / 60, seconds % 60)
+            contentDescription = getString(R.string.contador_temporizador_toca_para_cambiar_la, text)
         }
         findViewById<Button>(R.id.timerPause).apply {
-            text = if (model.timer.running) "Pausar" else if (model.timer.pausedMs == model.timer.durationMs) "Iniciar" else "Reanudar"
+            text = if (model.timer.running) getString(R.string.contador_timerpause) else if (model.timer.pausedMs == model.timer.durationMs) getString(R.string.contador_iniciar) else getString(R.string.contador_reanudar)
             isEnabled = seconds > 0
         }
     }
@@ -243,9 +243,9 @@ class Contador : AppCompatActivity() {
             filters = arrayOf(InputFilter.LengthFilter(3))
             setText((model.timer.durationMs / 60_000).toString()); selectAll()
         }
-        val dialog = AlertDialog.Builder(this).setTitle("Duración en minutos")
-            .setMessage("Se reiniciará el temporizador con la duración indicada. Los puntos se conservan.")
-            .setView(input).setPositiveButton("Reiniciar tiempo", null).setNegativeButton("Cancelar", null).create()
+        val dialog = AlertDialog.Builder(this).setTitle(getString(R.string.contador_duraci_n_en_minutos))
+            .setMessage(getString(R.string.contador_se_reiniciara_el_temporizador_con))
+            .setView(input).setPositiveButton(getString(R.string.contador_timerreset), null).setNegativeButton(getString(R.string.common_cancelar), null).create()
         dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val minutes = input.text.toString().toIntOrNull()
             if (minutes == null || minutes !in 1..999) input.error = "Entre 1 y 999 minutos"
@@ -267,21 +267,21 @@ class Contador : AppCompatActivity() {
                 setSpan(android.text.style.ForegroundColorSpan(color), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }.toTypedArray()
-        AlertDialog.Builder(this).setTitle("Color del fondo · ${current.names[index]}")
+        AlertDialog.Builder(this).setTitle(getString(R.string.contador_color_del_fondo, current.names[index]))
             .setSingleChoiceItems(labels, backgroundColors.indexOfFirst { it.second == selected }) { dialog, choice ->
                 val color = backgroundColors[choice].second
                 colorPreferences.edit().putInt("position_$index", color).apply()
                 (panelViews.getOrNull(index)?.background as? GradientDrawable)?.setColor(color)
                 dialog.dismiss()
-            }.setNegativeButton("Cancelar", null).show()
+            }.setNegativeButton(getString(R.string.common_cancelar), null).show()
     }
     private fun rename(index: Int) {
         val current = model.match.value ?: return
         val input = EditText(this).apply { setText(current.names[index]); selectAll(); maxLines = 1; filters = arrayOf(InputFilter.LengthFilter(30)) }
-        val dialog = AlertDialog.Builder(this).setTitle("Nombre del jugador").setView(input)
-            .setPositiveButton("Guardar", null).setNegativeButton("Cancelar", null).create()
+        val dialog = AlertDialog.Builder(this).setTitle(getString(R.string.contador_nombre_del_jugador)).setView(input)
+            .setPositiveButton(getString(R.string.common_guardar), null).setNegativeButton(getString(R.string.common_cancelar), null).create()
         dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-            if (input.text.toString().isBlank()) input.error = "Escribe un nombre"
+            if (input.text.toString().isBlank()) input.error = getString(R.string.contador_escribe_un_nombre)
             else { model.rename(index, input.text.toString()); dialog.dismiss() }
         } }
         dialog.show()
