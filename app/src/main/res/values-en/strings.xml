@@ -1004,4 +1004,22 @@
     <string name="sales_copies">%1$d copies</string>
     <string name="deck_builder_active">Active deck · its copies are marked in your collection</string>
     <string name="deck_builder_row_active">★ %1$s</string>
+    <!-- Progreso por set -->
+    <string name="progress_title">Collection progress</string>
+    <string name="progress_button">Progress</string>
+    <string name="progress_loading">Calculating progress…</string>
+    <string name="progress_error">Could not calculate progress: %1$s</string>
+    <string name="progress_total">You own %1$d of %2$d different cards. Tap a set for details and missing cards.</string>
+    <string name="progress_set_title">%1$s · %2$s</string>
+    <string name="progress_row">%1$d/%2$d cards (%3$d %%) · %4$d playsets</string>
+    <string name="progress_cards">Cards: %1$d of %2$d (%3$d %%)</string>
+    <string name="progress_playsets">Complete playsets: %1$d of %2$d</string>
+    <string name="progress_by_rarity">By rarity</string>
+    <string name="progress_rarity_line">%1$s: %2$d/%3$d</string>
+    <string name="progress_missing_line">%1$s · %2$s (%3$s)</string>
+    <string name="progress_add_missing">Missing to Wishlist</string>
+    <plurals name="progress_missing_title">
+        <item quantity="one">%1$d card missing</item>
+        <item quantity="other">%1$d cards missing</item>
+    </plurals>
 </resources>

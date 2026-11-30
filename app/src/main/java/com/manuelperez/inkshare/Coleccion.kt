@@ -29,6 +29,10 @@ class Coleccion : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_coleccion)
         applyInsets()
+        findViewById<Button>(R.id.openProgress).apply {
+            visibility = if (model.readOnly) View.GONE else View.VISIBLE
+            setOnClickListener { startActivity(android.content.Intent(this@Coleccion, Progreso::class.java)) }
+        }
         findViewById<Button>(R.id.openDeckBuilder).apply {
             visibility = if (model.readOnly) View.GONE else View.VISIBLE
             setOnClickListener { startActivity(android.content.Intent(this@Coleccion, DeckBuilder::class.java)) }

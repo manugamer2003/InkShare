@@ -169,13 +169,7 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
         if (cardIds.isEmpty()) return
         try {
             checkAccount()
-            val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
-            val wishlist = db.collection("users").document(uid).collection("wishlist")
-            cardIds.distinct().chunked(400).forEach { chunk ->
-                val batch = db.batch()
-                chunk.forEach { id -> batch.set(wishlist.document(id.toString()), mapOf("cardId" to id, "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp())) }
-                batch.commit().addOnFailureListener { message.value = str(R.string.deck_builder_vm_wishlist_failed, it.localizedMessage) }
-            }
+            WishlistStore.add(uid, cardIds) { message.value = str(R.string.deck_builder_vm_wishlist_failed, it.localizedMessage) }
             message.value = str(R.string.deck_builder_vm_wishlist_added, cardIds.distinct().size)
         } catch (e: Exception) { message.value = str(R.string.deck_builder_vm_wishlist_failed, e.localizedMessage) }
     }

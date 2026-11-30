@@ -1076,4 +1076,22 @@
     <string name="sales_copies">%1$d copias</string>
     <string name="deck_builder_active">Mazo activo · sus copias se marcan en tu colección</string>
     <string name="deck_builder_row_active">★ %1$s</string>
+    <!-- Progreso por set -->
+    <string name="progress_title">Progreso de la colección</string>
+    <string name="progress_button">Progreso</string>
+    <string name="progress_loading">Calculando progreso…</string>
+    <string name="progress_error">No se pudo calcular el progreso: %1$s</string>
+    <string name="progress_total">Tienes %1$d de %2$d cartas distintas. Toca un set para ver detalles y lo que falta.</string>
+    <string name="progress_set_title">%1$s · %2$s</string>
+    <string name="progress_row">%1$d/%2$d cartas (%3$d %%) · %4$d playsets</string>
+    <string name="progress_cards">Cartas: %1$d de %2$d (%3$d %%)</string>
+    <string name="progress_playsets">Playsets completos: %1$d de %2$d</string>
+    <string name="progress_by_rarity">Por rareza</string>
+    <string name="progress_rarity_line">%1$s: %2$d/%3$d</string>
+    <string name="progress_missing_line">%1$s · %2$s (%3$s)</string>
+    <string name="progress_add_missing">Faltantes a la Wishlist</string>
+    <plurals name="progress_missing_title">
+        <item quantity="one">Te falta %1$d carta</item>
+        <item quantity="other">Te faltan %1$d cartas</item>
+    </plurals>
 </resources>
