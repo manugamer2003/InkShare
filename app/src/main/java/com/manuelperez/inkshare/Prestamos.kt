@@ -106,7 +106,7 @@ class Prestamos : AppCompatActivity() {
 
         findViewById<View>(R.id.loanDraft).visibility = if (model.composing) View.VISIBLE else View.GONE
         findViewById<Button>(R.id.newLoan).visibility = if (model.composing) View.GONE else View.VISIBLE
-        findViewById<Button>(R.id.pickFriend).text = model.friend.value?.let { "Amigo: @${it.username}" } ?: getString(R.string.prestamos_pickfriend)
+        findViewById<Button>(R.id.pickFriend).text = model.friend.value?.let { getString(R.string.prestamos_friend, it.username) } ?: getString(R.string.prestamos_pickfriend)
         listOf(R.id.pickFriend, R.id.cancelLoan, R.id.newLoan).forEach { findViewById<View>(it).isEnabled = !busy }
         findViewById<Button>(R.id.addLoanCard).isEnabled = !busy && !collection.cards.value.isNullOrEmpty()
         findViewById<Button>(R.id.saveLoan).isEnabled = !busy && model.friend.value != null && !model.draft.value.isNullOrEmpty()

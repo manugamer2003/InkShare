@@ -126,7 +126,7 @@ class Coleccion : AppCompatActivity() {
     private fun updateFilterHeader() {
         findViewById<View>(R.id.filterPanel).visibility = if (filtersExpanded) View.VISIBLE else View.GONE
         findViewById<Button>(R.id.toggleFilters).text =
-            (if (filtersExpanded) "Ocultar ▴" else "Filtros ▾") + if (filters.count > 0) " (${filters.count})" else ""
+            getString(if (filtersExpanded) R.string.coleccion_hide_filters else R.string.coleccion_show_filters) + if (filters.count > 0) " (${filters.count})" else ""
         findViewById<Button>(R.id.clearFilters).isEnabled = filters.count > 0
     }
     private fun buildFilterOptions() {

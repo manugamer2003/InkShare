@@ -97,7 +97,8 @@ class CatalogAdmin : AppCompatActivity() {
             }
         }
         if (isCards) cards = value else coconut = value
-        status.text = "Cartas: ${if (cards == null) "conservar versión publicada" else "seleccionado"}\nCoconut: ${if (coconut == null) "conservar versión publicada" else "seleccionado"}"
+        status.text = getString(R.string.catalog_admin_selection, getString(if (cards == null) R.string.catalog_admin_keep_published else R.string.catalog_admin_selected),
+            getString(if (coconut == null) R.string.catalog_admin_keep_published else R.string.catalog_admin_selected))
     }
     private fun runOperation(action: suspend () -> Unit) {
         if (busy) return

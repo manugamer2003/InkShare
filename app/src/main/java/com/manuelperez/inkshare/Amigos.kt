@@ -83,9 +83,9 @@ class Amigos : AppCompatActivity() {
         tabs.addTab(tabs.newTab().setText(getString(R.string.amigos_enviadas)))
         tabs.getTabAt(model.tab)?.select()
         fun refresh() {
-            tabs.getTabAt(0)?.text = "Amigos (${model.friends.value.orEmpty().size})"
-            tabs.getTabAt(1)?.text = "Recibidas (${model.incoming.value.orEmpty().size})"
-            tabs.getTabAt(2)?.text = "Enviadas (${model.outgoing.value.orEmpty().size})"
+            tabs.getTabAt(0)?.text = getString(R.string.amigos_tab_friends, model.friends.value.orEmpty().size)
+            tabs.getTabAt(1)?.text = getString(R.string.amigos_tab_received, model.incoming.value.orEmpty().size)
+            tabs.getTabAt(2)?.text = getString(R.string.amigos_tab_sent, model.outgoing.value.orEmpty().size)
             val rows = when (model.tab) {
                 1 -> model.incoming.value.orEmpty().map { getString(R.string.amigos_toca_para_responder, it.senderName) }
                 2 -> model.outgoing.value.orEmpty().map { getString(R.string.amigos_pendiente, it.receiverName) }

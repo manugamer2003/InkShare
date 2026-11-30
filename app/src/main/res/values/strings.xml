@@ -210,8 +210,8 @@
     <!-- Coincidencias.kt -->
     <string name="coincidencias_te_interesa">Te interesa</string>
     <string name="coincidencias_les_interesa">Les interesa</string>
-    <string name="coincidencias_te_interesa_2">Te interesa (%1$s)</string>
-    <string name="coincidencias_les_interesa_2">Les interesa (%1$s)</string>
+    <string name="coincidencias_te_interesa_2">Te interesa (%1$d)</string>
+    <string name="coincidencias_les_interesa_2">Les interesa (%1$d)</string>
     <string name="coincidencias_cartas_de_tu_wishlist_que">Cartas de tu Wishlist que tus amigos tienen a la venta.</string>
     <string name="coincidencias_cartas_que_tienes_a_la">Cartas que tienes a la venta y que están en la Wishlist de tus amigos.</string>
     <string name="coincidencias_buscando">Buscando…</string>
@@ -247,27 +247,27 @@
     <string name="common_sin_tipo">Sin tipo</string>
     <string name="coleccion_tipos_de_carta">Tipos de carta</string>
     <string name="coleccion_rarezas">Rarezas</string>
-    <string name="coleccion_pellizca_para_ampliar_doble_toque">%1$s · %2$s\nPellizca para ampliar · Doble toque para acercar\nNormal: %3$s · Foil: %4$s</string>
+    <string name="coleccion_pellizca_para_ampliar_doble_toque">%1$s · %2$s\nPellizca para ampliar · Doble toque para acercar\nNormal: %3$d · Foil: %4$d</string>
     <string name="coleccion_pedir_prestamo">Pedir préstamo</string>
     <string name="coleccion_no_se_pudo_cargar_la">No se pudo cargar la imagen. Comprueba tu conexión y vuelve a abrir la carta.</string>
-    <string name="coleccion_en_mazos_activos">En mazos activos: %1$s</string>
+    <string name="coleccion_en_mazos_activos">En mazos activos: %1$d</string>
     <string name="coleccion_sin_distinguir_normal_y_foil">\nSin distinguir normal y foil.</string>
     <!-- Contador.kt -->
-    <string name="contador_lore">%1$s · %2$s lore</string>
+    <string name="contador_lore">%1$s · %2$d lore</string>
     <string name="contador_introduce_entre_1_y_999">Introduce entre 1 y 999 minutos</string>
     <string name="contador_empezar_otra_partida">¿Empezar otra partida?</string>
     <string name="contador_la_nueva_partida_sustituira_al">La nueva partida sustituirá al contador guardado.</string>
     <string name="contador_empezar">Empezar</string>
     <string name="contador_reiniciar_los_puntos">¿Reiniciar los puntos?</string>
     <string name="contador_todos_volveran_a_0_se">Todos volverán a 0. Se conservarán el modo y los jugadores.</string>
-    <string name="contador_objetivo_lore">%1$s · Objetivo: %2$s lore</string>
-    <string name="contador_posicion_gana_puedes_deshacer_o">¡Posición %1$s: %2$s gana! Puedes deshacer o restar para corregir.</string>
-    <string name="contador_de_lore_manten_pulsado_para">%1$s: %2$s de %3$s lore. Mantén pulsado para cambiar el color del fondo.</string>
+    <string name="contador_objetivo_lore">%1$s · Objetivo: %2$d lore</string>
+    <string name="contador_posicion_gana_puedes_deshacer_o">¡Posición %1$d: %2$s gana! Puedes deshacer o restar para corregir.</string>
+    <string name="contador_de_lore_manten_pulsado_para">%1$s: %2$d de %3$d lore. Mantén pulsado para cambiar el color del fondo.</string>
     <string name="contador_sumar_un_lore_a">Sumar un lore a %1$s</string>
     <string name="contador_restar_un_lore_a">Restar un lore a %1$s</string>
-    <string name="contador_cambiar_nombre_del_jugador">Cambiar nombre del jugador %1$s</string>
-    <string name="contador_posicion_gana">¡Posición %1$s: %2$s gana!</string>
-    <string name="contador_ha_alcanzado_lore">Ha alcanzado %1$s lore.</string>
+    <string name="contador_cambiar_nombre_del_jugador">Cambiar nombre del jugador %1$d</string>
+    <string name="contador_posicion_gana">¡Posición %1$d: %2$s gana!</string>
+    <string name="contador_ha_alcanzado_lore">Ha alcanzado %1$d lore.</string>
     <string name="contador_entendido">Entendido</string>
     <string name="contador_deshacer_punto">Deshacer punto</string>
     <string name="contador_tiempo_agotado">Tiempo agotado</string>
@@ -294,7 +294,7 @@
     <string name="cuenta_no_se_pudo_resolver_los">No se pudo resolver. Los cambios siguen guardados: %1$s</string>
     <string name="common_continuar">Continuar</string>
     <!-- DeckBuilder.kt -->
-    <string name="deck_builder_cartas">%1$s · %2$s · %3$s cartas</string>
+    <string name="deck_builder_cartas">%1$s · %2$s · %3$d cartas</string>
     <string name="deck_builder_cambiar_nombre">Cambiar nombre</string>
     <string name="deck_builder_eliminar_mazo">Eliminar mazo</string>
     <string name="deck_builder_importar_desde_texto">Importar desde texto</string>
@@ -309,9 +309,9 @@
     <string name="common_aplicar">Aplicar</string>
     <string name="deck_builder_limpiar">Limpiar</string>
     <string name="deck_builder_nuevo_mazo_personalizado">Nuevo mazo personalizado</string>
-    <string name="deck_builder_elige_de_1_a_tintas">Elige de 1 a %1$s tintas</string>
+    <string name="deck_builder_elige_de_1_a_tintas">Elige de 1 a %1$d tintas</string>
     <string name="deck_builder_esta_tinta_pertenece_al_comandante">Esta tinta pertenece al comandante</string>
-    <string name="deck_builder_maximo_tintas">Máximo %1$s tintas</string>
+    <string name="deck_builder_maximo_tintas">Máximo %1$d tintas</string>
     <string name="deck_builder_elige_al_menos_una_tinta">Elige al menos una tinta</string>
     <string name="deck_builder_nuevo_mazo">Nuevo mazo %1$s</string>
     <string name="deck_builder_no_se_puede_exportar_faltan">No se puede exportar: faltan cartas o comandante en el catálogo</string>
@@ -324,15 +324,15 @@
     <string name="deck_builder_pega_una_carta_por_linea">Pega una carta por línea: cantidad y nombre completo en inglés. Se elegirá una edición legal. La importación sustituirá las cartas de este mazo y conservará su formato y comandante.</string>
     <string name="deck_builder_revisar">Revisar</string>
     <string name="deck_builder_revisa_el_texto">Revisa el texto</string>
-    <string name="deck_builder_y_errores_mas">\n… y %1$s errores más.</string>
+    <string name="deck_builder_y_errores_mas">\n… y %1$d errores más.</string>
     <string name="deck_builder_corregir">Corregir</string>
     <string name="deck_builder_se_sustituiran_las_cartas_de">Se sustituirán las cartas de «%1$s».</string>
-    <string name="deck_builder_se_guardara_como_borrador_faltan">" Se guardará como borrador: faltan %1$s cartas."</string>
+    <string name="deck_builder_se_guardara_como_borrador_faltan">" Se guardará como borrador: faltan %1$d cartas."</string>
     <string name="deck_builder_sustituir_e_importar">Sustituir e importar</string>
     <string name="deck_builder_elige_tu_comandante_coconut">Elige tu comandante Coconut</string>
     <string name="deck_builder_elegir_comandante">Elegir comandante</string>
     <string name="deck_builder_escribe_un_nombre">Escribe un nombre</string>
-    <string name="deck_builder_mis_mazos">Mis mazos (%1$s)</string>
+    <string name="deck_builder_mis_mazos">Mis mazos (%1$d)</string>
     <string name="deck_builder_cumple_las_restricciones_del_catalogo">Cumple las restricciones del catálogo.</string>
     <string name="common_filtros">Filtros</string>
     <string name="deck_builder_no_hay_cartas_con_estos">No hay cartas con estos filtros. Revisa las tintas, colecciones o ‘Solo cartas del mazo’.</string>
@@ -366,8 +366,8 @@
     <string name="live_scanner_selecciona_la_carta_y_comprueba">Selecciona la carta y comprueba la edición antes de añadirla.</string>
     <string name="live_scanner_nombre_edicion_o_numero">Nombre, edición o número</string>
     <string name="live_scanner_sin_resultados_prueba_el_nombre">Sin resultados. Prueba el nombre en inglés o el número de carta.</string>
-    <string name="live_scanner_coincidencias_se_muestran_100_escribe">%1$s coincidencias. Se muestran 100; escribe más para concretar.</string>
-    <string name="live_scanner_coincidencias_comprueba_la_edicion">%1$s coincidencias · comprueba la edición</string>
+    <string name="live_scanner_coincidencias_se_muestran_100_escribe">%1$d coincidencias. Se muestran 100; escribe más para concretar.</string>
+    <string name="live_scanner_coincidencias_comprueba_la_edicion">%1$d coincidencias · comprueba la edición</string>
     <string name="live_scanner_volver_al_escaner">Volver al escáner</string>
     <string name="live_scanner_escaneo_en_pausa_pulsa_escanear">Escaneo en pausa. Pulsa Escanear siguiente para continuar.</string>
     <string name="live_scanner_sin_linterna">Sin linterna</string>
@@ -381,7 +381,7 @@
     <string name="live_scanner_revisar_lote">Revisar lote</string>
     <string name="live_scanner_seguir_escaneando">Seguir escaneando</string>
     <string name="live_scanner_salir_sin_guardar">Salir sin guardar</string>
-    <string name="live_scanner_revisar_lote_cartas">Revisar lote · %1$s cartas</string>
+    <string name="live_scanner_revisar_lote_cartas">Revisar lote · %1$d cartas</string>
     <string name="live_scanner_reintentar_guardado">Reintentar guardado</string>
     <string name="live_scanner_guardar_lote">Guardar lote</string>
     <string name="live_scanner_comprueba_la_edicion_si_es">%1$s · %2$s\nComprueba la edición. Si es otra carta, elimínala y usa Buscar carta.</string>
@@ -392,7 +392,7 @@
     <string name="live_scanner_quitar_esta_fila">Quitar esta fila</string>
     <string name="live_scanner_introduce_cantidades_entre_0_y">Introduce cantidades entre 0 y 9999</string>
     <string name="live_scanner_maximo_de_100_filas_por">Máximo de 100 filas por lote</string>
-    <string name="live_scanner_revisar_lote_2">Revisar lote (%1$s)</string>
+    <string name="live_scanner_revisar_lote_2">Revisar lote (%1$d)</string>
     <!-- Prestamos.kt -->
     <string name="prestamos_ver">Ver</string>
     <string name="prestamos_activos">Activos</string>
@@ -409,7 +409,7 @@
     <string name="prestamos_enviar_solicitud">Enviar solicitud</string>
     <string name="prestamos_revisar">Revisar</string>
     <string name="prestamos_disponibilidad_pendiente_de_confirmar">Disponibilidad pendiente de confirmar</string>
-    <string name="prestamos_disponibles_prestadas_en_total">%1$s disponibles · %2$s prestadas · %3$s en total</string>
+    <string name="prestamos_disponibles_prestadas_en_total">%1$d disponibles · %2$d prestadas · %3$d en total</string>
     <string name="prestamos_datos_guardados">" (datos guardados)"</string>
     <string name="prestamos_tu_coleccion">"\nTu colección: "</string>
     <string name="prestamos_pedir_otro_prestamo">Pedir otro préstamo</string>
@@ -426,7 +426,7 @@
     <string name="prestamos_cartas_de_tu_coleccion">Cartas de tu colección</string>
     <string name="prestamos_cantidad">Cantidad</string>
     <string name="prestamos_anadir">Añadir</string>
-    <string name="prestamos_indica_una_cantidad_entre_1">Indica una cantidad entre 1 y %1$s</string>
+    <string name="prestamos_indica_una_cantidad_entre_1">Indica una cantidad entre 1 y %1$d</string>
     <string name="prestamos_maximo_10_cartas_acabados_distintos">Máximo 10 cartas/acabados distintos por préstamo.</string>
     <string name="prestamos_pendiente">Pendiente</string>
     <string name="prestamos_aceptada">Aceptada</string>
@@ -448,7 +448,7 @@
     <string name="prestamos_editar_cartas_pendientes">Editar cartas pendientes</string>
     <string name="prestamos_revisar_cambios">Revisar cambios</string>
     <string name="prestamos_confirmar_devolucion">Confirmar devolución</string>
-    <string name="prestamos_pendientes_de">%1$s: %2$s pendientes de %3$s</string>
+    <string name="prestamos_pendientes_de">%1$s: %2$d pendientes de %3$d</string>
     <string name="prestamos_se_cerrara_el_prestamo_y">\n\nSe cerrará el préstamo y pasará a Históricos.</string>
     <string name="prestamos_ambos_vereis_las_cantidades_actualizadas">\n\nAmbos veréis las cantidades actualizadas.</string>
     <string name="prestamos_pendiente_de_sincronizar">Pendiente de sincronizar</string>
@@ -470,11 +470,11 @@
     <string name="rules_answer_admin_no_se_pudo_guardar">No se pudo guardar: %1$s</string>
     <!-- Sales.kt -->
     <string name="sales_cartas_a_la_venta_de">Cartas a la venta de @%1$s</string>
-    <string name="sales_copias_en_venta">%1$s copias en venta</string>
-    <string name="sales_anuncios_sin_cantidad">" · %1$s anuncios sin cantidad"</string>
-    <string name="sales_cartas_distintas_en_venta_resultados">%1$s cartas distintas en venta · %2$s · %3$s resultados</string>
+    <string name="sales_copias_en_venta">%1$d copias en venta</string>
+    <string name="sales_anuncios_sin_cantidad">" · %1$d anuncios sin cantidad"</string>
+    <string name="sales_cartas_distintas_en_venta_resultados">%1$d cartas distintas en venta · %2$s · %3$d resultados</string>
     <string name="sales_cantidades_no_disponibles">Cantidades no disponibles</string>
-    <string name="sales_coleccion_normal_foil_total">Colección — Normal: %1$s · Foil: %2$s · Total: %3$s</string>
+    <string name="sales_coleccion_normal_foil_total">Colección — Normal: %1$d · Foil: %2$d · Total: %3$d</string>
     <string name="sales_indica_solo_las_copias_que">\nIndica solo las copias que vendes. Tu colección no se modifica.</string>
     <string name="sales_normales_a_la_venta">Normales a la venta</string>
     <string name="sales_foil_a_la_venta">Foil a la venta</string>
@@ -500,7 +500,7 @@
     <string name="torneos_no_hay_navegador_disponible">No hay navegador disponible</string>
     <!-- Wishlist.kt -->
     <string name="wishlist_wishlist_de">Wishlist de @%1$s</string>
-    <string name="wishlist_cartas_deseadas_resultados">%1$s cartas deseadas · %2$s resultados</string>
+    <string name="wishlist_cartas_deseadas_resultados">%1$d cartas deseadas · %2$d resultados</string>
     <string name="wishlist_filtrar_wishlist">Filtrar Wishlist</string>
     <string name="common_todas_las_rarezas">Todas las rarezas</string>
     <string name="common_todas_las_colecciones">Todas las colecciones</string>
@@ -756,7 +756,7 @@
     <string name="quantity_dialog_ajusta_las_copias_que_anadiras">Ajusta las copias que añadirás al guardar el lote.</string>
     <string name="common_normal">Normal</string>
     <string name="quantity_dialog_texto">%1$s · %2$s</string>
-    <string name="quantity_dialog_tienes_en_este_lote">%1$s · tienes %2$s · en este lote:</string>
+    <string name="quantity_dialog_tienes_en_este_lote">%1$s · tienes %2$d · en este lote:</string>
     <string name="quantity_dialog_guardando">Guardando…</string>
     <string name="quantity_dialog_hecho">Hecho</string>
     <string name="quantity_dialog_cambiar_carta">Cambiar carta</string>
@@ -990,24 +990,24 @@
     <string name="contador_position_winner">Posición %1$s · %2$s ★</string>
     <string name="deck_builder_commander_choice">%1$s · %2$s</string>
     <string name="deck_builder_legality_date">Legalidad según catálogo: %1$s. Actualiza el catálogo cuando cambien los formatos. Mazos compartidos con tu cuenta. Para editar necesitas conexión.</string>
-    <string name="deck_builder_summary_free">%1$s cartas · %2$s tintas</string>
-    <string name="deck_builder_summary">%1$s cartas · %2$s/%3$s tintas</string>
-    <string name="deck_builder_in_deck_limit">En el mazo: %1$s\nLímite por nombre: %2$s</string>
+    <string name="deck_builder_summary_free">%1$d cartas · %2$d tintas</string>
+    <string name="deck_builder_summary">%1$d cartas · %2$d/%3$d tintas</string>
+    <string name="deck_builder_in_deck_limit">En el mazo: %1$d\nLímite por nombre: %2$s</string>
     <string name="deck_builder_no_limit">sin límite</string>
-    <string name="deck_builder_in_deck_owned">En el mazo: %1$s · Tienes esta edición: %2$s</string>
-    <string name="live_scanner_batch_row">%1$s × %2$s · %3$s\n%4$s · %5$s</string>
+    <string name="deck_builder_in_deck_owned">En el mazo: %1$d · Tienes esta edición: %2$d</string>
+    <string name="live_scanner_batch_row">%1$d × %2$s · %3$s\n%4$s · %5$s</string>
     <string name="loans_vm_item_label">%1$s × %2$s · %3$s · %4$s</string>
     <string name="prestamos_request_help">Pide hasta 10 cartas/acabados a @%1$s. Tu amigo decidirá si acepta; la solicitud no reserva cartas.</string>
     <string name="prestamos_lent_to">Prestado a @%1$s</string>
     <string name="prestamos_received_from">Recibido de @%1$s</string>
-    <string name="prestamos_cards_returned">%1$s cartas devueltas · %2$s</string>
-    <string name="prestamos_cards_pending">%1$s cartas pendientes · %2$s</string>
+    <string name="prestamos_cards_returned">%1$d cartas devueltas · %2$s</string>
+    <string name="prestamos_cards_pending">%1$d cartas pendientes · %2$s</string>
     <string name="prestamos_request_from">De @%1$s · %2$s\n%3$s cartas</string>
     <string name="prestamos_request_to">A @%1$s · %2$s\n%3$s cartas</string>
     <string name="prestamos_finish_choice">%1$s · %2$s</string>
-    <string name="prestamos_in_collection">%1$s en la colección</string>
-    <string name="prestamos_loan_item">%1$s · %2$s · %3$s\nPrestadas: %4$s · Devueltas: %5$s · Pendientes: %6$s</string>
-    <string name="prestamos_loan_item_total">%1$s · %2$s · %3$s\nTotal prestado: %4$s</string>
+    <string name="prestamos_in_collection">%1$d en la colección</string>
+    <string name="prestamos_loan_item">%1$s · %2$s · %3$s\nPrestadas: %4$d · Devueltas: %5$d · Pendientes: %6$d</string>
+    <string name="prestamos_loan_item_total">%1$s · %2$s · %3$s\nTotal prestado: %4$d</string>
     <string name="prestamos_created">Creado: %1$s</string>
     <string name="prestamos_returned">"\nDevuelto: %1$s"</string>
     <string name="tournament_player">%1$s\nPuesto: %2$s · Puntos: %3$s\nVictorias: %4$s · Derrotas: %5$s · Empates: %6$s</string>
@@ -1015,4 +1015,21 @@
     <string name="tournament_vm_rounds_given">" (indicadas)"</string>
     <string name="tournament_vm_rounds_published">" (publicadas)"</string>
     <string name="tournament_vm_estimate">"\nEstimación: ≈%1$s %% de entrar al Top %2$s."</string>
+    <!-- Revisión final -->
+    <string name="amigos_tab_friends">Amigos (%1$d)</string>
+    <string name="amigos_tab_received">Recibidas (%1$d)</string>
+    <string name="amigos_tab_sent">Enviadas (%1$d)</string>
+    <string name="catalog_admin_selection">Cartas: %1$s\nCoconut: %2$s</string>
+    <string name="catalog_admin_keep_published">conservar versión publicada</string>
+    <string name="catalog_admin_selected">seleccionado</string>
+    <string name="deck_builder_import_total">Importar %1$d cartas</string>
+    <string name="deck_builder_commander">Comandante: %1$s</string>
+    <string name="deck_builder_unknown">Desconocido</string>
+    <string name="common_filters_count">Filtros (%1$d)</string>
+    <string name="prestamos_friend">Amigo: @%1$s</string>
+    <string name="rules_sheet_source">Fuente: %1$s</string>
+    <string name="coleccion_hide_filters">Ocultar ▴</string>
+    <string name="coleccion_show_filters">Filtros ▾</string>
+    <string name="deck_export_format">Formato: %1$s</string>
+    <string name="deck_export_inks">Tintas: %1$s</string>
 </resources>

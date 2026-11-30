@@ -174,7 +174,7 @@ class DeckBuilder : AppCompatActivity() {
             } else {
                 val summary = result.counts.entries.joinToString("\n") { (id, count) -> "$count × ${model.byId[id]?.card?.name}" }
                 val total = result.counts.values.sumOf { it.toLong() }
-                AlertDialog.Builder(this).setTitle("Importar $total cartas")
+                AlertDialog.Builder(this).setTitle(getString(R.string.deck_builder_import_total, total))
                     .setMessage(getString(R.string.deck_builder_se_sustituiran_las_cartas_de, deck.name) +
                         (if (total < 60) getString(R.string.deck_builder_se_guardara_como_borrador_faltan, 60 - total) else "") + "\n\n" + summary)
                     .setNegativeButton(getString(R.string.common_volver), null).setPositiveButton(getString(R.string.deck_builder_sustituir_e_importar)) { _, _ ->
@@ -239,12 +239,12 @@ class DeckBuilder : AppCompatActivity() {
             if (errors.isEmpty()) getString(R.string.deck_builder_cumple_las_restricciones_del_catalogo) else errors.joinToString("\n")
         findViewById<Button>(R.id.deckCommander).apply {
             visibility = if (deck.format == DeckFormat.COCONUT) View.VISIBLE else View.GONE
-            text = "Comandante: ${model.commanders[deck.commanderId]?.name ?: "Desconocido"}"
+            text = getString(R.string.deck_builder_commander, model.commanders[deck.commanderId]?.name ?: getString(R.string.deck_builder_unknown))
             setOnClickListener { model.commanders[deck.commanderId]?.let { commanderDetails(it, false) } }
         }
         val query = normalize(findViewById<EditText>(R.id.deckSearch).text.toString())
         val only = findViewById<CheckBox>(R.id.deckOnly).isChecked
-        findViewById<Button>(R.id.deckFilters).text = if (filterInks.isEmpty() && filterSets.isEmpty() && filterRarities.isEmpty()) getString(R.string.common_filtros) else "Filtros (${filterInks.size + filterSets.size + filterRarities.size})"
+        findViewById<Button>(R.id.deckFilters).text = if (filterInks.isEmpty() && filterSets.isEmpty() && filterRarities.isEmpty()) getString(R.string.common_filtros) else getString(R.string.common_filters_count, filterInks.size + filterSets.size + filterRarities.size)
         adapter.rows = model.catalog.value?.cards.orEmpty().filter {
             val included = (deck.counts[it.card.id] ?: 0) > 0
             (included || (it.legal(deck.format, model.today) && (deck.selectedInks.isEmpty() || deck.selectedInks.containsAll(it.card.colors)))) && (!only || included) &&

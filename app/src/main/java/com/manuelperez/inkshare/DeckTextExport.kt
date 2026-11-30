@@ -7,9 +7,9 @@ object DeckTextExport {
             .map { versions -> "${versions.sumOf { it.value.toLong() }} ${catalog.getValue(versions.first().key).card.name}" }
         return buildString {
             appendLine("# ${deck.name.replace('\n', ' ')}")
-            appendLine("# Formato: ${deck.format.label}")
-            if (deck.selectedInks.isNotEmpty()) appendLine("# Tintas: ${deck.selectedInks.joinToString()}")
-            if (deck.format == DeckFormat.COCONUT) appendLine("# Comandante: ${requireNotNull(commanders[deck.commanderId]).name}")
+            appendLine("# " + Texts.get(R.string.deck_export_format, deck.format.label))
+            if (deck.selectedInks.isNotEmpty()) appendLine("# " + Texts.get(R.string.deck_export_inks, deck.selectedInks.joinToString()))
+            if (deck.format == DeckFormat.COCONUT) appendLine("# " + Texts.get(R.string.deck_builder_commander, requireNotNull(commanders[deck.commanderId]).name))
             append(lines.joinToString("\n"))
         }
     }

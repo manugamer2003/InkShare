@@ -113,7 +113,7 @@ class RulesAnswersSheet : BottomSheetDialogFragment() {
         detail.addView(TextView(requireContext()).apply {
             text = entry.question + "\n\n" + entry.answer + "\n\n" +
                 (if (entry.reviewStatus == "pending") getString(R.string.rules_sheet_ia_pendiente_de_revision_puede) else getString(R.string.rules_sheet_revisada_por_administracion)) + "\n" +
-                entry.sourceTitle + "\nFuente: " + entry.sourceVersion + getString(R.string.rules_sheet_revision) + entry.revision
+                entry.sourceTitle + "\n" + getString(R.string.rules_sheet_source, entry.sourceVersion) + getString(R.string.rules_sheet_revision) + entry.revision
             setTextColor(Color.WHITE); textSize = 17f; setTextIsSelectable(true)
         })
         detail.addView(Button(requireContext()).apply {
@@ -129,7 +129,7 @@ class RulesAnswersSheet : BottomSheetDialogFragment() {
         })
         entry.sources.filter { it.second != entry.sourceUrl }.distinctBy { it.second }.forEach { (title, url) ->
             detail.addView(Button(requireContext()).apply {
-                text = "Fuente: $title"
+                text = getString(R.string.rules_sheet_source, title)
                 setOnClickListener {
                     try { startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
                     catch (_: android.content.ActivityNotFoundException) { Toast.makeText(context, getString(R.string.rules_sheet_no_hay_navegador_disponible), Toast.LENGTH_LONG).show() }
