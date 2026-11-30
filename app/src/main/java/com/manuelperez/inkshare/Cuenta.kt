@@ -34,6 +34,19 @@ class Cuenta : AppCompatActivity() {
             visibility = if (model.hasPrevious) View.VISIBLE else View.GONE
             setOnClickListener { confirm(getString(R.string.cuenta_importlegacy), getString(R.string.cuenta_se_subiran_las_cartas_antiguas, Session.username)) { model.importLegacy() } }
         }
+        findViewById<Button>(R.id.language).apply {
+            val labels = AppLanguage.available.map { languageName(it) }
+            text = getString(R.string.cuenta_language, languageName(AppLanguage.current()))
+            setOnClickListener {
+                val selected = AppLanguage.available.indexOf(AppLanguage.current()).coerceAtLeast(0)
+                AlertDialog.Builder(this@Cuenta).setTitle(getString(R.string.cuenta_language_title))
+                    .setSingleChoiceItems(labels.toTypedArray(), selected) { dialog, index ->
+                        dialog.dismiss()
+                        // La app se vuelve a dibujar sola con el idioma nuevo.
+                        if (index != selected) AppLanguage.set(AppLanguage.available[index])
+                    }.setNegativeButton(getString(R.string.common_cancelar), null).show()
+            }
+        }
         findViewById<Button>(R.id.logout).setOnClickListener {
             if (model.busy.value == true) return@setOnClickListener
             model.logout()
@@ -117,5 +130,10 @@ class Cuenta : AppCompatActivity() {
     }
     private fun confirm(title: String, text: String, action: () -> Unit) {
         AlertDialog.Builder(this).setTitle(title).setMessage(text).setPositiveButton(getString(R.string.common_continuar)) { _, _ -> action() }.setNegativeButton(getString(R.string.common_cancelar), null).show()
+    }
+    private fun languageName(tag: String) = when (tag) {
+        "es" -> getString(R.string.language_spanish)
+        "en" -> getString(R.string.language_english)
+        else -> getString(R.string.language_system)
     }
 }

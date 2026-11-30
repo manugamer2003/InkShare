@@ -8,7 +8,7 @@ import androidx.lifecycle.AndroidViewModel
 import java.io.File
 
 /** Atajos para leer textos de strings.xml (traducibles) desde ViewModels y otras clases. */
-fun AndroidViewModel.str(@StringRes id: Int, vararg args: Any?): String = getApplication<Application>().str(id, *args)
+fun AndroidViewModel.str(@StringRes id: Int, vararg args: Any?): String = AppLanguage.localized(getApplication<Application>()).str(id, *args)
 // Sin argumentos se usa getString(id) para no interpretar un "%" literal como formato.
 fun Context.str(@StringRes id: Int, vararg args: Any?): String = if (args.isEmpty()) getString(id) else getString(id, *args)
 
@@ -17,9 +17,31 @@ object Texts {
     private var app: Context? = null
     fun init(context: Context) { app = context.applicationContext }
     fun get(@StringRes id: Int, vararg args: Any?): String =
-        app?.str(id, *args) ?: JvmStrings.text("string", id, null, args)
+        app?.let { AppLanguage.localized(it).str(id, *args) } ?: JvmStrings.text("string", id, null, args)
     fun plural(@PluralsRes id: Int, count: Int, vararg args: Any?): String =
-        app?.resources?.getQuantityString(id, count, *args) ?: JvmStrings.text("plurals", id, count, args)
+        app?.let { AppLanguage.localized(it).resources.getQuantityString(id, count, *args) } ?: JvmStrings.text("plurals", id, count, args)
+}
+
+/**
+ * Idioma de la app elegido en Cuenta. "" = el del sistema.
+ * Las pantallas lo aplican solas (AppCompat); para los textos que se leen desde la aplicación
+ * (ViewModels, sincronización...) se crea un contexto con ese idioma.
+ */
+object AppLanguage {
+    /** Códigos de idioma disponibles; deben coincidir con res/xml/locales_config.xml y las carpetas values-xx. */
+    val available = listOf("", "es", "en")
+    fun current(): String = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales()[0]?.language.orEmpty()
+    fun set(tag: String) = androidx.appcompat.app.AppCompatDelegate.setApplicationLocales(
+        if (tag.isEmpty()) androidx.core.os.LocaleListCompat.getEmptyLocaleList() else androidx.core.os.LocaleListCompat.forLanguageTags(tag))
+    private var cached: Pair<String, Context>? = null
+    fun localized(context: Context): Context {
+        val tags = androidx.appcompat.app.AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        if (tags.isEmpty()) return context
+        cached?.let { (key, value) -> if (key == tags) return value }
+        val config = android.content.res.Configuration(context.resources.configuration)
+        config.setLocales(android.os.LocaleList.forLanguageTags(tags))
+        return context.createConfigurationContext(config).also { cached = tags to it }
+    }
 }
 
 /**

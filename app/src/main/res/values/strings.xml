@@ -982,7 +982,7 @@
         <item quantity="other">%1$d foil</item>
     </plurals>
     <string name="trade_matches_normal_and_foil">%1$s y %2$s</string>
-    <string name="trade_matches_sells">@%1$s vende %2$s</string>
+    <string name="trade_matches_sells">\@%1$s vende %2$s</string>
     <plurals name="trade_matches_wanted_by">
         <item quantity="one">La quiere %1$s</item>
         <item quantity="other">La quieren %1$s</item>
@@ -1038,5 +1038,12 @@
     <string name="coleccion_show_filters">Filtros ▾</string>
     <string name="deck_export_format">Formato: %1$s</string>
     <string name="deck_export_inks">Tintas: %1$s</string>
-    <string name="cuenta_account_info">@%1$s\n%2$s\nUID: %3$s</string>
+    <string name="cuenta_account_info">\@%1$s\n%2$s\nUID: %3$s</string>
+    <!-- Idioma -->
+    <string name="cuenta_language">Idioma: %1$s</string>
+    <string name="cuenta_language_title">Idioma de la app</string>
+    <string name="language_system">Idioma del sistema</string>
+    <!-- Cada idioma se muestra en su propio idioma -->
+    <string name="language_spanish" translatable="false">Español</string>
+    <string name="language_english" translatable="false">English</string>
 </resources>
