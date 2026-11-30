@@ -18,12 +18,17 @@ android {
         versionName = "1.1.5"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        // Solo procesadores de móvil (ARM). Quita las copias x86 del lector de texto (~23 MB);
+        // x86 solo lo usan emuladores y algunos Chromebook.
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     buildTypes {
         release {
+            // R8: elimina código y recursos no usados. Las librerías traen sus propias reglas;
+            // los recursos buscados por nombre se conservan en res/raw/keep.xml.
             optimization {
-                enable = false
+                enable = true
             }
         }
     }

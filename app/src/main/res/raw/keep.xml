@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Recursos que la app busca por nombre (getIdentifier) y que la optimización no debe quitar.
+     default_web_client_id lo genera google-services.json para el inicio de sesión con Google. -->
+<resources xmlns:tools="http://schemas.android.com/tools" tools:keep="@string/default_web_client_id" />
