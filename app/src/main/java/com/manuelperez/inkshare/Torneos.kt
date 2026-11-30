@@ -34,7 +34,7 @@ class Torneos : AppCompatActivity() {
         cut.adapter = ArrayAdapter(this, android.R.layout.simple_spinner_dropdown_item, listOf(getString(R.string.torneos_corte_publicado_sugerido), "Top 4", "Top 8"))
         findViewById<Button>(R.id.tournamentSearch).setOnClickListener {
             val total = rounds.text.toString().trim().takeIf { it.isNotEmpty() }?.toIntOrNull()
-            if (rounds.text.isNotBlank() && (total == null || total !in 1..15)) { rounds.error = "Entre 1 y 15 rondas"; return@setOnClickListener }
+            if (rounds.text.isNotBlank() && (total == null || total !in 1..15)) { rounds.error = getString(R.string.torneos_rounds_range); return@setOnClickListener }
             val top = when (cut.selectedItemPosition) { 1 -> 4; 2 -> 8; else -> null }
             model.trackedQuery = Triple(url.text.toString(), user.text.toString(), total to top)
             model.search(url.text.toString(), user.text.toString(), total, top)

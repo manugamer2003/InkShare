@@ -462,8 +462,8 @@
     <string name="sales_foil_a_la_venta">Foil a la venta</string>
     <string name="sales_quitar_de_ventas">Quitar de ventas</string>
     <string name="sales_introduce_cantidades_entre_0_y">Introduce cantidades entre 0 y 9999.</string>
-    <string name="sales_puedes_marcar_varias_opciones_sin">Puedes marcar varias opciones. Sin marcar = todas. Cantidad = normal + foil a la venta. Los anuncios antiguos sin cantidad no coinciden con este filtro.</string>
-    <string name="sales_cantidad">Cantidad</string>
+    <string name="sales_puedes_marcar_varias_opciones_sin">Puedes marcar varias opciones. Sin marcar = todas. Cantidad = copias que tienes en tu colección (normal + foil).</string>
+    <string name="sales_cantidad">Copias en tu colección</string>
     <string name="common_rareza">Rareza</string>
     <string name="common_tinta">Tinta</string>
     <string name="common_sin_tinta">Sin tinta</string>
@@ -1096,4 +1096,11 @@
     <string name="prestamos_picker_no_results">No hay cartas con esa búsqueda.</string>
     <string name="prestamos_picker_add_desc">Añadir una copia %1$s de %2$s</string>
     <string name="prestamos_picker_remove_desc">Quitar una copia %1$s de %2$s</string>
+    <string name="sales_filter_one">1 copia</string>
+    <string name="sales_filter_two">2 copias</string>
+    <string name="sales_filter_three">3 copias</string>
+    <string name="sales_filter_four">4 copias o más</string>
+    <string name="contador_minutes_range">Entre 1 y 999 minutos</string>
+    <string name="torneos_rounds_range">Entre 1 y 15 rondas</string>
+    <string name="quantity_dialog_copies_desc">%1$s: %2$d copias</string>
 </resources>

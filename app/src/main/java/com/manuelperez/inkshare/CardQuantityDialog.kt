@@ -52,7 +52,7 @@ fun AppCompatActivity.cardQuantityDialog(
             val finish = if (row.foil) getString(R.string.common_foil) else getString(R.string.common_normal)
             row.label.text = if (batch == null && loans != null) getString(R.string.quantity_dialog_texto, finish, loans.availability(card.id, row.foil, model.count(card, row.foil))) else if (batch == null) finish else getString(R.string.quantity_dialog_tienes_en_este_lote, finish, model.count(card, row.foil))
             row.count.text = quantity.toString()
-            row.count.contentDescription = "$finish: $quantity copias"
+            row.count.contentDescription = getString(R.string.quantity_dialog_copies_desc, finish, quantity)
             row.minus.isEnabled = !busy && quantity > 0
             row.plus.isEnabled = !busy && quantity < 9999
         }

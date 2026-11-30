@@ -67,9 +67,12 @@ class Sales : AppCompatActivity() {
         val wanted = model.wanted.value.orEmpty()
         val query = normalize(findViewById<EditText>(R.id.salesSearch).text.toString())
         val only = model.readOnly || findViewById<CheckBox>(R.id.salesOnly).isChecked
+        // Solo las cartas de la colección (y las que estén en venta), no todo el catálogo.
+        // El filtro de cantidad usa las copias de la colección: normal + foil.
         adapter.rows = model.cards.value.orEmpty().filter { card ->
-            (!only || card.id in wanted) && query.split(" ").all { it in card.search } &&
-                selection.matches(card, model.saleTotal(card.id))
+            val owned = model.total(card.id) ?: 0L
+            (card.id in wanted || (!only && owned > 0)) && query.split(" ").all { it in card.search } &&
+                selection.matches(card, owned)
         }
         adapter.notifyDataSetChanged()
         // Contador corto en una línea para no quitar sitio a la casilla ni empujar las cartas.
@@ -133,7 +136,7 @@ class Sales : AppCompatActivity() {
                 setOnCheckedChangeListener { _, checked -> if (checked) selected.add(key) else selected.remove(key) }
             }) }
         }
-        group(getString(R.string.sales_cantidad), listOf("1" to "1 copia", "2" to "2 copias", "3" to "3 copias", "4" to "4+ copias"), amounts)
+        group(getString(R.string.sales_cantidad), listOf("1" to getString(R.string.sales_filter_one), "2" to getString(R.string.sales_filter_two), "3" to getString(R.string.sales_filter_three), "4" to getString(R.string.sales_filter_four)), amounts)
         group(getString(R.string.common_rareza), CardRarity.options(cards), rarities)
         group(getString(R.string.common_tinta), listOf("Amber" to getString(R.string.common_ambar), "Amethyst" to getString(R.string.common_amatista), "Emerald" to getString(R.string.common_esmeralda), "Ruby" to getString(R.string.common_rubi), "Sapphire" to getString(R.string.common_zafiro), "Steel" to getString(R.string.common_acero), "" to getString(R.string.common_sin_tinta)), colors)
         val typeLabels = mapOf("Character" to getString(R.string.common_personaje), "Action" to getString(R.string.common_accion), "Item" to getString(R.string.common_objeto), "Location" to getString(R.string.common_lugar), "" to getString(R.string.common_sin_tipo))

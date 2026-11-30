@@ -24,12 +24,12 @@ class Contador : AppCompatActivity() {
     private val plusButtons = mutableListOf<Button>()
     private val minusButtons = mutableListOf<Button>()
     private val backgroundColors = listOf(
-        "Ámbar" to Color.parseColor("#FFE082"),
-        "Amatista" to Color.parseColor("#E1BEE7"),
-        "Esmeralda" to Color.parseColor("#B9F6CA"),
-        "Rubí" to Color.parseColor("#FFABAB"),
-        "Zafiro" to Color.parseColor("#B3E5FC"),
-        "Acero" to Color.parseColor("#CFD8DC")
+        R.string.common_ambar to Color.parseColor("#FFE082"),
+        R.string.common_amatista to Color.parseColor("#E1BEE7"),
+        R.string.common_esmeralda to Color.parseColor("#B9F6CA"),
+        R.string.common_rubi to Color.parseColor("#FFABAB"),
+        R.string.common_zafiro to Color.parseColor("#B3E5FC"),
+        R.string.common_acero to Color.parseColor("#CFD8DC")
     )
     private val colorPreferences by lazy { getSharedPreferences("counter_colors_${Session.uid()}", MODE_PRIVATE) }
     private var boardSize = 0
@@ -248,7 +248,7 @@ class Contador : AppCompatActivity() {
             .setView(input).setPositiveButton(getString(R.string.contador_timerreset), null).setNegativeButton(getString(R.string.common_cancelar), null).create()
         dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
             val minutes = input.text.toString().toIntOrNull()
-            if (minutes == null || minutes !in 1..999) input.error = "Entre 1 y 999 minutos"
+            if (minutes == null || minutes !in 1..999) input.error = getString(R.string.contador_minutes_range)
             else { model.setTimer(minutes); renderTimer(); dialog.dismiss() }
         } }
         dialog.show()
@@ -263,7 +263,7 @@ class Contador : AppCompatActivity() {
         val current = model.match.value ?: return
         val selected = colorPreferences.getInt("position_$index", defaultBackgrounds[index])
         val labels = backgroundColors.map { (name, color) ->
-            android.text.SpannableString("●  $name").apply {
+            android.text.SpannableString("●  " + getString(name)).apply {
                 setSpan(android.text.style.ForegroundColorSpan(color), 0, 1, android.text.Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             }
         }.toTypedArray()
