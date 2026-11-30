@@ -80,8 +80,8 @@ class Coleccion : AppCompatActivity() {
             activeDecks.usage.observe(this) { refresh() }
             activeDecks.status.observe(this) { refresh() }
         }
-        model.message.observe(this) { findViewById<TextView>(R.id.status).text = it }
-        model.syncStatus.observe(this) { findViewById<TextView>(R.id.syncStatus).text = it }
+        model.message.observe(this) { notice(R.id.status, it) }
+        model.syncStatus.observe(this) { notice(R.id.syncStatus, it) }
         model.busy.observe(this) { busy ->
             findViewById<ProgressBar>(R.id.progress).visibility = if (busy) View.VISIBLE else View.GONE
             val enabled = !busy && !model.cards.value.isNullOrEmpty()
@@ -116,10 +116,16 @@ class Coleccion : AppCompatActivity() {
         outState.putBoolean("filtersExpanded", filtersExpanded)
         super.onSaveInstanceState(outState)
     }
+    private fun notice(id: Int, text: String?) {
+        findViewById<TextView>(id).apply {
+            this.text = text
+            visibility = if (CollectionHeader.quiet(text)) View.GONE else View.VISIBLE
+        }
+    }
     private fun updateFilterHeader() {
         findViewById<View>(R.id.filterPanel).visibility = if (filtersExpanded) View.VISIBLE else View.GONE
         findViewById<Button>(R.id.toggleFilters).text =
-            "${if (filtersExpanded) "Ocultar filtros ▴" else "Filtros ▾"} (${filters.count})"
+            (if (filtersExpanded) "Ocultar ▴" else "Filtros ▾") + if (filters.count > 0) " (${filters.count})" else ""
         findViewById<Button>(R.id.clearFilters).isEnabled = filters.count > 0
     }
     private fun buildFilterOptions() {
@@ -176,8 +182,6 @@ class Coleccion : AppCompatActivity() {
         }
         adapter.notifyDataSetChanged()
         updateFilterHeader()
-        findViewById<TextView>(R.id.summary).text = "${model.counts.value.orEmpty().values.sum()} copias · ${adapter.rows.size} cartas visibles\n" +
-            if (model.readOnly) "Toca una carta para ampliarla" else "Toca para editar · Mantén pulsado para ampliar"
         findViewById<View>(R.id.empty).visibility = if (adapter.rows.isEmpty() && model.busy.value != true) View.VISIBLE else View.GONE
     }
     private fun edit(card: LorcanaCard) {

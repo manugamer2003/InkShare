@@ -54,6 +54,18 @@
         <item name="android:minHeight">48dp</item>
         <item name="android:textAllCaps">false</item>
     </style>
+    <!-- Botones de cabecera más bajos para dejar sitio a las cartas. -->
+    <style name="InkShare.Button.Compact">
+        <item name="android:minHeight">40dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="insetTop">0dp</item>
+        <item name="insetBottom">0dp</item>
+        <item name="android:textSize">14sp</item>
+    </style>
     <style name="InkShare.EditText" parent="Widget.AppCompat.EditText">
         <item name="android:background">@drawable/bg_campo_usuario</item>
         <item name="android:textColor">@color/white</item>
