@@ -38,6 +38,15 @@ class Sales : AppCompatActivity() {
         }
         findViewById<Button>(R.id.salesFilters).setOnClickListener { filters() }
         findViewById<Button>(R.id.salesBack).setOnClickListener { finish() }
+        findViewById<Button>(R.id.salesMatches).apply {
+            visibility = if (model.readOnly) View.GONE else View.VISIBLE
+            setOnClickListener {
+                val intent = android.content.Intent(this@Sales, Coincidencias::class.java)
+                // Solo se pasan las ventas si ya están sincronizadas; si no, la pantalla las lee.
+                if (model.editable.value == true) intent.putExtra("mySales", model.wanted.value.orEmpty().toIntArray())
+                startActivity(intent)
+            }
+        }
         model.cards.observe(this) { refresh() }; model.wanted.observe(this) { refresh() }; model.offers.observe(this) { refresh() }
         model.status.observe(this) { updateStatus() }
         model.countStatus.observe(this) { updateStatus() }

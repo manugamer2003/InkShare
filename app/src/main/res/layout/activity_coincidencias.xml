@@ -1,0 +1,12 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@drawable/home_background">
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Coincidencias con amigos" android:textSize="26sp" android:fontFamily="serif" android:textColor="@color/ink_heading" />
+    <TextView android:id="@+id/matchesStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:layout_marginVertical="8dp" android:accessibilityLiveRegion="polite" />
+    <com.google.android.material.tabs.TabLayout android:id="@+id/matchesTabs" android:layout_width="match_parent" android:layout_height="wrap_content" app:tabMode="fixed" app:tabGravity="fill" />
+    <TextView android:id="@+id/matchesHint" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:layout_marginTop="8dp" />
+    <TextView android:id="@+id/matchesEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:visibility="gone" android:layout_marginVertical="8dp" />
+    <ListView android:id="@+id/matchesCards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:divider="@android:color/transparent" android:dividerHeight="8dp" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp">
+        <Button android:id="@+id/matchesReload" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Actualizar" />
+        <Button android:id="@+id/matchesBack" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:text="Volver" />
+    </LinearLayout>
+</LinearLayout>

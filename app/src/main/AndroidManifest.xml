@@ -33,6 +33,7 @@
     <activity android:name=".Torneos" android:screenOrientation="portrait" android:exported="false" android:windowSoftInputMode="adjustResize" />
     <activity android:name=".CatalogAdmin" android:screenOrientation="portrait" android:exported="false" />
     <activity android:name=".Sales" android:screenOrientation="portrait" android:exported="false" />
+    <activity android:name=".Coincidencias" android:screenOrientation="portrait" android:exported="false" />
     <activity android:name=".AppUpdateActivity" android:screenOrientation="portrait" android:exported="false" />
     <activity android:name=".RulesAnswerAdmin" android:screenOrientation="portrait" android:exported="false" android:windowSoftInputMode="adjustResize" />
   </application>
