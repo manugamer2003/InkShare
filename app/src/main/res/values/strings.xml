@@ -458,7 +458,6 @@
     <string name="rules_answer_admin_no_se_pudo_guardar">No se pudo guardar: %1$s</string>
     <!-- Sales.kt -->
     <string name="sales_cartas_a_la_venta_de">Cartas a la venta de @%1$s</string>
-    <string name="sales_anuncios_sin_cantidad">" · %1$d anuncios sin cantidad"</string>
     <string name="sales_cantidades_no_disponibles">Cantidades no disponibles</string>
     <string name="sales_coleccion_normal_foil_total">Colección — Normal: %1$d · Foil: %2$d · Total: %3$d</string>
     <string name="sales_indica_solo_las_copias_que">\nIndica solo las copias que vendes. Tu colección no se modifica.</string>

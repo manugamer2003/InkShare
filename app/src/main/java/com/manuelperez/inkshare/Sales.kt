@@ -72,9 +72,8 @@ class Sales : AppCompatActivity() {
                 selection.matches(card, model.saleTotal(card.id))
         }
         adapter.notifyDataSetChanged()
-        val unspecified = wanted.count { model.saleTotal(it) == null }
-        val copies = getString(R.string.sales_copies, wanted.sumOf { model.saleTotal(it) ?: 0L }) +
-            if (unspecified > 0) getString(R.string.sales_anuncios_sin_cantidad, unspecified) else ""
+        // Contador corto en una línea para no quitar sitio a la casilla ni empujar las cartas.
+        val copies = getString(R.string.sales_copies, wanted.sumOf { model.saleTotal(it) ?: 0L })
         findViewById<TextView>(R.id.salesCount).text = getString(R.string.sales_count_short, wanted.size, copies)
         findViewById<Button>(R.id.salesFilters).text = if (selection.count == 0) getString(R.string.common_filtros) else getString(R.string.common_filters_count, selection.count)
         findViewById<TextView>(R.id.salesEmpty).visibility = if (adapter.rows.isEmpty()) View.VISIBLE else View.GONE

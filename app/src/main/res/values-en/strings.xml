@@ -429,7 +429,6 @@
     <string name="rules_answer_admin_guardada_vuelve_al_historial_y">Saved. Go back to history and tap Search to refresh it.</string>
     <string name="rules_answer_admin_no_se_pudo_guardar">Could not save: %1$s</string>
     <string name="sales_cartas_a_la_venta_de">\@%1$s\'s cards for sale</string>
-    <string name="sales_anuncios_sin_cantidad">" · %1$d listings without quantity"</string>
     <string name="sales_cantidades_no_disponibles">Quantities not available</string>
     <string name="sales_coleccion_normal_foil_total">Collection — Normal: %1$d · Foil: %2$d · Total: %3$d</string>
     <string name="sales_indica_solo_las_copias_que">\nEnter only the copies you are selling. Your collection is not changed.</string>
