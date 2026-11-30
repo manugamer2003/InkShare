@@ -23,7 +23,7 @@ class TradeMatchesViewModel(app: Application, state: SavedStateHandle) : Android
     val cards = MutableLiveData<Map<Int, LorcanaCard>>(emptyMap())
     val wanted = MutableLiveData<List<WantedMatch>>(emptyList())
     val offered = MutableLiveData<List<OfferedMatch>>(emptyList())
-    val status = MutableLiveData("Buscando coincidencias con tus amigos…")
+    val status = MutableLiveData(str(R.string.trade_matches_vm_buscando_coincidencias_con_tus_amigos))
     val busy = MutableLiveData(false)
     var tab = 0
     private var job: Job? = null
@@ -35,12 +35,12 @@ class TradeMatchesViewModel(app: Application, state: SavedStateHandle) : Android
                     CardCatalog.parse(CatalogUpdates.read(app, CatalogPackage.CARDS)).associateBy { it.id }
                 }
             } catch (e: CancellationException) { throw e }
-            catch (_: Exception) { status.value = "No se pudo cargar el catálogo." }
+            catch (_: Exception) { status.value = str(R.string.trade_matches_vm_no_se_pudo_cargar_el) }
         }
         load()
     }
 
-    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == viewer) { "La sesión ha cambiado. Vuelve a entrar." }
+    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == viewer) { str(R.string.trade_matches_vm_la_sesion_ha_cambiado_vuelve) }
 
     private fun cardId(doc: DocumentSnapshot): Int? =
         doc.getLong("cardId")?.takeIf { it in 1..Int.MAX_VALUE.toLong() && doc.id == it.toString() }?.toInt()
@@ -53,7 +53,7 @@ class TradeMatchesViewModel(app: Application, state: SavedStateHandle) : Android
     fun load() {
         if (job?.isActive == true) return
         busy.value = true
-        status.value = "Buscando coincidencias con tus amigos…"
+        status.value = str(R.string.trade_matches_vm_buscando_coincidencias_con_tus_amigos)
         job = viewModelScope.launch {
             try {
                 checkAccount()
@@ -85,14 +85,14 @@ class TradeMatchesViewModel(app: Application, state: SavedStateHandle) : Android
                 wanted.value = TradeMatches.wanted(myWishlist, ok.associate { it.first to it.second })
                 offered.value = TradeMatches.offered(mySales, ok.associate { it.first to it.third })
                 status.value = when {
-                    friends.isEmpty() -> "Todavía no tienes amigos. Añádelos en Amigos para ver coincidencias."
-                    myWishlist.isEmpty() && mySales.isEmpty() -> "Tu Wishlist y tus ventas están vacías. Marca cartas para encontrar coincidencias."
+                    friends.isEmpty() -> str(R.string.trade_matches_vm_todavia_no_tienes_amigos_anadelos)
+                    myWishlist.isEmpty() && mySales.isEmpty() -> str(R.string.trade_matches_vm_tu_wishlist_y_tus_ventas)
                     else -> "Revisados ${ok.size} de ${friends.size} amigos." +
-                        if (unavailable > 0) " $unavailable no disponibles (sin conexión o amistad no mutua)." else ""
+                        if (unavailable > 0) str(R.string.trade_matches_vm_no_disponibles_sin_conexion_o, unavailable) else ""
                 }
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) {
-                status.value = "No se pudieron buscar coincidencias. Comprueba la conexión. ${e.localizedMessage.orEmpty()}"
+                status.value = str(R.string.trade_matches_vm_no_se_pudieron_buscar_coincidencias, e.localizedMessage.orEmpty())
             } finally { busy.value = false }
         }
     }

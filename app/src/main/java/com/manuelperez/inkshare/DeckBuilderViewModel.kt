@@ -31,7 +31,7 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
     var commanders = emptyMap<Int, CoconutCommander>()
         private set
     val busy = MutableLiveData(true)
-    val message = MutableLiveData("Cargando mazos…")
+    val message = MutableLiveData(str(R.string.deck_builder_vm_cargando_mazos))
     var ready = false
         private set
     val today get() = SimpleDateFormat("yyyy-MM-dd", Locale.ROOT).format(Date())
@@ -53,7 +53,7 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
                 ready = true
                 connectCloud()
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "No se pudieron leer los mazos. Se conserva el archivo: ${e.localizedMessage}" }
+            catch (e: Exception) { message.value = str(R.string.deck_builder_vm_no_se_pudieron_leer_los, e.localizedMessage) }
             finally { busy.value = false; pendingCloud?.let { (values, cached, versions) -> pendingCloud = null; applyCloud(values, cached, versions) } }
         }
     }
@@ -62,7 +62,7 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
         connecting = true
         viewModelScope.launch {
             try {
-                message.value = "Conectando mazos con el ordenador…"
+                message.value = str(R.string.deck_builder_vm_conectando_mazos_con_el_ordenador)
                 withContext(Dispatchers.IO) { storage.backupBeforeCloud() }
                 cloud.importLocal(decks.value.orEmpty())
                 checkAccount()
@@ -72,17 +72,17 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
                 }, { error ->
                     cloudReady = false
                     cloudListener?.remove(); cloudListener = null
-                    message.value = "No se pudieron sincronizar los mazos: "+error.localizedMessage+". Se conserva la copia local; reintenta al hacer un cambio."
+                    message.value = str(R.string.deck_builder_vm_no_se_pudieron_sincronizar_los)+error.localizedMessage+str(R.string.deck_builder_vm_se_conserva_la_copia_local)
                 })
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "Mazos locales conservados. No se pudo conectar: "+e.localizedMessage+". Reintenta al hacer un cambio." }
+            catch (e: Exception) { message.value = str(R.string.deck_builder_vm_mazos_locales_conservados_no_se)+e.localizedMessage+str(R.string.deck_builder_vm_reintenta_al_hacer_un_cambio) }
             finally { connecting = false }
         }
     }
     private fun applyCloud(incoming: List<SavedDeck>, cached: Boolean, versions: Map<String, Long>) {
         cloudReady = !cached
         if (cached && !hasServerSnapshot) {
-            message.value = "Mazos de este móvil. Conecta a internet para sincronizar y editar."
+            message.value = str(R.string.deck_builder_vm_mazos_de_este_movil_conecta)
             return
         }
         if (!cached) hasServerSnapshot = true
@@ -99,20 +99,20 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
         decks.value = values
         selected.value = values.find { it.id == active }
         state["deckId"] = selected.value?.id
-        message.value = if (cached) "Copia local. Necesitas conexión para guardar cambios." else "Mazos sincronizados con tu cuenta."
+        message.value = if (cached) str(R.string.deck_builder_vm_copia_local_necesitas_conexion_para) else str(R.string.deck_builder_vm_mazos_sincronizados_con_tu_cuenta)
         // Capture each received snapshot before switching threads; disk writes are serialized.
         viewModelScope.launch {
             try { diskMutex.withLock { withContext(Dispatchers.IO) { storage.write(values) } } }
             catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "Sincronizado, pero no se pudo actualizar la copia local: "+e.localizedMessage }
+            catch (e: Exception) { message.value = str(R.string.deck_builder_vm_sincronizado_pero_no_se_pudo)+e.localizedMessage }
         }
     }
     override fun onCleared() { cloudListener?.remove(); super.onCleared() }
-    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == uid) { "La sesión ha cambiado" }
+    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == uid) { str(R.string.deck_builder_vm_la_sesion_ha_cambiado) }
     fun select(deck: SavedDeck?) { if (busy.value == true) return; selected.value = deck; state["deckId"] = deck?.id }
     private fun save(transform: (List<SavedDeck>) -> Pair<List<SavedDeck>, String?>) {
         if (!ready || busy.value == true) return
-        if (!cloudReady) { message.value = "Conecta a internet para editar mazos sincronizados."; connectCloud(); return }
+        if (!cloudReady) { message.value = str(R.string.deck_builder_vm_conecta_a_internet_para_editar); connectCloud(); return }
         busy.value = true
         viewModelScope.launch {
             try {
@@ -128,15 +128,15 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
                 decks.value = values
                 selected.value = values.find { it.id == active }
                 state["deckId"] = active
-                message.value = "Guardado y sincronizado con el ordenador."
+                message.value = str(R.string.deck_builder_vm_guardado_y_sincronizado_con_el)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "No se guardó el cambio: ${e.localizedMessage}" }
+            catch (e: Exception) { message.value = str(R.string.deck_builder_vm_no_se_guardo_el_cambio, e.localizedMessage) }
             finally { busy.value = false; pendingCloud?.let { (values, cached, versions) -> pendingCloud = null; applyCloud(values, cached, versions) } }
         }
     }
     fun create(format: DeckFormat, name: String, commanderId: Int? = null, selectedInks: Set<String> = emptySet()) = save { existing ->
-        require(format != DeckFormat.COCONUT || commanders.containsKey(commanderId)) { "Elige un comandante" }
-        require(name.trim().length in 1..80) { "Escribe un nombre de 1 a 80 caracteres" }
+        require(format != DeckFormat.COCONUT || commanders.containsKey(commanderId)) { str(R.string.deck_builder_vm_elige_un_comandante) }
+        require(name.trim().length in 1..80) { str(R.string.deck_builder_vm_escribe_un_nombre_de_1) }
         require(selectedInks.isNotEmpty() && selectedInks.size <= if (format == DeckFormat.CUSTOM) 6 else if (format == DeckFormat.COCONUT) 3 else 2)
         require(DeckRules.inks.containsAll(selectedInks))
         require(format != DeckFormat.COCONUT || selectedInks.containsAll(commanders[commanderId]!!.colors))
@@ -144,19 +144,19 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
         (existing + deck) to deck.id
     }
     fun change(cardId: Int, delta: Int) = save { existing ->
-        val deck = checkNotNull(existing.find { it.id == selected.value?.id }) { "El mazo ya no existe" }
+        val deck = checkNotNull(existing.find { it.id == selected.value?.id }) { str(R.string.deck_builder_vm_el_mazo_ya_no_existe) }
         val updated = DeckRules.change(deck, cardId, delta, byId, today, commanders)
         existing.map { if (it.id == deck.id) updated else it } to deck.id
     }
     fun importText(deckId: String, text: String) = save { existing ->
-        val deck = checkNotNull(existing.find { it.id == deckId }) { "El mazo ya no existe" }
+        val deck = checkNotNull(existing.find { it.id == deckId }) { str(R.string.deck_builder_vm_el_mazo_ya_no_existe) }
         val result = DeckTextImport.parse(text, deck, byId, today, commanders)
         require(result.errors.isEmpty()) { result.errors.joinToString("\n") }
         existing.map { if (it.id == deck.id) it.copy(counts = result.counts) else it } to deck.id
     }
     fun rename(name: String) = save { existing ->
-        require(name.trim().length in 1..80) { "Nombre de 1 a 80 caracteres" }
-        val deck = checkNotNull(existing.find { it.id == selected.value?.id }) { "El mazo ya no existe" }
+        require(name.trim().length in 1..80) { str(R.string.deck_builder_vm_nombre_de_1_a_80) }
+        val deck = checkNotNull(existing.find { it.id == selected.value?.id }) { str(R.string.deck_builder_vm_el_mazo_ya_no_existe) }
         existing.map { if (it.id == deck.id) it.copy(name = name.trim()) else it } to deck.id
     }
     fun delete() = save { existing -> existing.filterNot { it.id == selected.value?.id } to null }

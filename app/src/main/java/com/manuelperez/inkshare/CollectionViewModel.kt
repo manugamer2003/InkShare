@@ -23,8 +23,8 @@ class CollectionViewModel(app: Application, state: SavedStateHandle) : AndroidVi
     private var viewing = false
     val cards = MutableLiveData<List<LorcanaCard>>(emptyList())
     val counts = MutableLiveData<Map<String, Int>>(emptyMap())
-    val message = MutableLiveData("Cargando catálogo…")
-    val syncStatus = MutableLiveData("Conectando con tu colección en Firebase…")
+    val message = MutableLiveData(str(R.string.collection_vm_cargando_catalogo))
+    val syncStatus = MutableLiveData(str(R.string.collection_vm_conectando_con_tu_coleccion_en))
     val busy = MutableLiveData(false)
     val candidates = MutableLiveData<List<LorcanaCard>?>(null)
     private val repository = CollectionRepository(ownerUid)
@@ -37,13 +37,13 @@ class CollectionViewModel(app: Application, state: SavedStateHandle) : AndroidVi
                 cards.value = withContext(Dispatchers.IO) {
                     CardCatalog.parse(CatalogUpdates.read(app, CatalogPackage.CARDS))
                 }
-                message.value = "${cards.value!!.size} cartas · nombres en inglés"
+                message.value = str(R.string.collection_vm_cartas_nombres_en_ingles, cards.value!!.size)
                 if (!readOnly || viewing) startListening()
                 if (!readOnly) viewModelScope.launch {
                     CollectionSync.account(ownerUid).updates.collect { syncStatus.value = it.text }
                 }
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "Error al cargar: ${e.localizedMessage}" }
+            catch (e: Exception) { message.value = str(R.string.collection_vm_error_al_cargar, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
@@ -54,15 +54,15 @@ class CollectionViewModel(app: Application, state: SavedStateHandle) : AndroidVi
             // Never display cached private data without a fresh server authorization.
             counts.value = if (readOnly && cached) emptyMap() else values
             if (readOnly) syncStatus.value = when {
-                readOnly && cached -> "Conecta a Internet para comprobar que sois amigos mutuos."
-                readOnly -> "Colección de @$ownerName · Solo lectura"
-                cached -> "Guardado en el móvil. Pendiente de sincronizar."
-                else -> "Colección sincronizada con Firebase"
+                readOnly && cached -> str(R.string.collection_vm_conecta_a_internet_para_comprobar)
+                readOnly -> str(R.string.collection_vm_coleccion_de_solo_lectura, ownerName)
+                cached -> str(R.string.collection_vm_guardado_en_el_movil_pendiente)
+                else -> str(R.string.collection_vm_coleccion_sincronizada_con_firebase)
             }
         }, { error ->
             if (readOnly) counts.value = emptyMap()
-            syncStatus.value = if (readOnly) "No se puede ver esta colección. Debéis teneros añadidos mutuamente y estar conectados. Comprueba también las reglas de Firebase."
-                else "Error al sincronizar: ${error.localizedMessage}. Comprueba la conexión y las reglas de Firestore."
+            syncStatus.value = if (readOnly) str(R.string.collection_vm_no_se_puede_ver_esta)
+                else str(R.string.collection_vm_error_al_sincronizar_comprueba_la, error.localizedMessage)
         })
     }
     fun openSharedView() {
@@ -83,25 +83,25 @@ class CollectionViewModel(app: Application, state: SavedStateHandle) : AndroidVi
         viewModelScope.launch {
             try {
                 repository.change(card, foil, delta)
-                message.value = "Cambio guardado en el móvil. La sincronización es automática."
+                message.value = str(R.string.collection_vm_cambio_guardado_en_el_movil)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "No se pudo guardar el cambio en el móvil: ${e.localizedMessage}." }
+            catch (e: Exception) { message.value = str(R.string.collection_vm_no_se_pudo_guardar_el, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
     fun scan(uri: Uri) {
         if (readOnly || busy.value == true || cards.value.isNullOrEmpty()) return
         busy.value = true
-        message.value = "Leyendo la fotografía…"
+        message.value = str(R.string.collection_vm_leyendo_la_fotografia)
         viewModelScope.launch {
             try {
                 val image = withContext(Dispatchers.IO) { InputImage.fromFilePath(getApplication(), uri) }
                 val text = recognizer.process(image).await().text
                 val catalogue = cards.value.orEmpty()
                 candidates.value = withContext(Dispatchers.Default) { CardCatalog.match(catalogue, text) }
-                message.value = if (candidates.value.isNullOrEmpty()) "Sin coincidencias. Prueba otra foto o busca por nombre." else "Verifica la edición y el acabado antes de añadir."
+                message.value = if (candidates.value.isNullOrEmpty()) str(R.string.collection_vm_sin_coincidencias_prueba_otra_foto) else str(R.string.collection_vm_verifica_la_edicion_y_el)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { message.value = "No se pudo leer la foto: ${e.localizedMessage}" }
+            catch (e: Exception) { message.value = str(R.string.collection_vm_no_se_pudo_leer_la, e.localizedMessage) }
             finally { busy.value = false }
         }
     }

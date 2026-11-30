@@ -13,7 +13,7 @@ class WishlistViewModel(app: Application, state: SavedStateHandle) : AndroidView
     val readOnly = owner != viewer
     val cards = MutableLiveData<List<LorcanaCard>>(emptyList())
     val wanted = MutableLiveData<Set<Int>>(emptySet())
-    val status = MutableLiveData("Cargando Wishlist…")
+    val status = MutableLiveData(str(R.string.wishlist_vm_cargando_wishlist))
     val editable = MutableLiveData(false)
     private val ref = FirebaseFirestore.getInstance().collection("users").document(owner).collection("wishlist")
     private var listener: ListenerRegistration? = null
@@ -22,32 +22,32 @@ class WishlistViewModel(app: Application, state: SavedStateHandle) : AndroidView
             try {
                 cards.value = withContext(Dispatchers.IO) { CardCatalog.parse(CatalogUpdates.read(app, CatalogPackage.CARDS)) }
             } catch (e: CancellationException) { throw e }
-            catch (_: Exception) { status.value = "No se pudo cargar el catálogo." }
+            catch (_: Exception) { status.value = str(R.string.wishlist_vm_no_se_pudo_cargar_el) }
         }
     }
     fun start() {
         if (listener != null) return
         listener = ref.addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
             if (FirebaseAuth.getInstance().currentUser?.uid != viewer) {
-                wanted.value = emptySet(); editable.value = false; status.value = "La sesión ha cambiado. Vuelve a entrar."; return@addSnapshotListener
+                wanted.value = emptySet(); editable.value = false; status.value = str(R.string.wishlist_vm_la_sesion_ha_cambiado_vuelve); return@addSnapshotListener
             }
             if (error != null) {
                 wanted.value = emptySet(); editable.value = false
-                status.value = if (readOnly) "No se puede consultar esta Wishlist. Necesitas conexión y amistad mutua."
-                    else "No se pudo acceder a Wishlist. Comprueba la conexión y que las reglas de Firebase estén actualizadas."
+                status.value = if (readOnly) str(R.string.wishlist_vm_no_se_puede_consultar_esta)
+                    else str(R.string.wishlist_vm_no_se_pudo_acceder_a)
             } else if (snapshot != null) {
                 if (readOnly && snapshot.metadata.isFromCache) {
-                    wanted.value = emptySet(); status.value = "Conecta para comprobar la amistad y cargar la Wishlist."; return@addSnapshotListener
+                    wanted.value = emptySet(); status.value = str(R.string.wishlist_vm_conecta_para_comprobar_la_amistad); return@addSnapshotListener
                 }
                 wanted.value = snapshot.documents.mapNotNull { doc ->
                     doc.getLong("cardId")?.takeIf { it in 1..Int.MAX_VALUE.toLong() && doc.id == it.toString() }?.toInt()
                 }.toSet()
                 editable.value = !readOnly
                 status.value = when {
-                    snapshot.metadata.hasPendingWrites() -> "Cambios guardados en el móvil, pendientes de sincronizar."
-                    snapshot.metadata.isFromCache -> "Mostrando datos del móvil. Se sincronizarán al conectar."
-                    readOnly -> "Wishlist compartida · Solo lectura"
-                    else -> "Wishlist sincronizada con Firebase. Toca una carta para marcarla o desmarcarla."
+                    snapshot.metadata.hasPendingWrites() -> str(R.string.wishlist_vm_cambios_guardados_en_el_movil)
+                    snapshot.metadata.isFromCache -> str(R.string.wishlist_vm_mostrando_datos_del_movil_se)
+                    readOnly -> str(R.string.wishlist_vm_wishlist_compartida_solo_lectura)
+                    else -> str(R.string.wishlist_vm_wishlist_sincronizada_con_firebase_toca)
                 }
             }
         }
@@ -62,7 +62,7 @@ class WishlistViewModel(app: Application, state: SavedStateHandle) : AndroidView
         val doc = ref.document(card.id.toString())
         val task = if (card.id in wanted.value.orEmpty()) doc.delete() else doc.set(mapOf("cardId" to card.id, "updatedAt" to FieldValue.serverTimestamp()))
         task.addOnFailureListener {
-            if (FirebaseAuth.getInstance().currentUser?.uid == viewer) status.value = "No se pudo guardar el cambio. Revisa las reglas de Firebase y la conexión."
+            if (FirebaseAuth.getInstance().currentUser?.uid == viewer) status.value = str(R.string.wishlist_vm_no_se_pudo_guardar_el)
         }
     }
     override fun onCleared() { stop() }

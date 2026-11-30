@@ -17,7 +17,7 @@ import org.json.JSONObject
 
 class CloudViewModel(app: Application) : AndroidViewModel(app) {
     val busy = MutableLiveData(false)
-    val status = MutableLiveData("Los cambios se guardan en el móvil y se envían automáticamente. Las copias adicionales e importaciones necesitan Internet.")
+    val status = MutableLiveData(str(R.string.cloud_vm_los_cambios_se_guardan_en))
     val email = MutableLiveData(FirebaseAuth.getInstance().currentUser?.email)
     private val uid = Session.uid()
     private val repository = CollectionRepository(uid)
@@ -28,10 +28,10 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
         busy.value = true
         viewModelScope.launch {
             try {
-                check(FirebaseAuth.getInstance().currentUser?.uid == uid) { "La sesión ha cambiado" }
+                check(FirebaseAuth.getInstance().currentUser?.uid == uid) { str(R.string.cloud_vm_la_sesion_ha_cambiado) }
                 block()
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = "No se completó: ${e.localizedMessage}. Si una importación se interrumpe, puedes repetirla sin duplicar cantidades." }
+            catch (e: Exception) { status.value = str(R.string.cloud_vm_no_se_completo_si_una, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
@@ -46,21 +46,21 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
     fun backup() = action {
         val values = repository.serverCounts()
         backupRef().set(mapOf("schemaVersion" to 1, "counts" to values)).await()
-        status.value = "Copia adicional guardada: ${values.values.sum()} cartas."
+        status.value = str(R.string.cloud_vm_copia_adicional_guardada_cartas, values.values.sum())
     }
     private suspend fun merge(values: Map<String, Int>) {
         val cards = withContext(Dispatchers.IO) {
             CardCatalog.parse(CatalogUpdates.read(getApplication<Application>(), CatalogPackage.CARDS))
         }
-        repository.mergePrevious(values, cards) { done, total -> status.value = "Importando a Firebase: $done de $total…" }
-        status.value = "Importación terminada en Firebase. Se conserva la cantidad mayor para cada carta y acabado."
+        repository.mergePrevious(values, cards) { done, total -> status.value = str(R.string.cloud_vm_importando_a_firebase_de, done, total) }
+        status.value = str(R.string.cloud_vm_importacion_terminada_en_firebase_se)
     }
     fun restore() = action {
         val snapshot = backupRef().get(Source.SERVER).await()
-        require(snapshot.exists() && snapshot.getLong("schemaVersion") == 1L) { "No hay una copia compatible" }
-        val raw = snapshot.get("counts") as? Map<*, *> ?: error("La copia no contiene cantidades")
+        require(snapshot.exists() && snapshot.getLong("schemaVersion") == 1L) { str(R.string.cloud_vm_no_hay_una_copia_compatible) }
+        val raw = snapshot.get("counts") as? Map<*, *> ?: error(str(R.string.cloud_vm_la_copia_no_contiene_cantidades))
         val values = raw.entries.associate { (key, value) ->
-            require(key is String && value is Long && value in 0L..9999L) { "Copia no válida" }
+            require(key is String && value is Long && value in 0L..9999L) { str(R.string.cloud_vm_copia_no_valida) }
             key to value.toInt()
         }
         merge(values)
@@ -71,7 +71,7 @@ class CloudViewModel(app: Application) : AndroidViewModel(app) {
             // Prefer the previous per-account collection. Never merge another signed-in account's local data.
             val text = app.getSharedPreferences("inkshare_collection_$uid", Context.MODE_PRIVATE).getString("counts", null)
                 ?: app.getSharedPreferences("inkshare_collection", Context.MODE_PRIVATE).getString("counts", null)
-                ?: error("No hay una colección anterior")
+                ?: error(str(R.string.cloud_vm_no_hay_una_coleccion_anterior))
             val json = JSONObject(text)
             json.keys().asSequence().associateWith { json.getInt(it) }
         }

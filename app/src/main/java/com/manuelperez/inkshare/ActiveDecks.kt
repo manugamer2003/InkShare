@@ -20,7 +20,7 @@ object ActiveDeckUsage {
 }
 class ActiveDecks(app: Application) : AndroidViewModel(app) {
     val usage = MutableLiveData<Map<Int, List<CardDeckUsage>>>(emptyMap())
-    val status = MutableLiveData("Consultando mazos activos…")
+    val status = MutableLiveData(str(R.string.active_decks_consultando_mazos_activos))
     private var listener: ListenerRegistration? = null
     private var started = false
     fun start() {
@@ -35,8 +35,8 @@ class ActiveDecks(app: Application) : AndroidViewModel(app) {
             catch (_: Exception) { }
             listener = DeckCloudRepository(uid).listen({ decks, cached, _ ->
                 usage.value = ActiveDeckUsage.index(decks)
-                status.value = if (cached) "Mazos activos: copia local, pendiente de conexión" else ""
-            }, { status.value = "No se pudieron actualizar los mazos activos. Comprueba la conexión." })
+                status.value = if (cached) str(R.string.active_decks_mazos_activos_copia_local_pendiente) else ""
+            }, { status.value = str(R.string.active_decks_no_se_pudieron_actualizar_los) })
         }
     }
     override fun onCleared() { listener?.remove() }

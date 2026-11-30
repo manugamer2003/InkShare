@@ -17,7 +17,7 @@ import kotlinx.coroutines.*
 import java.io.File
 
 class AppUpdateModel(app: Application) : AndroidViewModel(app) {
-    val status = MutableLiveData("Comprobando actualizaciones…")
+    val status = MutableLiveData(str(R.string.app_update_activity_comprobando_actualizaciones))
     val release = MutableLiveData<AppRelease?>(null)
     val progress = MutableLiveData(0)
     val busy = MutableLiveData(false)
@@ -29,16 +29,16 @@ class AppUpdateModel(app: Application) : AndroidViewModel(app) {
         busy.value = true
         job = viewModelScope.launch {
             try {
-                status.value = "Comprobando actualizaciones…"
+                status.value = str(R.string.app_update_activity_comprobando_actualizaciones)
                 val next = AppUpdates.latest()
                 release.value = next?.takeIf { it.code > AppUpdates.version(AppUpdates.installed(getApplication())) }
                 status.value = when {
-                    next == null -> "Todavía no hay una actualización publicada en GitHub."
-                    release.value == null -> "Tienes la última versión disponible."
-                    else -> "InkShare ${next.name} disponible · ${next.size / 1024 / 1024} MB\n\n${next.notes}"
+                    next == null -> str(R.string.app_update_activity_todavia_no_hay_una_actualizacion)
+                    release.value == null -> str(R.string.app_update_activity_tienes_la_ultima_version_disponible)
+                    else -> str(R.string.app_update_activity_inkshare_disponible_mb, next.name, next.size / 1024 / 1024, next.notes)
                 }
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = "No se pudo comprobar: ${e.localizedMessage}" }
+            catch (e: Exception) { status.value = str(R.string.app_update_activity_no_se_pudo_comprobar, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
@@ -48,11 +48,11 @@ class AppUpdateModel(app: Application) : AndroidViewModel(app) {
         busy.value = true; progress.value = 0; downloaded.value = null
         job = viewModelScope.launch {
             try {
-                status.value = "Descargando actualización… Puedes cancelar."
+                status.value = str(R.string.app_update_activity_descargando_actualizacion_puedes_cancela)
                 downloaded.value = AppUpdates.download(getApplication(), next) { progress.postValue(it) }
-                status.value = "Descarga comprobada. Pulsa Instalar actualización para continuar."
-            } catch (e: CancellationException) { status.value = "Descarga cancelada. Puedes volver a intentarlo."; throw e }
-            catch (e: Exception) { status.value = "No se pudo descargar: ${e.localizedMessage}" }
+                status.value = str(R.string.app_update_activity_descarga_comprobada_pulsa_instalar_actua)
+            } catch (e: CancellationException) { status.value = str(R.string.app_update_activity_descarga_cancelada_puedes_volver_a); throw e }
+            catch (e: Exception) { status.value = str(R.string.app_update_activity_no_se_pudo_descargar, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
@@ -63,7 +63,7 @@ class AppUpdateActivity : AppCompatActivity() {
     private val model: AppUpdateModel by viewModels()
     private val permission = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         if (Build.VERSION.SDK_INT < 26 || packageManager.canRequestPackageInstalls()) install()
-        else model.status.value = "No se ha autorizado la instalación. Puedes volver a pulsar Instalar actualización."
+        else model.status.value = str(R.string.app_update_activity_no_se_ha_autorizado_la)
     }
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -74,19 +74,19 @@ class AppUpdateActivity : AppCompatActivity() {
         fun label(value: String, size: Float = 16f) = TextView(this).apply {
             text = value; textSize = size; setTextColor(android.graphics.Color.WHITE); setPadding(0, 12, 0, 12); box.addView(this)
         }
-        label("Actualizar InkShare", 26f)
-        label("Versión instalada: ${AppUpdates.installed(this).versionName}\nAndroid te pedirá confirmar la instalación. No necesitas desinstalar InkShare.")
+        label(str(R.string.app_update_activity_actualizar_inkshare), 26f)
+        label(str(R.string.app_update_activity_version_instalada_android_te_pedira, AppUpdates.installed(this).versionName))
         val status = label("")
         val progress = ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal).apply { max = 100; box.addView(this) }
         fun button(text: String, action: () -> Unit) = Button(this).apply {
             this.text = text; setOnClickListener { action() }
             box.addView(this, LinearLayout.LayoutParams(-1, -2).apply { topMargin = 12; bottomMargin = 12 })
         }
-        val check = button("Comprobar de nuevo") { model.check() }
-        val download = button("Descargar actualización") { model.download() }
-        val install = button("Instalar actualización") { requestInstall() }
-        val cancel = button("Cancelar descarga") { model.cancel() }
-        button("Volver") { finish() }
+        val check = button(str(R.string.app_update_activity_comprobar_de_nuevo)) { model.check() }
+        val download = button(str(R.string.app_update_activity_descargar_actualizacion)) { model.download() }
+        val install = button(str(R.string.app_update_activity_instalar_actualizacion)) { requestInstall() }
+        val cancel = button(str(R.string.app_update_activity_cancelar_descarga)) { model.cancel() }
+        button(str(R.string.common_volver)) { finish() }
         fun updateButtons() {
             check.isEnabled = model.busy.value != true
             download.isEnabled = model.busy.value != true && model.release.value != null
@@ -101,12 +101,12 @@ class AppUpdateActivity : AppCompatActivity() {
     }
     private fun requestInstall() {
         if (Build.VERSION.SDK_INT >= 26 && !packageManager.canRequestPackageInstalls()) {
-            AlertDialog.Builder(this).setTitle("Permitir la actualización")
-                .setMessage("Android necesita que autorices a InkShare para instalar esta actualización. Activa el permiso y vuelve aquí.")
-                .setPositiveButton("Abrir ajustes") { _, _ ->
+            AlertDialog.Builder(this).setTitle(str(R.string.app_update_activity_permitir_la_actualizacion))
+                .setMessage(str(R.string.app_update_activity_android_necesita_que_autorices_a))
+                .setPositiveButton(str(R.string.app_update_activity_abrir_ajustes)) { _, _ ->
                     try { permission.launch(Intent(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES, Uri.parse("package:$packageName"))) }
-                    catch (_: Exception) { model.status.value = "No se pudieron abrir los ajustes de instalación de Android." }
-                }.setNegativeButton("Cancelar", null).show()
+                    catch (_: Exception) { model.status.value = str(R.string.app_update_activity_no_se_pudieron_abrir_los) }
+                }.setNegativeButton(str(R.string.common_cancelar), null).show()
         } else install()
     }
     private fun install() {
@@ -118,9 +118,9 @@ class AppUpdateActivity : AppCompatActivity() {
                 val uri = FileProvider.getUriForFile(this@AppUpdateActivity, "$packageName.files", file)
                 startActivity(Intent(Intent.ACTION_VIEW).setDataAndType(uri, "application/vnd.android.package-archive")
                     .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
-                model.status.value = "Confirma la actualización en el instalador de Android. Si la cancelas, puedes volver a intentarlo."
+                model.status.value = str(R.string.app_update_activity_confirma_la_actualizacion_en_el)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { model.status.value = "No se pudo abrir el instalador: ${e.localizedMessage}" }
+            catch (e: Exception) { model.status.value = str(R.string.app_update_activity_no_se_pudo_abrir_el, e.localizedMessage) }
         }
     }
 }
