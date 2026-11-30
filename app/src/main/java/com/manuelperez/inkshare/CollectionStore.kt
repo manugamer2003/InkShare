@@ -11,7 +11,7 @@ class CollectionStore(context: Context, uid: String = Session.uid()) {
     }
     fun save(values: Map<String, Int>) {
         // One atomic preference entry prevents partial restores.
-        check(prefs.edit().putString("counts", JSONObject(values).toString()).commit()) { "No se pudo guardar en el dispositivo" }
+        check(prefs.edit().putString("counts", JSONObject(values).toString()).commit()) { Texts.get(R.string.collection_store_no_se_pudo_guardar_en) }
     }
     companion object { fun key(id: Int, foil: Boolean) = "${id}_${if (foil) "foil" else "normal"}" }
 }

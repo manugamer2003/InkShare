@@ -1,7 +1,8 @@
 package com.manuelperez.inkshare
 
-enum class LoreMode(val label: String, val target: Int) {
-    PACK_RUSH("Pack Rush", 15), STANDARD("Estándar", 20), COCONUT("Coconut", 25);
+enum class LoreMode(@androidx.annotation.StringRes private val labelRes: Int, val target: Int) {
+    PACK_RUSH(R.string.mode_pack_rush, 15), STANDARD(R.string.mode_standard, 20), COCONUT(R.string.format_coconut, 25);
+    val label: String get() = Texts.get(labelRes)
     fun allows(players: Int) = if (this == PACK_RUSH) players == 2 else players in 2..4
 }
 data class LoreMatch(val mode: LoreMode, val names: List<String>, val scores: List<Int>,
@@ -26,7 +27,7 @@ data class LoreMatch(val mode: LoreMode, val names: List<String>, val scores: Li
     companion object {
         fun start(mode: LoreMode, players: Int): LoreMatch {
             require(mode.allows(players))
-            return LoreMatch(mode, List(players) { "Jugador ${it + 1}" }, List(players) { 0 })
+            return LoreMatch(mode, List(players) { Texts.get(R.string.lore_match_jugador, it + 1) }, List(players) { 0 })
         }
     }
 }

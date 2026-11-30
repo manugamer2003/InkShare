@@ -859,4 +859,126 @@
     <string name="deck_storage_archivo_de_mazos_no_valido">Archivo de mazos no válido</string>
     <!-- Session.kt -->
     <string name="session_inicia_sesion_de_nuevo">Inicia sesión de nuevo</string>
+    <!-- Formatos y modos de juego -->
+    <string name="format_core">Core</string>
+    <string name="format_infinity">Infinity</string>
+    <string name="format_coconut">Coconut</string>
+    <string name="format_custom">Personalizado</string>
+    <string name="mode_pack_rush">Pack Rush</string>
+    <string name="mode_standard">Estándar</string>
+    <string name="rules_general">Reglas generales</string>
+    <!-- DeckRules.kt -->
+    <string name="deck_rules_fecha_desconocida">Fecha desconocida</string>
+    <string name="deck_rules_elige_un_comandante_coconut_valido">Elige un comandante Coconut válido.</string>
+    <string name="deck_rules_borrador_faltan_cartas_para_llegar">Borrador: faltan %1$s cartas para llegar a 60.</string>
+    <string name="deck_rules_hay_cantidades_no_validas">Hay cantidades no válidas.</string>
+    <string name="deck_rules_carta_desconocida_en_el_catalogo">Carta %1$s desconocida en el catálogo.</string>
+    <string name="deck_rules_no_legal_en_segun_este">%1$s: no legal en %2$s según este catálogo.</string>
+    <string name="deck_rules_seleccion_de_tintas_no_valida">Selección de tintas no válida.</string>
+    <string name="deck_rules_hay_cartas_fuera_de_las">Hay cartas fuera de las tintas elegidas.</string>
+    <string name="deck_rules_incluye_las_tintas_del_comandante">Incluye las tintas del comandante.</string>
+    <string name="deck_rules_el_mazo_no_puede_tener">El mazo no puede tener más de %1$s tintas, incluyendo las del comandante.</string>
+    <string name="deck_rules_incluye_cartas_de_las_tintas">Incluye cartas de las tintas del comandante: %1$s.</string>
+    <string name="deck_rules_maximo_copias_entre_todas_sus">%1$s: máximo %2$s copias entre todas sus ediciones.</string>
+    <!-- CardRarity.kt -->
+    <string name="card_rarity_comun">Común</string>
+    <string name="card_rarity_poco_comun">Poco común</string>
+    <string name="card_rarity_rara">Rara</string>
+    <string name="card_rarity_superrara">Superrara</string>
+    <string name="card_rarity_legendaria">Legendaria</string>
+    <string name="card_rarity_epica">Épica</string>
+    <string name="card_rarity_encantada">Encantada</string>
+    <string name="card_rarity_iconica">Icónica</string>
+    <string name="card_rarity_especial">Especial</string>
+    <string name="card_rarity_sin_rareza">Sin rareza</string>
+    <!-- RulesAnswer.kt -->
+    <string name="rules_answer_escribe_una_pregunta_de_hasta">Escribe una pregunta de hasta 500 caracteres.</string>
+    <string name="rules_answer_escribe_una_respuesta_de_hasta">Escribe una respuesta de hasta 6000 caracteres.</string>
+    <string name="rules_answer_reduce_las_palabras_clave">Reduce las palabras clave.</string>
+    <string name="rules_answer_indica_el_documento_y_la">Indica el documento y la sección.</string>
+    <string name="rules_answer_indica_la_version_o_fecha">Indica la versión o fecha de la fuente.</string>
+    <string name="rules_answer_introduce_una_url_https_valida">Introduce una URL HTTPS válida.</string>
+    <!-- CatalogPackage.kt -->
+    <string name="catalog_package_catalogo_demasiado_grande">Catálogo demasiado grande</string>
+    <string name="catalog_package_cartas_vacias_o_ids_duplicados">Cartas vacías o IDs duplicados</string>
+    <string name="catalog_package_cartas_sin_id_o_nombre">Cartas sin ID o nombre válido</string>
+    <string name="catalog_package_no_hay_comandantes">No hay comandantes</string>
+    <string name="catalog_package_hay_comandantes_cuya_carta_asociada">Hay comandantes cuya carta asociada no existe en el catálogo</string>
+    <string name="catalog_package_el_archivo_elimina_cartas_existentes">El archivo elimina cartas existentes o cambia sus IDs. Se ha cancelado para proteger las colecciones.</string>
+    <string name="catalog_package_selecciona_al_menos_un_archivo">Selecciona al menos un archivo</string>
+    <string name="catalog_package_catalogo_descomprimido_demasiado_grande">Catálogo descomprimido demasiado grande</string>
+    <!-- DeckTextImport.kt -->
+    <string name="deck_text_import_el_texto_es_demasiado_largo">El texto es demasiado largo (máximo 100.000 caracteres).</string>
+    <string name="deck_text_import_linea_usa_cantidad_y_nombre">Línea %1$s: usa cantidad y nombre completo (4 Ariel - Spectacular Singer).</string>
+    <string name="deck_text_import_linea_cantidad_no_valida">Línea %1$s: cantidad no válida.</string>
+    <string name="deck_text_import_linea_no_se_reconoce_usa">Línea %1$s: no se reconoce «%2$s». Usa el nombre completo en inglés del catálogo.</string>
+    <string name="deck_text_import_linea_nombre_ambiguo">Línea %1$s: nombre ambiguo «%2$s».</string>
+    <string name="deck_text_import_linea_no_es_legal_en">Línea %1$s: «%2$s» no es legal en %3$s.</string>
+    <string name="deck_text_import_linea_cantidad_demasiado_grande">Línea %1$s: cantidad demasiado grande.</string>
+    <string name="deck_text_import_pega_al_menos_una_carta">Pega al menos una carta.</string>
+    <!-- RulesKnowledge.kt -->
+    <string name="rules_knowledge_la_base_de_reglas_es">La base de reglas es demasiado grande.</string>
+    <string name="rules_knowledge_el_contenido_no_coincide_con">El contenido no coincide con la versión del archivo.</string>
+    <string name="rules_knowledge_faltan_los_fragmentos_de_reglas">Faltan los fragmentos de reglas.</string>
+    <string name="rules_knowledge_hay_identificadores_repetidos">Hay identificadores repetidos.</string>
+    <string name="rules_knowledge_las_fuentes_deben_ser_documentos">Las fuentes deben ser documentos oficiales de Lorcana.</string>
+    <string name="rules_knowledge_archivo_demasiado_grande">Archivo demasiado grande.</string>
+    <string name="rules_knowledge_no_se_pudo_abrir_el">No se pudo abrir el archivo.</string>
+    <!-- CollectionTile.kt -->
+    <string name="collection_tile_normal">Normal %1$s</string>
+    <string name="collection_tile_foil">Foil %1$s</string>
+    <string name="collection_tile_texto">" · "</string>
+    <string name="collection_tile_sin_copias">Sin copias</string>
+    <string name="collection_tile_prestadas">Prestadas %1$s</string>
+    <string name="collection_tile_en_mazos">En mazos %1$s</string>
+    <!-- TournamentData.kt -->
+    <string name="tournament_data_introduce_una_url_valida_del">Introduce una URL válida del torneo.</string>
+    <string name="tournament_data_usa_un_enlace_https_de">Usa un enlace HTTPS de tcg.ravensburgerplay.com/events/…</string>
+    <string name="tournament_data_el_enlace_debe_abrir_un">El enlace debe abrir un torneo: /events/714240</string>
+    <string name="tournament_data_escribe_el_usuario_que_quieres">Escribe el usuario que quieres buscar.</string>
+    <string name="tournament_data_no_se_pudo_completar_la">No se pudo completar la consulta del torneo. Abre la página oficial.</string>
+    <!-- LoreMatch.kt -->
+    <string name="lore_match_jugador">Jugador %1$s</string>
+    <!-- CollectionEntry.kt -->
+    <string name="collection_entry_cantidad_o_carta_no_valida">Cantidad o carta no válida</string>
+    <string name="collection_entry_identificador_de_carta_no_valido">Identificador de carta no válido</string>
+    <string name="collection_entry_no_quedan_copias_para_quitar">No quedan copias para quitar</string>
+    <string name="collection_entry_maximo_de_9999_copias">Máximo de 9999 copias</string>
+    <!-- LoanAvailability.kt -->
+    <string name="loan_availability_en_total_disponibilidad_sin_confirmar">%1$s en total · disponibilidad sin confirmar</string>
+    <string name="loan_availability_disponibles_prestadas_en_total">%1$s disponibles · %2$s prestadas · %3$s en total</string>
+    <string name="loan_availability_revisa_el_total_de_tu">" · Revisa el total de tu colección"</string>
+    <!-- TournamentOdds.kt -->
+    <string name="tournament_odds_el_jugador_no_esta_activo">El jugador no está activo.</string>
+    <string name="tournament_odds_hay_resultados_de_ronda_pendientes">Hay resultados de ronda pendientes de registrar.</string>
+    <!-- OfflineCollectionState.kt -->
+    <string name="offline_collection_state_cantidad_fuera_de_0_9999">Cantidad fuera de 0–9999 para %1$s</string>
+    <string name="offline_collection_state_primero_hay_que_enviar_los">Primero hay que enviar los cambios pendientes</string>
+    <!-- Username.kt -->
+    <string name="username_usa_entre_3_y_20">Usa entre 3 y 20 letras (a-z), números o guion bajo.</string>
+    <!-- TradeMatches.kt -->
+    <string name="trade_matches_cantidad_sin_especificar">cantidad sin especificar</string>
+    <!-- DeckTextExport.kt -->
+    <string name="deck_text_export_carta_ausente_del_catalogo">Carta %1$s ausente del catálogo</string>
+    <!-- CollectionStore.kt -->
+    <string name="collection_store_no_se_pudo_guardar_en">No se pudo guardar en el dispositivo</string>
+    <!-- CollectionSnapshotCodec.kt -->
+    <string name="collection_snapshot_codec_archivo_local_no_valido">Archivo local no válido</string>
+    <!-- AppRelease.kt -->
+    <string name="app_release_el_enlace_no_pertenece_a">El enlace no pertenece a las releases de InkShare</string>
+    <!-- Coincidencias -->
+    <plurals name="trade_matches_normal">
+        <item quantity="one">%1$d normal</item>
+        <item quantity="other">%1$d normales</item>
+    </plurals>
+    <plurals name="trade_matches_foil">
+        <item quantity="one">%1$d foil</item>
+        <item quantity="other">%1$d foil</item>
+    </plurals>
+    <string name="trade_matches_normal_and_foil">%1$s y %2$s</string>
+    <string name="trade_matches_sells">@%1$s vende %2$s</string>
+    <plurals name="trade_matches_wanted_by">
+        <item quantity="one">La quiere %1$s</item>
+        <item quantity="other">La quieren %1$s</item>
+    </plurals>
 </resources>

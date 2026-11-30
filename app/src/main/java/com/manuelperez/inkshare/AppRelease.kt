@@ -15,7 +15,7 @@ data class AppRelease(val code: Long, val name: String, val url: String, val siz
             val url = json.getString("apkUrl")
             val uri = URI(url)
             require(uri.scheme == "https" && uri.host == "github.com" && uri.userInfo == null && uri.port == -1 && uri.fragment == null && uri.query == null)
-            require(uri.rawPath.matches(Regex("/manugamer2003/InkShare/releases/download/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+\\.apk"))) { "El enlace no pertenece a las releases de InkShare" }
+            require(uri.rawPath.matches(Regex("/manugamer2003/InkShare/releases/download/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+\\.apk"))) { Texts.get(R.string.app_release_el_enlace_no_pertenece_a) }
             val size = json.getLong("size"); require(size in 1..300_000_000)
             val digest = json.getString("sha256").lowercase(); require(digest.matches(Regex("[a-f0-9]{64}")))
             return AppRelease(code, name, url, size, digest, json.optString("notes").take(8000))

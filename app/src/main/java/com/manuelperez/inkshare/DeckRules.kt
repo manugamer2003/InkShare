@@ -2,7 +2,10 @@ package com.manuelperez.inkshare
 
 import org.json.JSONObject
 
-enum class DeckFormat(val label: String) { CORE("Core"), INFINITY("Infinity"), COCONUT("Coconut"), CUSTOM("Personalizado") }
+enum class DeckFormat(@androidx.annotation.StringRes private val labelRes: Int) {
+    CORE(R.string.format_core), INFINITY(R.string.format_infinity), COCONUT(R.string.format_coconut), CUSTOM(R.string.format_custom);
+    val label: String get() = Texts.get(labelRes)
+}
 data class DeckCard(val card: LorcanaCard, val core: Boolean, val infinity: Boolean,
     val copyLimit: Int?, val playableFrom: String?, val explicitCopyLimit: Boolean = copyLimit != 4) {
     val identity = normalize(card.name)
@@ -36,7 +39,7 @@ data class DeckCatalog(val cards: List<DeckCard>, val generatedOn: String, val f
                     formats?.optJSONObject("Infinity")?.optBoolean("allowed", false) == true,
                     if (raw.has("maxCopiesInDeck") && raw.isNull("maxCopiesInDeck")) null else raw.optInt("maxCopiesInDeck", 4).also { require(it > 0) },
                     raw.optString("allowedInTournamentsFromDate").takeIf { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }, raw.has("maxCopiesInDeck"))
-            }, root.optJSONObject("metadata")?.optString("generatedOn")?.take(10) ?: "Fecha desconocida", DeckFormat.entries.associateWith { format ->
+            }, root.optJSONObject("metadata")?.optString("generatedOn")?.take(10) ?: Texts.get(R.string.deck_rules_fecha_desconocida), DeckFormat.entries.associateWith { format ->
                 val sets = root.optJSONObject("sets") ?: JSONObject()
                 val key = if (format == DeckFormat.CORE) "Core" else "Infinity"
                 sets.keys().asSequence().filter { code ->
@@ -59,31 +62,31 @@ object DeckRules {
         val errors = mutableListOf<String>()
         val coconut = deck.format == DeckFormat.COCONUT
         val commander = commanders[deck.commanderId]
-        if (coconut && commander == null) errors += "Elige un comandante Coconut válido."
+        if (coconut && commander == null) errors += Texts.get(R.string.deck_rules_elige_un_comandante_coconut_valido)
         val total = deck.counts.values.sumOf { it.toLong() }
-        if (deck.format != DeckFormat.CUSTOM && requireMinimum && total < 60) errors += "Borrador: faltan ${60 - total} cartas para llegar a 60."
-        if (deck.counts.any { it.value <= 0 }) errors += "Hay cantidades no válidas."
+        if (deck.format != DeckFormat.CUSTOM && requireMinimum && total < 60) errors += Texts.get(R.string.deck_rules_borrador_faltan_cartas_para_llegar, 60 - total)
+        if (deck.counts.any { it.value <= 0 }) errors += Texts.get(R.string.deck_rules_hay_cantidades_no_validas)
         val entries = deck.counts.mapNotNull { (id, quantity) ->
             val card = catalog[id]
-            if (card == null) errors += "Carta $id desconocida en el catálogo."
-            else if (!card.legal(deck.format, today)) errors += "${card.card.name}: no legal en ${deck.format.label} según este catálogo."
+            if (card == null) errors += Texts.get(R.string.deck_rules_carta_desconocida_en_el_catalogo, id)
+            else if (!card.legal(deck.format, today)) errors += Texts.get(R.string.deck_rules_no_legal_en_segun_este, card.card.name, deck.format.label)
             card?.let { it to quantity }
         }
         val colors = entries.flatMap { it.first.card.colors }.toSet()
         val allowed = if (deck.format == DeckFormat.CUSTOM) 6 else if (coconut) 3 else 2
         if (deck.format != DeckFormat.CUSTOM && deck.selectedInks.isNotEmpty()) {
-            if (deck.selectedInks.size > allowed || !inks.containsAll(deck.selectedInks)) errors += "Selección de tintas no válida."
-            if (!deck.selectedInks.containsAll(colors)) errors += "Hay cartas fuera de las tintas elegidas."
-            if (coconut && !deck.selectedInks.containsAll(commander?.colors.orEmpty())) errors += "Incluye las tintas del comandante."
+            if (deck.selectedInks.size > allowed || !inks.containsAll(deck.selectedInks)) errors += Texts.get(R.string.deck_rules_seleccion_de_tintas_no_valida)
+            if (!deck.selectedInks.containsAll(colors)) errors += Texts.get(R.string.deck_rules_hay_cartas_fuera_de_las)
+            if (coconut && !deck.selectedInks.containsAll(commander?.colors.orEmpty())) errors += Texts.get(R.string.deck_rules_incluye_las_tintas_del_comandante)
         }
         val reserved = if (coconut) commander?.colors.orEmpty() else emptySet()
-        if ((colors + reserved).size > allowed) errors += "El mazo no puede tener más de $allowed tintas, incluyendo las del comandante."
-        if (coconut && requireMinimum && !colors.containsAll(reserved)) errors += "Incluye cartas de las tintas del comandante: ${reserved.joinToString()}."
+        if ((colors + reserved).size > allowed) errors += Texts.get(R.string.deck_rules_el_mazo_no_puede_tener, allowed)
+        if (coconut && requireMinimum && !colors.containsAll(reserved)) errors += Texts.get(R.string.deck_rules_incluye_cartas_de_las_tintas, reserved.joinToString())
         entries.groupBy { it.first.identity }.values.forEach { versions ->
             // Reprints and alternate arts share the full-name limit, including card-specific exceptions.
             val limit = versions.mapNotNull { copyLimit(it.first, deck, commanders) }.minOrNull()
             if (limit != null && versions.sumOf { it.second.toLong() } > limit)
-                errors += "${versions.first().first.card.name}: máximo $limit copias entre todas sus ediciones."
+                errors += Texts.get(R.string.deck_rules_maximo_copias_entre_todas_sus, versions.first().first.card.name, limit)
         }
         return errors
     }

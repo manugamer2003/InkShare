@@ -14,7 +14,7 @@ object LoanAvailability {
         return result
     }
     fun label(total: Int, lent: Int?): String = if (lent == null)
-        "$total en total · disponibilidad sin confirmar"
-    else "${(total - lent).coerceAtLeast(0)} disponibles · $lent prestadas · $total en total" +
-        if (lent > total) " · Revisa el total de tu colección" else ""
+        Texts.get(R.string.loan_availability_en_total_disponibilidad_sin_confirmar, total)
+    else Texts.get(R.string.loan_availability_disponibles_prestadas_en_total, (total - lent).coerceAtLeast(0), lent, total) +
+        if (lent > total) Texts.get(R.string.loan_availability_revisa_el_total_de_tu) else ""
 }

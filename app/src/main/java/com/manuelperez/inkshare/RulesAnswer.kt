@@ -12,7 +12,7 @@ data class RulesAnswer(
 ) {
     companion object {
         val formats = listOf("GENERAL", "STANDARD", "PACK_RUSH", "COCONUT")
-        val labels = listOf("Reglas generales", "Estándar", "Pack Rush", "Coconut")
+        val labels: List<String> get() = listOf(Texts.get(R.string.rules_general), Texts.get(R.string.mode_standard), Texts.get(R.string.mode_pack_rush), Texts.get(R.string.format_coconut))
         private val stopWords = setOf("a", "al", "con", "de", "del", "el", "en", "es", "la", "las",
             "lo", "los", "o", "para", "por", "que", "se", "si", "su", "un", "una", "y", "puedo", "puede", "como")
         fun tokens(text: String): List<String> = Normalizer.normalize(text.lowercase(Locale.ROOT), Normalizer.Form.NFD)
@@ -24,12 +24,12 @@ data class RulesAnswer(
         }.getOrDefault(false)
     }
     fun validate() {
-        require(question.isNotBlank() && question.length <= 500) { "Escribe una pregunta de hasta 500 caracteres." }
-        require(answer.isNotBlank() && answer.length <= 6000) { "Escribe una respuesta de hasta 6000 caracteres." }
-        require(keywords.length <= 600 && tokens(question + " " + keywords).size <= 100) { "Reduce las palabras clave." }
+        require(question.isNotBlank() && question.length <= 500) { Texts.get(R.string.rules_answer_escribe_una_pregunta_de_hasta) }
+        require(answer.isNotBlank() && answer.length <= 6000) { Texts.get(R.string.rules_answer_escribe_una_respuesta_de_hasta) }
+        require(keywords.length <= 600 && tokens(question + " " + keywords).size <= 100) { Texts.get(R.string.rules_answer_reduce_las_palabras_clave) }
         require(format in formats)
-        require(sourceTitle.isNotBlank() && sourceTitle.length <= 200) { "Indica el documento y la sección." }
-        require(sourceVersion.isNotBlank() && sourceVersion.length <= 100) { "Indica la versión o fecha de la fuente." }
-        require(sourceUrl.length <= 1000 && validSource(sourceUrl)) { "Introduce una URL HTTPS válida." }
+        require(sourceTitle.isNotBlank() && sourceTitle.length <= 200) { Texts.get(R.string.rules_answer_indica_el_documento_y_la) }
+        require(sourceVersion.isNotBlank() && sourceVersion.length <= 100) { Texts.get(R.string.rules_answer_indica_la_version_o_fecha) }
+        require(sourceUrl.length <= 1000 && validSource(sourceUrl)) { Texts.get(R.string.rules_answer_introduce_una_url_https_valida) }
     }
 }

@@ -25,7 +25,7 @@ data class OfflineCollectionState(
         op.deltas.forEach { (key, delta) ->
             CollectionEntry.fromKey(key, 0)
             require(delta != 0 && delta in -9999..9999)
-            require((current[key] ?: 0) + delta in 0..9999) { "Cantidad fuera de 0–9999 para $key" }
+            require((current[key] ?: 0) + delta in 0..9999) { Texts.get(R.string.offline_collection_state_cantidad_fuera_de_0_9999, key) }
         }
         return copy(pending = pending + op.copy(deltas = op.deltas.toMap()), acceptedIds = acceptedIds + op.id)
     }
@@ -38,7 +38,7 @@ data class OfflineCollectionState(
     }
 
     fun refresh(server: Map<String, Int>): OfflineCollectionState {
-        check(pending.isEmpty()) { "Primero hay que enviar los cambios pendientes" }
+        check(pending.isEmpty()) { Texts.get(R.string.offline_collection_state_primero_hay_que_enviar_los) }
         server.forEach { (key, count) -> CollectionEntry.fromKey(key, count) }
         return copy(base = server.filterValues { it > 0 }, initialized = true)
     }

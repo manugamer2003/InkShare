@@ -12,22 +12,22 @@ object CatalogPackage {
     const val MAX_BYTES = 40 * 1024 * 1024
     const val CHUNK = 400_000
     fun validate(cards: String, coconut: String, previous: String? = null) {
-        require(cards.toByteArray().size + coconut.toByteArray().size <= MAX_BYTES) { "Catálogo demasiado grande" }
+        require(cards.toByteArray().size + coconut.toByteArray().size <= MAX_BYTES) { Texts.get(R.string.catalog_package_catalogo_demasiado_grande) }
         val parsed = DeckCatalog.parse(cards).cards
-        require(parsed.isNotEmpty() && parsed.map { it.card.id }.toSet().size == parsed.size) { "Cartas vacías o IDs duplicados" }
-        require(parsed.all { it.card.id > 0 && it.card.name.isNotBlank() }) { "Cartas sin ID o nombre válido" }
+        require(parsed.isNotEmpty() && parsed.map { it.card.id }.toSet().size == parsed.size) { Texts.get(R.string.catalog_package_cartas_vacias_o_ids_duplicados) }
+        require(parsed.all { it.card.id > 0 && it.card.name.isNotBlank() }) { Texts.get(R.string.catalog_package_cartas_sin_id_o_nombre) }
         val commanders = CoconutCommander.parse(coconut)
-        require(commanders.isNotEmpty()) { "No hay comandantes" }
-        require(commanders.values.all { c -> parsed.any { it.identity == c.identity } }) { "Hay comandantes cuya carta asociada no existe en el catálogo" }
+        require(commanders.isNotEmpty()) { Texts.get(R.string.catalog_package_no_hay_comandantes) }
+        require(commanders.values.all { c -> parsed.any { it.identity == c.identity } }) { Texts.get(R.string.catalog_package_hay_comandantes_cuya_carta_asociada) }
         if (previous != null) {
             val byId = parsed.associateBy { it.card.id }
             require(DeckCatalog.parse(previous).cards.all { byId[it.card.id]?.identity == it.identity }) {
-                "El archivo elimina cartas existentes o cambia sus IDs. Se ha cancelado para proteger las colecciones."
+                Texts.get(R.string.catalog_package_el_archivo_elimina_cartas_existentes)
             }
         }
     }
     fun replace(previous: JSONObject, cards: String?, coconut: String?): JSONObject {
-        require(cards != null || coconut != null) { "Selecciona al menos un archivo" }
+        require(cards != null || coconut != null) { Texts.get(R.string.catalog_package_selecciona_al_menos_un_archivo) }
         val nextCards = cards ?: previous.getString(CARDS)
         val nextCoconut = coconut ?: previous.getString(COCONUT)
         validate(nextCards, nextCoconut, previous.getString(CARDS))
@@ -44,7 +44,7 @@ object CatalogPackage {
             val buffer = ByteArray(8192)
             while (true) {
                 val n = input.read(buffer); if (n < 0) break
-                require(out.size() + n <= MAX_BYTES) { "Catálogo descomprimido demasiado grande" }
+                require(out.size() + n <= MAX_BYTES) { Texts.get(R.string.catalog_package_catalogo_descomprimido_demasiado_grande) }
                 out.write(buffer, 0, n)
             }
             out.toString("UTF-8")

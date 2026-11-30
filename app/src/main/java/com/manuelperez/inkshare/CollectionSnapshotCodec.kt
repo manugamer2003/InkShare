@@ -6,7 +6,7 @@ import org.json.JSONObject
 object CollectionSnapshotCodec {
     fun decode(uid: String, text: String): OfflineCollectionState {
         val json = JSONObject(text)
-        require(json.getInt("version") == 1 && json.getString("uid") == uid) { "Archivo local no válido" }
+        require(json.getInt("version") == 1 && json.getString("uid") == uid) { Texts.get(R.string.collection_snapshot_codec_archivo_local_no_valido) }
         fun counts(obj: JSONObject): Map<String, Int> = obj.keys().asSequence().associateWith { obj.getInt(it) }
         val base = counts(json.getJSONObject("base"))
         base.forEach { (key, count) -> CollectionEntry.fromKey(key, count) }

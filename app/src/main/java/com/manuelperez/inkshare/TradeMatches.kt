@@ -29,16 +29,20 @@ object TradeMatches {
         return byCard.map { (id, buyers) -> OfferedMatch(id, buyers.sortedBy { it.username }) }
     }
 
-    fun offerLabel(offer: SaleOffer?): String = when {
-        offer == null || offer.normal + offer.foil <= 0 -> "cantidad sin especificar"
-        offer.foil == 0 -> "${offer.normal} ${if (offer.normal == 1) "normal" else "normales"}"
-        offer.normal == 0 -> "${offer.foil} foil"
-        else -> "${offer.normal} ${if (offer.normal == 1) "normal" else "normales"} y ${offer.foil} foil"
+    fun offerLabel(offer: SaleOffer?): String {
+        if (offer == null || offer.normal + offer.foil <= 0) return Texts.get(R.string.trade_matches_cantidad_sin_especificar)
+        val normal = Texts.plural(R.plurals.trade_matches_normal, offer.normal, offer.normal)
+        val foil = Texts.plural(R.plurals.trade_matches_foil, offer.foil, offer.foil)
+        return when {
+            offer.foil == 0 -> normal
+            offer.normal == 0 -> foil
+            else -> Texts.get(R.string.trade_matches_normal_and_foil, normal, foil)
+        }
     }
 
     fun sellersLabel(match: WantedMatch): String =
-        match.sellers.joinToString("\n") { "@${it.friend.username} vende ${offerLabel(it.offer)}" }
+        match.sellers.joinToString("\n") { Texts.get(R.string.trade_matches_sells, it.friend.username, offerLabel(it.offer)) }
 
     fun buyersLabel(match: OfferedMatch): String =
-        "La ${if (match.buyers.size == 1) "quiere" else "quieren"} " + match.buyers.joinToString(", ") { "@${it.username}" }
+        Texts.plural(R.plurals.trade_matches_wanted_by, match.buyers.size, match.buyers.joinToString(", ") { "@${it.username}" })
 }

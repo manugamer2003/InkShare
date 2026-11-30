@@ -31,8 +31,8 @@ object TournamentOdds {
         }
         // Withdrawn players retain their score but do not play simulated future matches.
         val eligible = players.map { it.registrationStatus in listOf("COMPLETE", "ACTIVE", "CHECKED_IN") }
-        require(eligible[target]) { "El jugador no está activo." }
-        require(played.filterIndexed { index, _ -> eligible[index] }.distinct().size <= 1) { "Hay resultados de ronda pendientes de registrar." }
+        require(eligible[target]) { Texts.get(R.string.tournament_odds_el_jugador_no_esta_activo) }
+        require(played.filterIndexed { index, _ -> eligible[index] }.distinct().size <= 1) { Texts.get(R.string.tournament_odds_hay_resultados_de_ronda_pendientes) }
         val random = Random(714240)
         var successes = 0
         repeat(trials) {
