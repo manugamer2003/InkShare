@@ -58,7 +58,7 @@ class Coleccion : AppCompatActivity() {
             refresh()
         }
         updateFilterHeader()
-        findViewById<ListView>(R.id.cardList).apply {
+        findViewById<GridView>(R.id.cardList).apply {
             adapter = this@Coleccion.adapter
             setOnItemClickListener { _, _, position, _ -> edit(this@Coleccion.adapter.rows[position]) }
             setOnItemLongClickListener { _, _, position, _ ->
@@ -176,7 +176,8 @@ class Coleccion : AppCompatActivity() {
         }
         adapter.notifyDataSetChanged()
         updateFilterHeader()
-        findViewById<TextView>(R.id.summary).text = "${model.counts.value.orEmpty().values.sum()} copias · ${adapter.rows.size} cartas visibles"
+        findViewById<TextView>(R.id.summary).text = "${model.counts.value.orEmpty().values.sum()} copias · ${adapter.rows.size} cartas visibles\n" +
+            if (model.readOnly) "Toca una carta para ampliarla" else "Toca para editar · Mantén pulsado para ampliar"
         findViewById<View>(R.id.empty).visibility = if (adapter.rows.isEmpty() && model.busy.value != true) View.VISIBLE else View.GONE
     }
     private fun edit(card: LorcanaCard) {
@@ -249,20 +250,18 @@ class Coleccion : AppCompatActivity() {
         override fun getItemId(position: Int) = rows[position].id.toLong()
         override fun hasStableIds() = true
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-            val row = convertView ?: LayoutInflater.from(this@Coleccion).inflate(R.layout.row_card, parent, false)
+            val row = convertView ?: LayoutInflater.from(this@Coleccion).inflate(R.layout.item_card_tile, parent, false)
             val card = rows[position]
-            val hasPlayset = model.count(card, false).toLong() + model.count(card, true).toLong() >= 4L
-            row.setBackgroundResource(if (hasPlayset) R.drawable.ink_panel_playset else R.drawable.ink_panel)
-            row.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) "Toca para ampliar la carta" else "Toca para editar · Mantén pulsado para ampliar"
-            if (hasPlayset) row.findViewById<TextView>(R.id.cardRowHint).text = "Playset completo · " + row.findViewById<TextView>(R.id.cardRowHint).text
+            val normal = model.count(card, false); val foil = model.count(card, true)
+            row.setBackgroundResource(if (normal.toLong() + foil.toLong() >= 4L) R.drawable.ink_panel_playset else R.drawable.ink_panel)
             row.findViewById<TextView>(R.id.cardName).text = card.name
-            row.findViewById<TextView>(R.id.cardIdentifier).text = card.identifier
-            row.findViewById<TextView>(R.id.cardCounts).text = if (model.readOnly)
-                "Normal: ${model.count(card, false)} · Foil: ${model.count(card, true)}"
-            else listOf(false, true).filter { if (it) card.hasFoil else card.hasNormal }.joinToString("\n") {
-                "${if (it) "Foil" else "Normal"}: ${loans.availability(card.id, it, model.count(card, it))}"
-            }
-            if (!model.readOnly) row.findViewById<TextView>(R.id.cardCounts).append("\n" + deckUsageText(card.id))
+            row.findViewById<TextView>(R.id.cardCounts).text = CollectionTile.quantities(normal, foil, card.hasNormal, card.hasFoil)
+            val extras = if (model.readOnly) "" else CollectionTile.extras(
+                listOf(false, true).sumOf { loans.lentCounts.value?.get(CollectionStore.key(card.id, it)) ?: 0 },
+                activeDecks.usage.value?.get(card.id).orEmpty().sumOf { it.quantity.toLong() })
+            row.findViewById<TextView>(R.id.cardExtras).apply { text = extras; visibility = if (extras.isEmpty()) View.GONE else View.VISIBLE }
+            row.contentDescription = listOf(card.name, card.identifier, row.findViewById<TextView>(R.id.cardCounts).text, extras)
+                .filter { it.isNotEmpty() }.joinToString(", ")
             row.findViewById<ImageView>(R.id.cardImage).load(card.image) {
                 crossfade(true)
                 placeholder(R.drawable.home_collection)

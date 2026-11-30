@@ -1,0 +1,9 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/ink_panel" android:orientation="vertical" android:padding="8dp">
+    <androidx.constraintlayout.widget.ConstraintLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+        <!-- Proporción real de una carta (63 x 88 mm) para que la cuadrícula no salte al cargar. -->
+        <ImageView android:id="@+id/cardImage" android:layout_width="0dp" android:layout_height="0dp" android:importantForAccessibility="no" android:scaleType="fitCenter" app:layout_constraintDimensionRatio="H,63:88" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent" />
+    </androidx.constraintlayout.widget.ConstraintLayout>
+    <TextView android:id="@+id/cardName" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:gravity="center" android:singleLine="true" android:ellipsize="end" android:textColor="@color/ink_heading" android:textSize="14sp" android:textStyle="bold" />
+    <TextView android:id="@+id/cardCounts" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/white" android:textSize="14sp" />
+    <TextView android:id="@+id/cardExtras" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center" android:textColor="@color/ink_muted" android:textSize="12sp" android:visibility="gone" />
+</LinearLayout>

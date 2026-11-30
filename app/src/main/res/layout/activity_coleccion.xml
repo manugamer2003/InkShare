@@ -22,5 +22,5 @@
     <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:indeterminate="true" />
     <TextView android:textColor="@color/white" android:id="@+id/status" android:layout_width="match_parent" android:layout_height="wrap_content" android:accessibilityLiveRegion="polite" />
     <TextView android:textColor="@color/white" android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="16dp" android:text="No hay cartas con esta selección. Revisa los filtros, la búsqueda o Solo mis cartas." android:visibility="gone" />
-    <ListView android:id="@+id/cardList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:dividerHeight="10dp" android:divider="@android:color/transparent" />
+    <GridView android:id="@+id/cardList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:numColumns="2" android:stretchMode="columnWidth" android:horizontalSpacing="10dp" android:verticalSpacing="10dp" android:clipToPadding="false" android:paddingTop="6dp" />
 </LinearLayout>
