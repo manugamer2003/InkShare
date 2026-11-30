@@ -23,7 +23,7 @@ class Cuenta : AppCompatActivity() {
         enableEdgeToEdge()
         setContentView(R.layout.activity_cuenta)
         applyInsets()
-        findViewById<TextView>(R.id.account).text = "@${Session.username}\n${model.email.value}\nUID: ${Session.uid()}"
+        findViewById<TextView>(R.id.account).text = getString(R.string.cuenta_account_info, Session.username, model.email.value, Session.uid())
         findViewById<Button>(R.id.backup).setOnClickListener {
             confirm(getString(R.string.cuenta_backup), getString(R.string.cuenta_primero_se_enviaran_los_cambios)) { model.backup() }
         }

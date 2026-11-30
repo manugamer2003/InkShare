@@ -1,4 +1,10 @@
 <resources>
+    <!--
+    Textos de InkShare en español (idioma por defecto).
+    Para traducir: copia este archivo a res/values-en/strings.xml (inglés), res/values-fr/ (francés)...
+    y traduce solo el texto entre las etiquetas. No cambies los name="..." ni los %1$s / %1$d:
+    son los huecos donde la app pone nombres y números. Lo que no traduzcas se verá en español.
+    -->
     <string name="app_name">InkShare</string>
     <!-- Textos de las pantallas (layouts) -->
     <string name="amigos_amigos">Amigos</string>
@@ -1032,4 +1038,5 @@
     <string name="coleccion_show_filters">Filtros ▾</string>
     <string name="deck_export_format">Formato: %1$s</string>
     <string name="deck_export_inks">Tintas: %1$s</string>
+    <string name="cuenta_account_info">@%1$s\n%2$s\nUID: %3$s</string>
 </resources>

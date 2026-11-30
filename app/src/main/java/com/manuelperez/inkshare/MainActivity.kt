@@ -37,7 +37,7 @@ class MainActivity : AppCompatActivity() {
                 putExtra("pushBody", intent.getStringExtra("pushBody"))
             })
         }
-        findViewById<TextView>(R.id.welcome).text = "Hola, @${Session.username}"
+        findViewById<TextView>(R.id.welcome).text = getString(R.string.auth_vm_hola, Session.username)
         findViewById<View>(R.id.openCollection).setOnClickListener { startActivity(Intent(this, Coleccion::class.java)) }
         findViewById<View>(R.id.openFriends).setOnClickListener { startActivity(Intent(this, Amigos::class.java)) }
         findViewById<View>(R.id.openLoans).setOnClickListener { startActivity(Intent(this, Prestamos::class.java)) }
