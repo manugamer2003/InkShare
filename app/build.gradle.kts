@@ -14,8 +14,8 @@ android {
         applicationId = "com.manuelperez.inkshare"
         minSdk = 24
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.1.5"
+        versionCode = 8
+        versionName = "1.1.6"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // Solo procesadores de móvil (ARM). Quita las copias x86 del lector de texto (~23 MB);
