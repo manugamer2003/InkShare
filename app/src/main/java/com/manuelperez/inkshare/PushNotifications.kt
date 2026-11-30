@@ -25,7 +25,7 @@ object PushNotifications {
     private fun hash(value: String) = MessageDigest.getInstance("SHA-256").digest(value.toByteArray()).joinToString("") { "%02x".format(it) }
     fun channel(context: Context) {
         if (Build.VERSION.SDK_INT >= 26) context.getSystemService(NotificationManager::class.java)
-            .createNotificationChannel(NotificationChannel(CHANNEL, "Solicitudes y respuestas", NotificationManager.IMPORTANCE_DEFAULT))
+            .createNotificationChannel(NotificationChannel(CHANNEL, context.str(R.string.push_solicitudes_y_respuestas), NotificationManager.IMPORTANCE_DEFAULT))
     }
     fun register(context: Context) {
         channel(context)
@@ -48,44 +48,44 @@ object PushNotifications {
     fun diagnose(context: Context, result: (String) -> Unit) {
         channel(context)
         val uid = FirebaseAuth.getInstance().currentUser?.uid
-        if (uid == null) { result("Inicia sesión antes de comprobar las notificaciones."); return }
+        if (uid == null) { result(context.str(R.string.push_inicia_sesion_antes_de_comprobar)); return }
         val enabled = NotificationManagerCompat.from(context).areNotificationsEnabled() &&
             (Build.VERSION.SDK_INT < 26 || context.getSystemService(NotificationManager::class.java)
                 .getNotificationChannel(CHANNEL)?.importance != NotificationManager.IMPORTANCE_NONE)
-        val permission = if (enabled) "Avisos de Android: activados." else "Avisos de Android: bloqueados. Actívalos en Ajustes, incluida la categoría Solicitudes y respuestas."
+        val permission = if (enabled) context.str(R.string.push_avisos_de_android_activados) else context.str(R.string.push_avisos_de_android_bloqueados_activalos)
         val handler = android.os.Handler(android.os.Looper.getMainLooper())
         var completed = false
         fun finish(message: String) {
             if (!completed) { completed = true; result("$permission\n\n$message\n\n${receiptStatus(context, uid)}") }
         }
-        val timeout = Runnable { finish("Firebase no ha confirmado el registro en 15 segundos. Comprueba la conexión y vuelve a intentarlo.") }
+        val timeout = Runnable { finish(context.str(R.string.push_firebase_no_ha_confirmado_el)) }
         handler.postDelayed(timeout, 15000)
         FirebaseMessaging.getInstance().token.addOnSuccessListener { token ->
             if (FirebaseAuth.getInstance().currentUser?.uid != uid) {
-                handler.removeCallbacks(timeout); finish("La sesión ha cambiado. Repite la comprobación."); return@addOnSuccessListener
+                handler.removeCallbacks(timeout); finish(context.str(R.string.push_la_sesion_ha_cambiado_repite)); return@addOnSuccessListener
             }
             val id = hash(token)
             FirebaseFirestore.getInstance().document("users/$uid/devices/$id")
                 .set(mapOf("token" to token, "updatedAt" to FieldValue.serverTimestamp()))
                 .addOnSuccessListener {
                     handler.removeCallbacks(timeout)
-                    if (FirebaseAuth.getInstance().currentUser?.uid != uid) { finish("La sesión ha cambiado."); return@addOnSuccessListener }
+                    if (FirebaseAuth.getInstance().currentUser?.uid != uid) { finish(context.str(R.string.push_la_sesion_ha_cambiado)); return@addOnSuccessListener }
                     prefs(context).edit().putString("device_$uid", id).apply()
-                    finish("Móvil registrado correctamente en Firebase.\n\nEsto verifica el registro del móvil; el envío depende del Cron Trigger y los permisos del Worker en Cloudflare.")
+                    finish(context.str(R.string.push_movil_registrado_correctamente_en_fireba))
                 }.addOnFailureListener { error ->
                     handler.removeCallbacks(timeout)
                     val code = (error as? com.google.firebase.firestore.FirebaseFirestoreException)?.code?.name ?: "REGISTRATION_ERROR"
-                    finish("No se pudo registrar el móvil ($code). Publica las reglas actuales de Firestore, incluido users/devices, y comprueba la conexión.")
+                    finish(context.str(R.string.push_no_se_pudo_registrar_el, code))
                 }
         }.addOnFailureListener {
             handler.removeCallbacks(timeout)
-            finish("Google no pudo obtener el identificador de notificaciones. Comprueba la conexión y Google Play Services.")
+            finish(context.str(R.string.push_google_no_pudo_obtener_el))
         }
     }
     private fun receiptStatus(context: Context, uid: String): String {
         val time = prefs(context).getLong("received_$uid", 0)
-        return if (time == 0L) "Todavía no se ha registrado ningún mensaje de Firebase en esta versión."
-        else "Último mensaje recibido de Firebase: " + java.text.DateFormat.getDateTimeInstance().format(java.util.Date(time))
+        return if (time == 0L) context.str(R.string.push_todavia_no_se_ha_registrado)
+        else context.str(R.string.push_ultimo_mensaje_recibido_de_firebase) + java.text.DateFormat.getDateTimeInstance().format(java.util.Date(time))
     }
     fun receive(context: Context, data: Map<String, String>) {
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
@@ -97,8 +97,8 @@ object PushNotifications {
         val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
         show(context, mapOf("recipientUid" to uid, "destination" to "friends",
             "eventId" to "local-test-${java.util.UUID.randomUUID()}", "tab" to "0",
-            "title" to "Prueba de notificaciones",
-            "body" to "Este aviso se ha creado en tu móvil. Comprueba que Android lo muestra; no prueba el envío desde Firebase."))
+            "title" to context.str(R.string.push_prueba_de_notificaciones),
+            "body" to context.str(R.string.push_este_aviso_se_ha_creado)))
     }
     fun logout(context: Context) {
         val uid = FirebaseAuth.getInstance().currentUser?.uid

@@ -41,15 +41,15 @@ object CatalogUpdates {
     suspend fun refresh(context: Context, force: Boolean = false): String = withContext(Dispatchers.IO) {
         mutex.withLock {
             load(context)
-            if (FirebaseAuth.getInstance().currentUser == null) return@withLock "Catálogo local disponible"
+            if (FirebaseAuth.getInstance().currentUser == null) return@withLock context.str(R.string.catalog_updates_catalogo_local_disponible)
             val now = android.os.SystemClock.elapsedRealtime()
-            if (!force && checked != 0L && now - checked < 60_000) return@withLock "Catálogo comprobado"
+            if (!force && checked != 0L && now - checked < 60_000) return@withLock context.str(R.string.catalog_updates_catalogo_comprobado)
             checked = now
             try {
                 withTimeout(15_000) {
                     val current = pointer.get(Source.SERVER).await()
-                    val version = current.getString("version") ?: return@withTimeout "Todavía no hay un catálogo publicado"
-                    if (version == localVersion) return@withTimeout "Catálogo actualizado"
+                    val version = current.getString("version") ?: return@withTimeout context.str(R.string.catalog_updates_todavia_no_hay_un_catalogo)
+                    if (version == localVersion) return@withTimeout context.str(R.string.catalog_updates_catalogo_actualizado)
                     val bundle = download(version)
                     bundle.put("version", version)
                     val atomic = file(context)
@@ -57,11 +57,11 @@ object CatalogUpdates {
                     try { output.write(bundle.toString().toByteArray(Charsets.UTF_8)); atomic.finishWrite(output) }
                     catch (e: Exception) { atomic.failWrite(output); throw e }
                     loaded = bundle; localVersion = version
-                    "Catálogo actualizado. Vuelve a abrir la colección o el constructor para verlo."
+                    context.str(R.string.catalog_updates_catalogo_actualizado_vuelve_a_abrir)
                 }
-            } catch (e: TimeoutCancellationException) { "Sin respuesta del servidor. Se conserva el catálogo local." }
+            } catch (e: TimeoutCancellationException) { context.str(R.string.catalog_updates_sin_respuesta_del_servidor_se) }
             catch (e: CancellationException) { throw e }
-            catch (e: Exception) { "Se conserva el catálogo local. No se pudo actualizar: ${e.localizedMessage}" }
+            catch (e: Exception) { context.str(R.string.catalog_updates_se_conserva_el_catalogo_local, e.localizedMessage) }
         }
     }
     private suspend fun download(version: String): JSONObject {
@@ -79,7 +79,7 @@ object CatalogUpdates {
             output.write(bytes)
         }
         val bytes = output.toByteArray()
-        require(bytes.size.toLong() == meta.getLong("bytes") && CatalogPackage.hash(bytes) == meta.getString("sha256")) { "Descarga incompleta o dañada" }
+        require(bytes.size.toLong() == meta.getLong("bytes") && CatalogPackage.hash(bytes) == meta.getString("sha256")) { Texts.get(R.string.catalog_updates_descarga_incompleta_o_danada) }
         return CatalogPackage.decode(bytes)
     }
     suspend fun preview(context: Context, cards: String?, coconut: String?): JSONObject = withContext(Dispatchers.IO) {
@@ -89,12 +89,12 @@ object CatalogUpdates {
         CatalogPackage.replace(previous, cards, coconut)
     }
     suspend fun publish(context: Context, cards: String?, coconut: String?) = withContext(Dispatchers.IO) {
-        check(isAdmin()) { "Solo el administrador puede publicar" }
+        check(isAdmin()) { context.str(R.string.catalog_updates_solo_el_administrador_puede_publicar) }
         val base = pointer.get(Source.SERVER).await().getString("version")
         val previous = if (base == null) snapshot(context) else download(base)
         val next = CatalogPackage.replace(previous, cards, coconut)
         val bytes = CatalogPackage.encode(next.getString(CatalogPackage.CARDS), next.getString(CatalogPackage.COCONUT))
-        require(bytes.size <= 8_000_000) { "Catálogo comprimido demasiado grande" }
+        require(bytes.size <= 8_000_000) { context.str(R.string.catalog_updates_catalogo_comprimido_demasiado_grande) }
         val version = UUID.randomUUID().toString()
         val ref = db.collection("catalogVersions").document(version)
         val chunks = (bytes.size + CatalogPackage.CHUNK - 1) / CatalogPackage.CHUNK
@@ -105,7 +105,7 @@ object CatalogUpdates {
         batch.commit().await()
         db.runTransaction { tx ->
             val current = tx.get(pointer)
-            check(current.getString("version") == base) { "Se publicó otra versión. Revisa el catálogo y vuelve a intentarlo." }
+            check(current.getString("version") == base) { context.str(R.string.catalog_updates_se_publico_otra_version_revisa) }
             tx.set(pointer, mapOf("version" to version, "previous" to base, "updatedAt" to FieldValue.serverTimestamp()))
         }.await()
         refresh(context, true)
@@ -113,11 +113,11 @@ object CatalogUpdates {
     suspend fun rollback(context: Context) = withContext(Dispatchers.IO) {
         check(isAdmin())
         val current = pointer.get(Source.SERVER).await()
-        val target = current.getString("previous") ?: error("No hay una versión anterior")
+        val target = current.getString("previous") ?: error(context.str(R.string.catalog_updates_no_hay_una_version_anterior))
         download(target) // Validate before making the previous version visible again.
         db.runTransaction { tx ->
             val latest = tx.get(pointer)
-            check(latest.getString("version") == current.getString("version")) { "La versión publicada ha cambiado" }
+            check(latest.getString("version") == current.getString("version")) { context.str(R.string.catalog_updates_la_version_publicada_ha_cambiado) }
             tx.set(pointer, mapOf("version" to target, "previous" to current.getString("version"), "updatedAt" to FieldValue.serverTimestamp()))
         }.await()
         refresh(context, true)

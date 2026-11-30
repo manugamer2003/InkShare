@@ -26,6 +26,7 @@ class CollectionConflict(val operationId: String, message: String) : IllegalArgu
 class InkShareApplication : Application() {
     override fun onCreate() {
         super.onCreate()
+        Texts.init(this)
         CollectionSync.initialize(this)
     }
 }

@@ -47,10 +47,10 @@ class HomePanels(private val activity: AppCompatActivity, saved: Bundle?) {
         }
         if (selected == "wishlist" || selected == "tournament") {
             val wishlist = selected == "wishlist"
-            ui<TextView>(R.id.futureTitle).text = if (wishlist) "Wishlist" else "Torneos"
+            ui<TextView>(R.id.futureTitle).text = if (wishlist) activity.getString(R.string.home_wishlist) else activity.getString(R.string.home_torneos)
             ui<TextView>(R.id.futureDescription).text = if (wishlist)
-                "Aquí podrás organizar las cartas que quieres conseguir. Esta función estará disponible más adelante."
-                else "Aquí encontrarás el apartado de torneos. Esta función estará disponible más adelante."
+                activity.getString(R.string.home_aqui_podras_organizar_las_cartas)
+                else activity.getString(R.string.home_aqui_encontraras_el_apartado_de)
             ui<ImageView>(R.id.futureIcon).setImageResource(if (wishlist) R.drawable.home_wishlist else R.drawable.home_tournament)
         }
         if (selected == "news") { if (web == null) createWeb(); web?.onResume() } else web?.onPause()
@@ -117,7 +117,7 @@ class HomePanels(private val activity: AppCompatActivity, saved: Bundle?) {
         failed = true
         ui<ProgressBar>(R.id.newsLoading).visibility = View.GONE
         ui<TextView>(R.id.newsError).apply {
-            text = "No se ha podido cargar Illumineer Tales. Comprueba Internet y pulsa Recargar, o abre la página en tu navegador."
+            text = activity.getString(R.string.home_no_se_ha_podido_cargar)
             visibility = View.VISIBLE
         }
     }
@@ -125,7 +125,7 @@ class HomePanels(private val activity: AppCompatActivity, saved: Bundle?) {
         if (uri.scheme != "https" && uri.scheme != "http") return
         try { activity.startActivity(Intent(Intent.ACTION_VIEW, uri)) }
         catch (_: android.content.ActivityNotFoundException) {
-            Toast.makeText(activity, "No hay un navegador disponible.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, activity.getString(R.string.home_no_hay_un_navegador_disponible), Toast.LENGTH_SHORT).show()
         }
     }
     fun save(out: Bundle) {

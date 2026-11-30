@@ -23,7 +23,7 @@ object AppUpdates {
     private fun connect(url: String): HttpURLConnection {
         var next = url
         repeat(6) {
-            require(AppRelease.trustedDownload(next)) { "Origen de descarga no permitido" }
+            require(AppRelease.trustedDownload(next)) { Texts.get(R.string.app_updates_origen_de_descarga_no_permitido) }
             val connection = (URL(next).openConnection() as HttpURLConnection).apply {
                 instanceFollowRedirects = false; connectTimeout = 15000; readTimeout = 20000
                 setRequestProperty("User-Agent", "InkShare-Android-Updater")
@@ -36,18 +36,18 @@ object AppUpdates {
                 next = URL(URL(next), target).toString()
             } else return connection
         }
-        error("Demasiadas redirecciones")
+        error(Texts.get(R.string.app_updates_demasiadas_redirecciones))
     }
     suspend fun latest(): AppRelease? = withContext(Dispatchers.IO) {
         val connection = connect(AppRelease.MANIFEST)
         try {
             if (connection.responseCode == 404) return@withContext null
-            check(connection.responseCode == 200) { "GitHub no responde correctamente (${connection.responseCode}). Prueba más tarde." }
+            check(connection.responseCode == 200) { Texts.get(R.string.app_updates_github_no_responde_correctamente_prueba, connection.responseCode) }
             val text = connection.inputStream.use { input ->
                 val output = java.io.ByteArrayOutputStream(); val buffer = ByteArray(8192)
                 while (true) {
                     ensureActive(); val n = input.read(buffer); if (n < 0) break
-                    require(output.size() + n <= 64_000) { "Información de actualización demasiado grande" }
+                    require(output.size() + n <= 64_000) { Texts.get(R.string.app_updates_informacion_de_actualizacion_demasiado_g) }
                     output.write(buffer, 0, n)
                 }
                 output.toString("UTF-8")
@@ -60,7 +60,7 @@ object AppUpdates {
         val part = File.createTempFile("update-", ".part", folder)
         val connection = connect(release.url)
         try {
-            check(connection.responseCode == 200) { "No se pudo descargar la APK (${connection.responseCode})" }
+            check(connection.responseCode == 200) { context.str(R.string.app_updates_no_se_pudo_descargar_la, connection.responseCode) }
             val digest = MessageDigest.getInstance("SHA-256")
             var received = 0L; var last = -1
             connection.inputStream.use { input -> part.outputStream().use { output ->
@@ -68,16 +68,16 @@ object AppUpdates {
                 while (true) {
                     ensureActive(); val n = input.read(buffer); if (n < 0) break
                     received += n
-                    require(received <= release.size) { "El tamaño de la APK no coincide" }
+                    require(received <= release.size) { context.str(R.string.app_updates_el_tamano_de_la_apk) }
                     digest.update(buffer, 0, n); output.write(buffer, 0, n)
                     val percent = (received * 100 / release.size).toInt()
                     if (percent != last) { last = percent; progress(percent) }
                 }
             } }
-            require(received == release.size && digest.digest().joinToString("") { "%02x".format(it) } == release.sha256) { "La descarga está incompleta o dañada. Vuelve a intentarlo." }
+            require(received == release.size && digest.digest().joinToString("") { "%02x".format(it) } == release.sha256) { context.str(R.string.app_updates_la_descarga_esta_incompleta_o) }
             validateApk(context, part, release)
             val destination = File(folder, "InkShare-${release.code}.apk")
-            check(part.renameTo(destination)) { "No se pudo guardar la actualización" }
+            check(part.renameTo(destination)) { context.str(R.string.app_updates_no_se_pudo_guardar_la) }
             destination
         } finally { connection.disconnect(); if (part.exists()) part.delete() }
     }
@@ -86,13 +86,13 @@ object AppUpdates {
         val flags = if (Build.VERSION.SDK_INT >= 28) PackageManager.GET_SIGNING_CERTIFICATES else PackageManager.GET_SIGNATURES
         val pm = context.packageManager
         val current = pm.getPackageInfo(context.packageName, flags)
-        val incoming = requireNotNull(pm.getPackageArchiveInfo(file.absolutePath, flags)) { "El archivo no es una APK válida" }
-        require(incoming.packageName == context.packageName) { "La APK no corresponde a InkShare" }
-        require(version(incoming) == release.code && version(incoming) > version(current)) { "La versión de la APK no coincide o ya está instalada" }
-        require((incoming.applicationInfo?.minSdkVersion ?: Int.MAX_VALUE) <= Build.VERSION.SDK_INT) { "Esta versión requiere un Android más reciente" }
+        val incoming = requireNotNull(pm.getPackageArchiveInfo(file.absolutePath, flags)) { context.str(R.string.app_updates_el_archivo_no_es_una) }
+        require(incoming.packageName == context.packageName) { context.str(R.string.app_updates_la_apk_no_corresponde_a) }
+        require(version(incoming) == release.code && version(incoming) > version(current)) { context.str(R.string.app_updates_la_version_de_la_apk) }
+        require((incoming.applicationInfo?.minSdkVersion ?: Int.MAX_VALUE) <= Build.VERSION.SDK_INT) { context.str(R.string.app_updates_esta_version_requiere_un_android) }
         fun signatures(info: PackageInfo): Set<String> = (if (Build.VERSION.SDK_INT >= 28) info.signingInfo?.apkContentsSigners else info.signatures)
             .orEmpty().map { it.toCharsString() }.toSet()
-        require(signatures(current).isNotEmpty() && signatures(incoming) == signatures(current)) { "La firma no coincide con la aplicación instalada" }
+        require(signatures(current).isNotEmpty() && signatures(incoming) == signatures(current)) { context.str(R.string.app_updates_la_firma_no_coincide_con) }
     }
     fun offer(activity: AppCompatActivity) {
         val prefs = activity.getSharedPreferences("app_updates", Context.MODE_PRIVATE)
@@ -105,9 +105,9 @@ object AppUpdates {
                 val release = latest() ?: return@launch
                 if (release.code <= version(installed(activity)) || !activity.lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) return@launch
                 AlertDialog.Builder(activity).setTitle("InkShare ${release.name} disponible")
-                    .setMessage(release.notes.ifBlank { "Hay una nueva versión de InkShare." })
-                    .setPositiveButton("Actualizar") { _, _ -> activity.startActivity(Intent(activity, AppUpdateActivity::class.java)) }
-                    .setNegativeButton("Más tarde", null).show()
+                    .setMessage(release.notes.ifBlank { activity.str(R.string.app_updates_hay_una_nueva_version_de) })
+                    .setPositiveButton(activity.str(R.string.common_actualizar)) { _, _ -> activity.startActivity(Intent(activity, AppUpdateActivity::class.java)) }
+                    .setNegativeButton(activity.str(R.string.app_updates_mas_tarde), null).show()
             } catch (e: CancellationException) { throw e }
             catch (_: Exception) { /* Opening the application must work without internet. */ }
         }

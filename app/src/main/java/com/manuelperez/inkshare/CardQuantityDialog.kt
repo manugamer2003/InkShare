@@ -15,7 +15,7 @@ fun AppCompatActivity.cardQuantityDialog(
     fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
     val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(8), dp(20), dp(8)) }
     val info = TextView(this).apply {
-        text = if (batch == null) "Copias en tu colección. Cada cambio se guarda en el móvil y se sincroniza automáticamente." else "Ajusta las copias que añadirás al guardar el lote."
+        text = if (batch == null) getString(R.string.quantity_dialog_copias_en_tu_coleccion_cada) else getString(R.string.quantity_dialog_ajusta_las_copias_que_anadiras)
         setTextColor(Color.WHITE)
     }
     box.addView(info)
@@ -49,18 +49,18 @@ fun AppCompatActivity.cardQuantityDialog(
         val busy = if (batch == null) model.busy.value == true else batch.busy.value == true || batch.locked.value == true
         rows.forEach { row ->
             val quantity = count(row.foil)
-            val finish = if (row.foil) "Foil" else "Normal"
-            row.label.text = if (batch == null && loans != null) "$finish · ${loans.availability(card.id, row.foil, model.count(card, row.foil))}" else if (batch == null) finish else "$finish · tienes ${model.count(card, row.foil)} · en este lote:"
+            val finish = if (row.foil) getString(R.string.common_foil) else getString(R.string.common_normal)
+            row.label.text = if (batch == null && loans != null) getString(R.string.quantity_dialog_texto, finish, loans.availability(card.id, row.foil, model.count(card, row.foil))) else if (batch == null) finish else getString(R.string.quantity_dialog_tienes_en_este_lote, finish, model.count(card, row.foil))
             row.count.text = quantity.toString()
             row.count.contentDescription = "$finish: $quantity copias"
             row.minus.isEnabled = !busy && quantity > 0
             row.plus.isEnabled = !busy && quantity < 9999
         }
-        status.text = if (batch == null) { if (busy) "Guardando…" else model.message.value.orEmpty() } else batch.message.value.orEmpty()
+        status.text = if (batch == null) { if (busy) getString(R.string.quantity_dialog_guardando) else model.message.value.orEmpty() } else batch.message.value.orEmpty()
     }
     val builder = AlertDialog.Builder(this).setTitle("${card.name}\n${card.identifier}")
-        .setView(ScrollView(this).apply { addView(box) }).setPositiveButton("Hecho", null)
-    if (changeCard != null) builder.setNeutralButton("Cambiar carta") { _, _ -> changeCard() }
+        .setView(ScrollView(this).apply { addView(box) }).setPositiveButton(getString(R.string.quantity_dialog_hecho), null)
+    if (changeCard != null) builder.setNeutralButton(getString(R.string.quantity_dialog_cambiar_carta)) { _, _ -> changeCard() }
     val dialog = builder.create()
     val removeObservers = mutableListOf<() -> Unit>()
     fun <T> watch(data: LiveData<T>) {
