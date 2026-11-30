@@ -1,38 +1,38 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/home_background" android:padding="16dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Constructor de mazos" android:textColor="@color/ink_heading" android:textSize="26sp" android:fontFamily="serif" android:id="@+id/deckBuilderHeading" />
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_deckbuilderheading" android:textColor="@color/ink_heading" android:textSize="26sp" android:fontFamily="serif" android:id="@+id/deckBuilderHeading" />
     <TextView android:id="@+id/deckMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:accessibilityLiveRegion="polite" android:layout_marginVertical="8dp" />
     <ScrollView android:id="@+id/deckFormats" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Elige el formato" android:textColor="@color/ink_heading" android:textSize="20sp" />
-            <Button android:id="@+id/createCore" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crear mazo Core" android:layout_marginVertical="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Rotación vigente y reimpresiones legales. Mínimo 60 cartas, hasta dos tintas y cuatro copias por nombre completo, salvo excepciones de la propia carta." android:textColor="@color/white" />
-            <Button android:id="@+id/createInfinity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crear mazo Infinity" android:layout_marginVertical="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Sin rotación. Mismas restricciones de tamaño, tintas y copias; se aplica la legalidad y la lista de prohibidas de Infinity." android:textColor="@color/white" />
-            <Button android:id="@+id/createCoconut" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crear mazo Coconut" android:layout_marginVertical="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Elige primero tu comandante. Mínimo 60 cartas, hasta tres tintas incluyendo las del comandante. Una copia por nombre, salvo la carta asociada y otras excepciones. Legalidad de Infinity." android:textColor="@color/white" />
-            <Button android:id="@+id/createCustom" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Crear mazo personalizado" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Todas las cartas con tinta, incluidas futuras colecciones y cartas prohibidas en otros formatos. Excluye las cartas sin tinta de Illumineer’s Quest. Sin restricciones de tamaño, copias ni combinación de tintas." android:textColor="@color/white" />
-            <Button android:id="@+id/savedDecks" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Mis mazos" android:layout_marginVertical="6dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_elige_el_formato" android:textColor="@color/ink_heading" android:textSize="20sp" />
+            <Button android:id="@+id/createCore" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createcore" android:layout_marginVertical="6dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_rotaci_n_vigente_y_reimpresion" android:textColor="@color/white" />
+            <Button android:id="@+id/createInfinity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createinfinity" android:layout_marginVertical="6dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_sin_rotaci_n_mismas_restriccio" android:textColor="@color/white" />
+            <Button android:id="@+id/createCoconut" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createcoconut" android:layout_marginVertical="6dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_elige_primero_tu_comandante_m_" android:textColor="@color/white" />
+            <Button android:id="@+id/createCustom" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createcustom" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_todas_las_cartas_con_tinta_inc" android:textColor="@color/white" />
+            <Button android:id="@+id/savedDecks" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_saveddecks" android:layout_marginVertical="6dp" />
             <TextView android:id="@+id/deckDataDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:layout_marginTop="12dp" />
         </LinearLayout>
     </ScrollView>
     <LinearLayout android:id="@+id/deckEditor" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
         <TextView android:id="@+id/deckTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_heading" android:textStyle="bold" android:textSize="19sp" />
-        <Button android:id="@+id/deckCommander" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:text="Comandante" android:maxLines="2" />
+        <Button android:id="@+id/deckCommander" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:text="@string/deck_builder_deckcommander" android:maxLines="2" />
         <ScrollView android:layout_width="match_parent" android:layout_height="56dp">
             <TextView android:id="@+id/deckSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:accessibilityLiveRegion="polite" />
         </ScrollView>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
-            <Button android:id="@+id/backToFormats" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:text="Mis mazos" android:layout_marginEnd="6dp" />
-            <Button android:id="@+id/manageDeck" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:text="Gestionar" android:layout_marginStart="6dp" />
+            <Button android:id="@+id/backToFormats" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:text="@string/deck_builder_backtoformats" android:layout_marginEnd="6dp" />
+            <Button android:id="@+id/manageDeck" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:text="@string/deck_builder_managedeck" android:layout_marginStart="6dp" />
         </LinearLayout>
-        <EditText android:id="@+id/deckSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="text" android:maxLines="1" android:hint="Buscar carta o edición" />
+        <EditText android:id="@+id/deckSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="text" android:maxLines="1" android:hint="@string/deck_builder_decksearch_hint" />
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <Button android:id="@+id/deckFilters" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="Filtros" android:layout_marginEnd="8dp" />
-            <CheckBox android:id="@+id/deckOnly" android:layout_width="0dp" android:layout_height="wrap_content" android:text="Solo cartas del mazo" android:textColor="@color/white" android:layout_weight="1" />
+            <Button android:id="@+id/deckFilters" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/deck_builder_deckfilters" android:layout_marginEnd="8dp" />
+            <CheckBox android:id="@+id/deckOnly" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/deck_builder_deckonly" android:textColor="@color/white" android:layout_weight="1" />
         </LinearLayout>
         <TextView android:id="@+id/deckEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:visibility="gone" />
         <ListView android:id="@+id/deckCards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="8dp" />
     </LinearLayout>
-    <Button android:id="@+id/exitDeckBuilder" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Volver a colección" android:layout_marginTop="8dp" />
+    <Button android:id="@+id/exitDeckBuilder" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_exitdeckbuilder" android:layout_marginTop="8dp" />
 </LinearLayout>
