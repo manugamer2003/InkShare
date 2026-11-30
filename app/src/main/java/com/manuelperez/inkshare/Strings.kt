@@ -11,7 +11,8 @@ fun Context.str(@StringRes id: Int, vararg args: Any?): String = getString(id, *
 
 /** Textos para código sin Context a mano (descargas, sincronización...). Se inicializa en InkShareApplication. */
 object Texts {
-    private lateinit var app: Context
+    private var app: Context? = null
     fun init(context: Context) { app = context.applicationContext }
-    fun get(@StringRes id: Int, vararg args: Any?): String = app.getString(id, *args)
+    /** En los tests de JVM no hay app: se devuelve el identificador para que los errores sigan funcionando. */
+    fun get(@StringRes id: Int, vararg args: Any?): String = app?.getString(id, *args) ?: "string:$id"
 }

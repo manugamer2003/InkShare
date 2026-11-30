@@ -10,8 +10,8 @@ import java.net.URL
 
 object RulesAiClient {
     suspend fun ask(question: String, format: String, requestId: String): String {
-        val user = FirebaseAuth.getInstance().currentUser ?: error("Inicia sesión.")
-        val token = user.getIdToken(false).await().token ?: error("No se pudo verificar la sesión.")
+        val user = FirebaseAuth.getInstance().currentUser ?: error(Texts.get(R.string.rules_ai_client_inicia_sesion))
+        val token = user.getIdToken(false).await().token ?: error(Texts.get(R.string.rules_ai_client_no_se_pudo_verificar_la))
         return withContext(Dispatchers.IO) {
             val connection = URL("https://inkshare-reglas.manpez2405.workers.dev/ask").openConnection() as HttpURLConnection
             try {
@@ -32,17 +32,17 @@ object RulesAiClient {
                     while (true) {
                         val count = reader.read(buffer)
                         if (count < 0) break
-                        check(output.length + count <= 16000) { "Respuesta demasiado grande." }
+                        check(output.length + count <= 16000) { Texts.get(R.string.rules_ai_client_respuesta_demasiado_grande) }
                         output.append(buffer, 0, count)
                     }
                     output.toString()
                 }.orEmpty()
                 val response = runCatching { JSONObject(text) }.getOrNull()
                 check(code in 200..299) { response?.optString("error")?.takeIf { it.isNotBlank() }
-                    ?: "No se pudo consultar la IA ($code)." }
-                check(FirebaseAuth.getInstance().currentUser?.uid == user.uid) { "La sesión ha cambiado." }
+                    ?: Texts.get(R.string.rules_ai_client_no_se_pudo_consultar_la, code) }
+                check(FirebaseAuth.getInstance().currentUser?.uid == user.uid) { Texts.get(R.string.rules_ai_client_la_sesion_ha_cambiado) }
                 response?.getString("answerId")?.takeIf { it.matches(Regex("ai_[a-fA-F0-9-]{36}")) }
-                    ?: error("Respuesta no válida del asistente.")
+                    ?: error(Texts.get(R.string.rules_ai_client_respuesta_no_valida_del_asistente))
             } finally { connection.disconnect() }
         }
     }

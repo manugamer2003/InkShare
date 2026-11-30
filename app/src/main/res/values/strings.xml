@@ -813,4 +813,50 @@
     <string name="catalog_updates_se_publico_otra_version_revisa">Se publicó otra versión. Revisa el catálogo y vuelve a intentarlo.</string>
     <string name="catalog_updates_no_hay_una_version_anterior">No hay una versión anterior</string>
     <string name="catalog_updates_la_version_publicada_ha_cambiado">La versión publicada ha cambiado</string>
+    <!-- CollectionSync.kt -->
+    <string name="collection_sync_leyendo_coleccion_del_movil">Leyendo colección del móvil…</string>
+    <string name="collection_sync_no_se_pudo_leer_firebase">No se pudo leer Firebase: %1$s</string>
+    <string name="collection_sync_no_se_ha_podido_comprobar">No se ha podido comprobar Firebase. Tus cambios locales se conservan. %1$s</string>
+    <string name="collection_sync_la_sesion_ha_cambiado">La sesión ha cambiado</string>
+    <string name="collection_sync_guardado_en_el_movil_cambios">Guardado en el móvil · %1$s cambios pendientes de enviar. Se enviarán al tener conexión.</string>
+    <string name="collection_sync_coleccion_guardada_en_el_movil">Colección guardada en el móvil · Sin cambios pendientes de envío.</string>
+    <string name="collection_sync_coleccion_local_pendiente_de_descargar">Colección local · Pendiente de descargar la colección de Firebase.</string>
+    <string name="collection_sync_no_se_puede_leer_el">No se puede leer el archivo local. No se ha borrado: %1$s</string>
+    <string name="collection_sync_guardado_en_el_movil_vuelve">Guardado en el móvil. Vuelve a abrir la app para reintentar el envío.</string>
+    <string name="collection_sync_el_cambio_ya_se_resolvio">El cambio ya se resolvió. Actualiza el estado antes de volver a intentarlo.</string>
+    <string name="collection_sync_enviando_cambios_a_firebase">Enviando cambios a Firebase…</string>
+    <string name="collection_sync_conflicto_en_firebase_tiene_copias">Conflicto en %1$s: Firebase tiene %2$s copias y el cambio pendiente es %3$s. Puedes revisarlo en Mi cuenta. No se ha borrado ningún cambio.</string>
+    <string name="collection_sync_coleccion_sincronizada_con_firebase_y">Colección sincronizada con Firebase y guardada en el móvil.</string>
+    <string name="collection_sync_cambios_conservados_en_el_movil">Cambios conservados en el móvil. No se han podido sincronizar: %1$s</string>
+    <!-- CollectionRepository.kt -->
+    <string name="collection_repository_esta_coleccion_es_de_solo">Esta colección es de solo lectura</string>
+    <string name="collection_repository_la_sesion_ha_cambiado_vuelve">La sesión ha cambiado. Vuelve a entrar.</string>
+    <string name="collection_repository_datos_de_coleccion_no_validos">Datos de colección no válidos</string>
+    <string name="collection_repository_identificador_de_coleccion_no_valido">Identificador de colección no válido</string>
+    <string name="collection_repository_acabado_no_disponible">Acabado no disponible</string>
+    <string name="collection_repository_hay_cambios_nuevos_pendientes_espera">Hay cambios nuevos pendientes. Espera a que termine la sincronización antes de crear la copia.</string>
+    <string name="collection_repository_la_copia_contiene_una_carta">La copia contiene una carta desconocida</string>
+    <string name="collection_repository_la_copia_contiene_un_acabado">La copia contiene un acabado no válido</string>
+    <!-- ProfileRepository.kt -->
+    <string name="profile_repository_ese_nombre_ya_esta_ocupado">Ese nombre ya está ocupado. Elige otro.</string>
+    <string name="profile_repository_el_perfil_no_tiene_nombre">El perfil no tiene nombre de usuario</string>
+    <string name="profile_repository_el_perfil_no_es_valido">El perfil no es válido</string>
+    <string name="profile_repository_el_nombre_no_esta_reservado">El nombre no está reservado para este perfil. Revisa los datos en Firebase.</string>
+    <string name="profile_repository_perfil_no_valido">Perfil no válido</string>
+    <string name="profile_repository_la_reserva_del_nombre_no">La reserva del nombre no coincide con el perfil</string>
+    <!-- RulesAiClient.kt -->
+    <string name="rules_ai_client_inicia_sesion">Inicia sesión.</string>
+    <string name="rules_ai_client_no_se_pudo_verificar_la">No se pudo verificar la sesión.</string>
+    <string name="rules_ai_client_respuesta_demasiado_grande">Respuesta demasiado grande.</string>
+    <string name="rules_ai_client_no_se_pudo_consultar_la">No se pudo consultar la IA (%1$s).</string>
+    <string name="rules_ai_client_la_sesion_ha_cambiado">La sesión ha cambiado.</string>
+    <string name="rules_ai_client_respuesta_no_valida_del_asistente">Respuesta no válida del asistente.</string>
+    <!-- DeckCloudRepository.kt -->
+    <string name="deck_cloud_repository_la_sesion_ha_cambiado">La sesión ha cambiado</string>
+    <string name="deck_cloud_repository_demasiados_cambios_a_la_vez">Demasiados cambios a la vez</string>
+    <string name="deck_cloud_repository_el_mazo_cambio_en_otro">El mazo cambió en otro dispositivo. Revisa la versión actual y repite el cambio.</string>
+    <!-- DeckStorage.kt -->
+    <string name="deck_storage_archivo_de_mazos_no_valido">Archivo de mazos no válido</string>
+    <!-- Session.kt -->
+    <string name="session_inicia_sesion_de_nuevo">Inicia sesión de nuevo</string>
 </resources>

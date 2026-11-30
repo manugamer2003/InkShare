@@ -13,7 +13,7 @@ object Session {
     fun accept(uid: String, name: String) { profileUid = uid; username = name }
     fun clear() { profileUid = null; username = null }
     fun ready(): Boolean = profileUid != null && FirebaseAuth.getInstance().currentUser?.uid == profileUid
-    fun uid(): String = checkNotNull(profileUid?.takeIf { ready() }) { "Inicia sesión de nuevo" }
+    fun uid(): String = checkNotNull(profileUid?.takeIf { ready() }) { Texts.get(R.string.session_inicia_sesion_de_nuevo) }
 }
 
 fun AppCompatActivity.requireProfile(): Boolean {

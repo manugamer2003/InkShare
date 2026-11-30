@@ -116,10 +116,11 @@ class Coleccion : AppCompatActivity() {
         outState.putBoolean("filtersExpanded", filtersExpanded)
         super.onSaveInstanceState(outState)
     }
+    private val quietTexts by lazy { CollectionHeader.quietTexts.map { getString(it) } }
     private fun notice(id: Int, text: String?) {
         findViewById<TextView>(id).apply {
             this.text = text
-            visibility = if (CollectionHeader.quiet(text)) View.GONE else View.VISIBLE
+            visibility = if (CollectionHeader.quiet(text, quietTexts)) View.GONE else View.VISIBLE
         }
     }
     private fun updateFilterHeader() {

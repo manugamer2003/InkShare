@@ -16,7 +16,7 @@ object DeckCodec {
             .put("counts", JSONObject(deck.counts.mapKeys { it.key.toString() }))) } }).toString()
     fun decode(uid: String, text: String): List<SavedDeck> {
         val root = JSONObject(text)
-        require(root.getInt("version") == 1 && root.getString("uid") == uid) { "Archivo de mazos no válido" }
+        require(root.getInt("version") == 1 && root.getString("uid") == uid) { Texts.get(R.string.deck_storage_archivo_de_mazos_no_valido) }
         val rows = root.getJSONArray("decks")
         return List(rows.length()) { index ->
             val row = rows.getJSONObject(index)

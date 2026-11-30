@@ -19,7 +19,7 @@ import java.util.concurrent.atomic.AtomicLong
 import java.util.concurrent.atomic.AtomicReference
 
 data class CollectionSyncStatus(val counts: Map<String, Int> = emptyMap(), val pending: Int = 0,
-    val text: String = "Leyendo colección del móvil…", val ready: Boolean = false, val conflictId: String? = null)
+    val text: String = Texts.get(R.string.collection_sync_leyendo_coleccion_del_movil), val ready: Boolean = false, val conflictId: String? = null)
 
 class CollectionConflict(val operationId: String, message: String) : IllegalArgumentException(message)
 
@@ -65,8 +65,8 @@ object CollectionSync {
                 if (FirebaseAuth.getInstance().currentUser?.uid != uid) return@addSnapshotListener
                 if (snapshot != null && !snapshot.metadata.isFromCache) {
                     try { store.offerSnapshot(snapshot); schedule(uid) }
-                    catch (e: Exception) { store.report("No se pudo leer Firebase: ${e.localizedMessage}") }
-                } else if (error != null) store.report("No se ha podido comprobar Firebase. Tus cambios locales se conservan. ${error.localizedMessage}")
+                    catch (e: Exception) { store.report(Texts.get(R.string.collection_sync_no_se_pudo_leer_firebase, e.localizedMessage)) }
+                } else if (error != null) store.report(Texts.get(R.string.collection_sync_no_se_ha_podido_comprobar, error.localizedMessage))
             }
         store.invalidate(clearSnapshot = true)
         schedule(uid)
@@ -95,7 +95,7 @@ class AccountCollection(context: Context, private val uid: String) {
     private val latestServer = AtomicReference<Map<String, Int>?>(null)
     // Retained across retries until a full snapshot includes our acknowledged writes.
     private val expectedServer = mutableMapOf<String, Int>()
-    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == uid) { "La sesión ha cambiado" }
+    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == uid) { Texts.get(R.string.collection_sync_la_sesion_ha_cambiado) }
     fun invalidate(clearSnapshot: Boolean = false) {
         if (clearSnapshot) latestServer.set(null)
         dirty.incrementAndGet()
@@ -108,9 +108,9 @@ class AccountCollection(context: Context, private val uid: String) {
     private fun publish(text: String? = null) {
         val value = checkNotNull(state)
         status.value = CollectionSyncStatus(value.counts(), value.pending.size, text ?: when {
-            value.pending.isNotEmpty() -> "Guardado en el móvil · ${value.pending.size} cambios pendientes de enviar. Se enviarán al tener conexión."
-            value.initialized -> "Colección guardada en el móvil · Sin cambios pendientes de envío."
-            else -> "Colección local · Pendiente de descargar la colección de Firebase."
+            value.pending.isNotEmpty() -> Texts.get(R.string.collection_sync_guardado_en_el_movil_cambios, value.pending.size)
+            value.initialized -> Texts.get(R.string.collection_sync_coleccion_guardada_en_el_movil)
+            else -> Texts.get(R.string.collection_sync_coleccion_local_pendiente_de_descargar)
         }, true)
     }
     private fun read() { if (state == null) { state = disk.read(); publish() } }
@@ -118,7 +118,7 @@ class AccountCollection(context: Context, private val uid: String) {
 
     suspend fun load() = withContext(Dispatchers.IO) {
         mutex.withLock {
-            try { read() } catch (e: Exception) { report("No se puede leer el archivo local. No se ha borrado: ${e.localizedMessage}") }
+            try { read() } catch (e: Exception) { report(Texts.get(R.string.collection_sync_no_se_puede_leer_el, e.localizedMessage)) }
         }
     }
 
@@ -129,7 +129,7 @@ class AccountCollection(context: Context, private val uid: String) {
         }
         // The disk is already committed. A scheduling failure must not invite a duplicate edit.
         try { CollectionSync.schedule(uid) }
-        catch (_: Exception) { report("Guardado en el móvil. Vuelve a abrir la app para reintentar el envío.") }
+        catch (_: Exception) { report(Texts.get(R.string.collection_sync_guardado_en_el_movil_vuelve)) }
     }
 
     suspend fun hasPending(): Boolean = withContext(Dispatchers.IO) {
@@ -142,7 +142,7 @@ class AccountCollection(context: Context, private val uid: String) {
             mutex.withLock {
                 read()
                 if (discardConflictId != null) check(checkNotNull(state).pending.firstOrNull()?.id == discardConflictId) {
-                    "El cambio ya se resolvió. Actualiza el estado antes de volver a intentarlo."
+                    Texts.get(R.string.collection_sync_el_cambio_ya_se_resolvio)
                 }
             }
             val db = FirebaseFirestore.getInstance()
@@ -150,7 +150,7 @@ class AccountCollection(context: Context, private val uid: String) {
             while (true) {
                 checkAccount()
                 val head = mutex.withLock { checkNotNull(state).pending.firstOrNull() } ?: break
-                report("Enviando cambios a Firebase…")
+                report(Texts.get(R.string.collection_sync_enviando_cambios_a_firebase))
                 val receipt = db.document("users/$uid/scanBatches/${head.id}")
                 val confirmed = db.runTransaction { tx ->
                     checkAccount()
@@ -159,7 +159,7 @@ class AccountCollection(context: Context, private val uid: String) {
                     val discard = head.id == discardConflictId
                     val next = if (applied || discard) current else current.mapValues { (key, quantity) ->
                         (quantity + head.deltas.getValue(key)).also {
-                            if (it !in 0..9999) throw CollectionConflict(head.id, "Conflicto en $key: Firebase tiene $quantity copias y el cambio pendiente es ${head.deltas[key]}. Puedes revisarlo en Mi cuenta. No se ha borrado ningún cambio.")
+                            if (it !in 0..9999) throw CollectionConflict(head.id, Texts.get(R.string.collection_sync_conflicto_en_firebase_tiene_copias, key, quantity, head.deltas[key]))
                         }
                     }
                     if (!applied) {
@@ -195,7 +195,7 @@ class AccountCollection(context: Context, private val uid: String) {
                         persist(checkNotNull(state).refresh(server))
                         expectedServer.clear()
                         refreshed = revision
-                        publish("Colección sincronizada con Firebase y guardada en el móvil.")
+                        publish(Texts.get(R.string.collection_sync_coleccion_sincronizada_con_firebase_y))
                     }
                 }
             }
@@ -222,7 +222,7 @@ class CollectionSyncWorker(context: Context, params: WorkerParameters) : Corouti
         catch (e: Exception) {
             if (FirebaseAuth.getInstance().currentUser?.uid != uid) return Result.success()
             val conflict = generateSequence<Throwable>(e) { it.cause }.filterIsInstance<CollectionConflict>().firstOrNull()
-            store.report("Cambios conservados en el móvil. No se han podido sincronizar: ${conflict?.message ?: e.localizedMessage}", conflict?.operationId)
+            store.report(Texts.get(R.string.collection_sync_cambios_conservados_en_el_movil, conflict?.message ?: e.localizedMessage), conflict?.operationId)
             if (conflict != null) Result.success() else Result.retry()
         }
     }

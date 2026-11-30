@@ -15,14 +15,14 @@ class CollectionRepository(private val uid: String) {
     private val db = FirebaseFirestore.getInstance()
     private val collection = db.collection("users").document(uid).collection("collection")
     private val viewerUid = Session.uid()
-    private fun checkOwner() { checkAccount(); check(uid == viewerUid) { "Esta colección es de solo lectura" } }
-    private fun checkAccount() { check(FirebaseAuth.getInstance().currentUser?.uid == viewerUid) { "La sesión ha cambiado. Vuelve a entrar." } }
+    private fun checkOwner() { checkAccount(); check(uid == viewerUid) { Texts.get(R.string.collection_repository_esta_coleccion_es_de_solo) } }
+    private fun checkAccount() { check(FirebaseAuth.getInstance().currentUser?.uid == viewerUid) { Texts.get(R.string.collection_repository_la_sesion_ha_cambiado_vuelve) } }
     private fun decode(doc: DocumentSnapshot): CollectionEntry {
         val id = requireNotNull(doc.getLong("cardId"))
         val quantity = requireNotNull(doc.getLong("quantity"))
-        require(id in 1..Int.MAX_VALUE.toLong() && quantity in 0L..9999L) { "Datos de colección no válidos" }
+        require(id in 1..Int.MAX_VALUE.toLong() && quantity in 0L..9999L) { Texts.get(R.string.collection_repository_datos_de_coleccion_no_validos) }
         val entry = CollectionEntry(id.toInt(), requireNotNull(doc.getBoolean("foil")), quantity.toInt())
-        require(doc.id == entry.key) { "Identificador de colección no válido" }
+        require(doc.id == entry.key) { Texts.get(R.string.collection_repository_identificador_de_coleccion_no_valido) }
         return entry
     }
     private fun fields(entry: CollectionEntry) = mapOf("cardId" to entry.cardId, "foil" to entry.foil,
@@ -37,7 +37,7 @@ class CollectionRepository(private val uid: String) {
                 store.updates.collect { value ->
                     if (FirebaseAuth.getInstance().currentUser?.uid == uid) {
                         if (value.ready) onData(value.counts, value.pending > 0)
-                        else if (!value.text.startsWith("Leyendo")) onError(IllegalStateException(value.text))
+                        else if (value.text != Texts.get(R.string.collection_sync_leyendo_coleccion_del_movil)) onError(IllegalStateException(value.text))
                     }
                 }
             }
@@ -56,7 +56,7 @@ class CollectionRepository(private val uid: String) {
     }
     suspend fun change(card: LorcanaCard, foil: Boolean, delta: Int) {
         checkOwner()
-        require(if (foil) card.hasFoil else card.hasNormal) { "Acabado no disponible" }
+        require(if (foil) card.hasFoil else card.hasNormal) { Texts.get(R.string.collection_repository_acabado_no_disponible) }
         require(delta == -1 || delta == 1)
         CollectionSync.account(uid).enqueue("offline_" + UUID.randomUUID().toString(),
             mapOf(CollectionEntry(card.id, foil, 0).key to delta))
@@ -79,7 +79,7 @@ class CollectionRepository(private val uid: String) {
         if (uid == viewerUid) CollectionSync.account(uid).synchronize()
         val values = collection.get(Source.SERVER).await().documents.map(::decode).filter { it.quantity > 0 }.associate { it.key to it.quantity }
         if (uid == viewerUid) check(!CollectionSync.account(uid).hasPending()) {
-            "Hay cambios nuevos pendientes. Espera a que termine la sincronización antes de crear la copia."
+            Texts.get(R.string.collection_repository_hay_cambios_nuevos_pendientes_espera)
         }
         return values
     }
@@ -90,8 +90,8 @@ class CollectionRepository(private val uid: String) {
         val catalogue = cards.associateBy { it.id }
         val entries = values.map { (key, quantity) ->
             CollectionEntry.fromKey(key, quantity).also { entry ->
-                val card = requireNotNull(catalogue[entry.cardId]) { "La copia contiene una carta desconocida" }
-                require(if (entry.foil) card.hasFoil else card.hasNormal) { "La copia contiene un acabado no válido" }
+                val card = requireNotNull(catalogue[entry.cardId]) { Texts.get(R.string.collection_repository_la_copia_contiene_una_carta) }
+                require(if (entry.foil) card.hasFoil else card.hasNormal) { Texts.get(R.string.collection_repository_la_copia_contiene_un_acabado) }
             }
         }.filter { it.quantity > 0 }
         entries.forEachIndexed { index, incoming ->

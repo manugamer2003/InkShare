@@ -40,7 +40,7 @@ object CloudDeckCodec {
 class DeckCloudRepository(private val uid: String) {
     private val db = FirebaseFirestore.getInstance()
     private val ref = db.collection("users").document(uid).collection("decks")
-    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == uid) { "La sesión ha cambiado" }
+    private fun checkAccount() = check(FirebaseAuth.getInstance().currentUser?.uid == uid) { Texts.get(R.string.deck_cloud_repository_la_sesion_ha_cambiado) }
     private fun same(a: SavedDeck, b: SavedDeck) = a.copy(cloudRevision = 0, id = "") == b.copy(cloudRevision = 0, id = "")
     private fun decode(doc: DocumentSnapshot) = CloudDeckCodec.decode(doc.id, requireNotNull(doc.data))
     // Additive and repeatable migration: existing cloud decks are never overwritten.
@@ -75,7 +75,7 @@ class DeckCloudRepository(private val uid: String) {
         val old = before.associateBy { it.id }
         val next = after.associateBy { it.id }
         val changed = (old.keys + next.keys).filter { old[it] != next[it] }
-        require(changed.size <= 400) { "Demasiados cambios a la vez" }
+        require(changed.size <= 400) { Texts.get(R.string.deck_cloud_repository_demasiados_cambios_a_la_vez) }
         val revisions = db.runTransaction { tx ->
             checkAccount()
             val remote = changed.associateWith { tx.get(ref.document(it)) }
@@ -84,7 +84,7 @@ class DeckCloudRepository(private val uid: String) {
                 val doc = remote.getValue(id)
                 val expected = old[id]?.cloudRevision ?: 0
                 val revision = if (doc.exists()) requireNotNull(doc.getLong("revision")) else 0L
-                check(revision == expected && doc.getBoolean("deleted") != true) { "El mazo cambió en otro dispositivo. Revisa la versión actual y repite el cambio." }
+                check(revision == expected && doc.getBoolean("deleted") != true) { Texts.get(R.string.deck_cloud_repository_el_mazo_cambio_en_otro) }
                 val deck = next[id] ?: old.getValue(id)
                 tx.set(ref.document(id), CloudDeckCodec.fields(deck, revision + 1, next[id] == null))
                 versions[id] = revision + 1
