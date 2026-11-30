@@ -462,8 +462,8 @@
     <string name="sales_foil_a_la_venta">Foil a la venta</string>
     <string name="sales_quitar_de_ventas">Quitar de ventas</string>
     <string name="sales_introduce_cantidades_entre_0_y">Introduce cantidades entre 0 y 9999.</string>
-    <string name="sales_puedes_marcar_varias_opciones_sin">Puedes marcar varias opciones. Sin marcar = todas. Cantidad = copias que tienes en tu colección (normal + foil).</string>
-    <string name="sales_cantidad">Copias en tu colección</string>
+    <string name="sales_puedes_marcar_varias_opciones_sin">Puedes marcar varias opciones. Sin marcar = todas. Cantidad = copias en la colección (normal + foil).</string>
+    <string name="sales_cantidad">Copias en la colección</string>
     <string name="common_rareza">Rareza</string>
     <string name="common_tinta">Tinta</string>
     <string name="common_sin_tinta">Sin tinta</string>
@@ -1103,4 +1103,5 @@
     <string name="contador_minutes_range">Entre 1 y 999 minutos</string>
     <string name="torneos_rounds_range">Entre 1 y 15 rondas</string>
     <string name="quantity_dialog_copies_desc">%1$s: %2$d copias</string>
+    <string name="sales_tile_owned_friend">Tiene %1$d</string>
 </resources>

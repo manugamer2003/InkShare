@@ -32,8 +32,8 @@ class Sales : AppCompatActivity() {
             setOnItemLongClickListener { _, _, p, _ -> preview(this@Sales.adapter.rows[p]); true }
         }
         findViewById<EditText>(R.id.salesSearch).doAfterTextChanged { refresh() }
+        // También en las ventas de un amigo: por defecto se ve su colección y la casilla filtra lo que vende.
         findViewById<CheckBox>(R.id.salesOnly).apply {
-            visibility = if (model.readOnly) View.GONE else View.VISIBLE
             setOnCheckedChangeListener { _, _ -> refresh() }
         }
         findViewById<Button>(R.id.salesFilters).setOnClickListener { filters() }
@@ -66,8 +66,8 @@ class Sales : AppCompatActivity() {
     private fun refresh() {
         val wanted = model.wanted.value.orEmpty()
         val query = normalize(findViewById<EditText>(R.id.salesSearch).text.toString())
-        val only = model.readOnly || findViewById<CheckBox>(R.id.salesOnly).isChecked
-        // Solo las cartas de la colección (y las que estén en venta), no todo el catálogo.
+        val only = findViewById<CheckBox>(R.id.salesOnly).isChecked
+        // Solo las cartas de la colección de quien se mira (tuya o de tu amigo) y las que estén en venta.
         // El filtro de cantidad usa las copias de la colección: normal + foil.
         adapter.rows = model.cards.value.orEmpty().filter { card ->
             val owned = model.total(card.id) ?: 0L
@@ -181,7 +181,7 @@ class Sales : AppCompatActivity() {
             view.findViewById<TextView>(R.id.cardCounts).text = CollectionTile.sale(onSale, offer?.first, offer?.second)
             val owned = model.total(card.id)
             view.findViewById<TextView>(R.id.cardExtras).apply {
-                text = owned?.let { getString(R.string.sales_tile_owned, it) }.orEmpty()
+                text = owned?.let { getString(if (model.readOnly) R.string.sales_tile_owned_friend else R.string.sales_tile_owned, it) }.orEmpty()
                 visibility = if (owned == null) View.GONE else View.VISIBLE
             }
             view.contentDescription = listOf(card.name, card.identifier, view.findViewById<TextView>(R.id.cardCounts).text,

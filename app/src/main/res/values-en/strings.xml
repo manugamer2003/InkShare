@@ -434,8 +434,8 @@
     <string name="sales_foil_a_la_venta">Foil for sale</string>
     <string name="sales_quitar_de_ventas">Remove from sales</string>
     <string name="sales_introduce_cantidades_entre_0_y">Enter quantities between 0 and 9999.</string>
-    <string name="sales_puedes_marcar_varias_opciones_sin">You can tick several options. None ticked = all. Quantity = copies you own in your collection (normal + foil).</string>
-    <string name="sales_cantidad">Copies in your collection</string>
+    <string name="sales_puedes_marcar_varias_opciones_sin">You can tick several options. None ticked = all. Quantity = copies in the collection (normal + foil).</string>
+    <string name="sales_cantidad">Copies in the collection</string>
     <string name="common_rareza">Rarity</string>
     <string name="common_tinta">Ink</string>
     <string name="common_sin_tinta">No ink</string>
@@ -1031,4 +1031,5 @@
     <string name="contador_minutes_range">Between 1 and 999 minutes</string>
     <string name="torneos_rounds_range">Between 1 and 15 rounds</string>
     <string name="quantity_dialog_copies_desc">%1$s: %2$d copies</string>
+    <string name="sales_tile_owned_friend">Has %1$d</string>
 </resources>
