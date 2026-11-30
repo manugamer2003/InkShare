@@ -7,7 +7,9 @@ enum class DeckFormat(@androidx.annotation.StringRes private val labelRes: Int) 
     val label: String get() = Texts.get(labelRes)
 }
 data class DeckCard(val card: LorcanaCard, val core: Boolean, val infinity: Boolean,
-    val copyLimit: Int?, val playableFrom: String?, val explicitCopyLimit: Boolean = copyLimit != 4) {
+    val copyLimit: Int?, val playableFrom: String?, val explicitCopyLimit: Boolean = copyLimit != 4,
+    /** Coste de tinta y si se puede poner en el tintero (null si el catálogo no lo indica). */
+    val cost: Int? = null, val inkable: Boolean? = null) {
     val identity = normalize(card.name)
     fun legal(format: DeckFormat, today: String): Boolean =
         (format == DeckFormat.CUSTOM || playableFrom == null || playableFrom <= today) && when (format) {
@@ -38,7 +40,9 @@ data class DeckCatalog(val cards: List<DeckCard>, val generatedOn: String, val f
                     formats?.optJSONObject("Core")?.optBoolean("allowed", false) == true,
                     formats?.optJSONObject("Infinity")?.optBoolean("allowed", false) == true,
                     if (raw.has("maxCopiesInDeck") && raw.isNull("maxCopiesInDeck")) null else raw.optInt("maxCopiesInDeck", 4).also { require(it > 0) },
-                    raw.optString("allowedInTournamentsFromDate").takeIf { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }, raw.has("maxCopiesInDeck"))
+                    raw.optString("allowedInTournamentsFromDate").takeIf { it.matches(Regex("\\d{4}-\\d{2}-\\d{2}")) }, raw.has("maxCopiesInDeck"),
+                    if (raw.has("cost") && !raw.isNull("cost")) raw.optInt("cost") else null,
+                    if (raw.has("inkwell") && !raw.isNull("inkwell")) raw.optBoolean("inkwell") else null)
             }, root.optJSONObject("metadata")?.optString("generatedOn")?.take(10) ?: Texts.get(R.string.deck_rules_fecha_desconocida), DeckFormat.entries.associateWith { format ->
                 val sets = root.optJSONObject("sets") ?: JSONObject()
                 val key = if (format == DeckFormat.CORE) "Core" else "Infinity"

@@ -159,5 +159,25 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
         val deck = checkNotNull(existing.find { it.id == selected.value?.id }) { str(R.string.deck_builder_vm_el_mazo_ya_no_existe) }
         existing.map { if (it.id == deck.id) it.copy(name = name.trim()) else it } to deck.id
     }
+    /** Pestaña del editor: 0 = Añadir cartas, 1 = Mi mazo. */
+    var editorTab: Int
+        get() = state.get<Int>("deckTab") ?: 0
+        set(value) { state["deckTab"] = value }
+
+    /** Añade a la Wishlist las cartas que faltan. Firestore guarda la escritura aunque no haya conexión. */
+    fun addToWishlist(cardIds: List<Int>) {
+        if (cardIds.isEmpty()) return
+        try {
+            checkAccount()
+            val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+            val wishlist = db.collection("users").document(uid).collection("wishlist")
+            cardIds.distinct().chunked(400).forEach { chunk ->
+                val batch = db.batch()
+                chunk.forEach { id -> batch.set(wishlist.document(id.toString()), mapOf("cardId" to id, "updatedAt" to com.google.firebase.firestore.FieldValue.serverTimestamp())) }
+                batch.commit().addOnFailureListener { message.value = str(R.string.deck_builder_vm_wishlist_failed, it.localizedMessage) }
+            }
+            message.value = str(R.string.deck_builder_vm_wishlist_added, cardIds.distinct().size)
+        } catch (e: Exception) { message.value = str(R.string.deck_builder_vm_wishlist_failed, e.localizedMessage) }
+    }
     fun delete() = save { existing -> existing.filterNot { it.id == selected.value?.id } to null }
 }

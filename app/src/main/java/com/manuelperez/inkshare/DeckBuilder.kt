@@ -19,6 +19,7 @@ import kotlinx.coroutines.launch
 class DeckBuilder : AppCompatActivity() {
     private val model: DeckBuilderViewModel by viewModels()
     private lateinit var adapter: DeckCardsAdapter
+    private lateinit var deckList: DeckListAdapter
     private var filterInks = emptySet<String>()
     private var filterSets = emptySet<String>()
     private var filterRarities = emptySet<String>()
@@ -35,21 +36,14 @@ class DeckBuilder : AppCompatActivity() {
         filterSets = savedInstanceState?.getStringArrayList("deckFilterSets")?.toSet().orEmpty()
         filterRarities = savedInstanceState?.getStringArrayList("deckFilterRarities")?.toSet().orEmpty()
         adapter = DeckCardsAdapter()
-        findViewById<ListView>(R.id.deckCards).apply {
-            adapter = this@DeckBuilder.adapter
-            setOnItemClickListener { _, _, position, _ -> quantities(this@DeckBuilder.adapter.rows[position]) }
-            setOnItemLongClickListener { _, _, position, _ -> preview(this@DeckBuilder.adapter.rows[position]); true }
+        deckList = DeckListAdapter()
+        // Con botones dentro de cada carta, el toque en la imagen se gestiona en el adaptador.
+        findViewById<GridView>(R.id.deckCards).adapter = adapter
+        findViewById<ListView>(R.id.deckList).apply {
+            adapter = deckList
+            setOnItemClickListener { _, _, position, _ -> model.select(deckList.rows[position]) }
         }
-        findViewById<Button>(R.id.createCore).setOnClickListener { chooseInks(DeckFormat.CORE) }
-        findViewById<Button>(R.id.createInfinity).setOnClickListener { chooseInks(DeckFormat.INFINITY) }
-        findViewById<Button>(R.id.createCoconut).setOnClickListener { chooseCommander() }
-        findViewById<Button>(R.id.createCustom).setOnClickListener { chooseInks(DeckFormat.CUSTOM) }
-        findViewById<Button>(R.id.savedDecks).setOnClickListener {
-            val decks = model.decks.value.orEmpty()
-            AlertDialog.Builder(this).setTitle(getString(R.string.deck_builder_backtoformats))
-                .setItems(decks.map { getString(R.string.deck_builder_cartas, it.name, it.format.label, it.counts.values.sumOf { count -> count.toLong() }) }.toTypedArray()) { _, index -> model.select(decks[index]) }
-                .setNegativeButton(getString(R.string.common_cerrar), null).show()
-        }
+        findViewById<Button>(R.id.newDeck).setOnClickListener { newDeckDialog() }
         findViewById<Button>(R.id.manageDeck).setOnClickListener {
             AlertDialog.Builder(this).setTitle(model.selected.value?.name)
                 .setItems(arrayOf(getString(R.string.deck_builder_cambiar_nombre), getString(R.string.deck_builder_eliminar_mazo), getString(R.string.deck_builder_importar_desde_texto), getString(R.string.deck_builder_exportar_a_texto))) { _, index ->
@@ -61,19 +55,28 @@ class DeckBuilder : AppCompatActivity() {
                         .setPositiveButton(getString(R.string.common_eliminar)) { _, _ -> model.delete() }.setNegativeButton(getString(R.string.common_cancelar), null).show()
                 }.show()
         }
+        val tabs = findViewById<com.google.android.material.tabs.TabLayout>(R.id.deckTabs)
+        tabs.addTab(tabs.newTab().setText(getString(R.string.deck_builder_tab_add)))
+        tabs.addTab(tabs.newTab().setText(getString(R.string.deck_builder_tab_deck)))
+        tabs.getTabAt(model.editorTab)?.select()
+        tabs.addOnTabSelectedListener(object : com.google.android.material.tabs.TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: com.google.android.material.tabs.TabLayout.Tab) { model.editorTab = tab.position; refresh() }
+            override fun onTabUnselected(tab: com.google.android.material.tabs.TabLayout.Tab) {}
+            override fun onTabReselected(tab: com.google.android.material.tabs.TabLayout.Tab) {}
+        })
         findViewById<Button>(R.id.backToFormats).setOnClickListener { model.select(null) }
         findViewById<Button>(R.id.exitDeckBuilder).setOnClickListener { if (model.busy.value != true) finish() }
         findViewById<EditText>(R.id.deckSearch).doAfterTextChanged { refresh() }
-        findViewById<CheckBox>(R.id.deckOnly).setOnCheckedChangeListener { _, _ -> refresh() }
         findViewById<Button>(R.id.deckFilters).setOnClickListener { showCardFilters() }
         model.selected.observe(this) { refresh() }
+        model.decks.observe(this) { refresh() }
         model.catalog.observe(this) { refresh() }
         model.busy.observe(this) { refresh() }
         model.message.observe(this) { findViewById<TextView>(R.id.deckMessage).text = it }
         lifecycleScope.launch {
             val store = CollectionSync.account(Session.uid())
             store.load()
-            store.updates.collect { owned = it.counts; adapter.notifyDataSetChanged() }
+            store.updates.collect { owned = it.counts; refresh() }
         }
     }
     override fun onSaveInstanceState(outState: Bundle) {
@@ -215,39 +218,78 @@ class DeckBuilder : AppCompatActivity() {
         } }
         dialog.show()
     }
+    /** Un único diálogo para elegir formato, con una línea corta por formato. */
+    private fun newDeckDialog() {
+        if (!model.ready || model.busy.value == true) return
+        val formats = listOf(DeckFormat.CORE to R.string.deck_builder_format_core_hint, DeckFormat.INFINITY to R.string.deck_builder_format_infinity_hint,
+            DeckFormat.COCONUT to R.string.deck_builder_format_coconut_hint, DeckFormat.CUSTOM to R.string.deck_builder_format_custom_hint)
+        val labels = formats.map { (format, hint) ->
+            android.text.SpannableStringBuilder(format.label).apply {
+                setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, 0)
+                append("\n").append(getString(hint))
+            }
+        }
+        AlertDialog.Builder(this).setTitle(getString(R.string.deck_builder_elige_el_formato))
+            .setItems(labels.toTypedArray<CharSequence>()) { _, index ->
+                when (val format = formats[index].first) { DeckFormat.COCONUT -> chooseCommander(); else -> chooseInks(format) }
+            }.setNegativeButton(getString(R.string.common_cancelar), null).show()
+    }
+    private fun inkLabel(ink: String) = getString(when (ink) {
+        "Amber" -> R.string.common_ambar; "Amethyst" -> R.string.common_amatista; "Emerald" -> R.string.common_esmeralda
+        "Ruby" -> R.string.common_rubi; "Sapphire" -> R.string.common_zafiro; else -> R.string.common_acero
+    })
+    private fun typeLabel(type: String) = when (type) {
+        "Character" -> getString(R.string.common_personaje); "Action" -> getString(R.string.common_accion)
+        "Item" -> getString(R.string.common_objeto); "Location" -> getString(R.string.common_lugar)
+        "" -> getString(R.string.common_sin_tipo); else -> type
+    }
+    private fun ownedCount(id: Int) = (owned["${id}_normal"] ?: 0) + (owned["${id}_foil"] ?: 0)
+    private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
     private fun refresh() {
         if (!::adapter.isInitialized) return
         val deck = model.selected.value
         val busy = model.busy.value == true
         back.isEnabled = deck != null || busy
-        findViewById<View>(R.id.deckBuilderHeading).visibility = if (deck == null) View.VISIBLE else View.GONE
-        findViewById<View>(R.id.deckFormats).visibility = if (deck == null) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.deckHome).visibility = if (deck == null) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.exitDeckBuilder).visibility = if (deck == null) View.VISIBLE else View.GONE
         findViewById<View>(R.id.deckEditor).visibility = if (deck == null) View.GONE else View.VISIBLE
-        for (id in listOf(R.id.createCore, R.id.createInfinity, R.id.createCoconut, R.id.manageDeck, R.id.backToFormats, R.id.exitDeckBuilder))
+        for (id in listOf(R.id.newDeck, R.id.manageDeck, R.id.backToFormats, R.id.exitDeckBuilder))
             findViewById<View>(id).isEnabled = model.ready && !busy
-        findViewById<Button>(R.id.savedDecks).apply { isEnabled = model.ready && !busy && !model.decks.value.isNullOrEmpty(); text = getString(R.string.deck_builder_mis_mazos, model.decks.value.orEmpty().size) }
         findViewById<TextView>(R.id.deckDataDate).text = getString(R.string.deck_builder_legality_date, model.catalog.value?.generatedOn ?: "…")
-        if (deck == null) return
+        if (deck == null) {
+            deckList.rows = model.decks.value.orEmpty().sortedBy { it.name.lowercase() }
+            deckList.notifyDataSetChanged()
+            findViewById<View>(R.id.decksEmpty).visibility = if (model.ready && deckList.rows.isEmpty()) View.VISIBLE else View.GONE
+            return
+        }
         filterInks = filterInks.intersect(availableFilterInks(deck))
         filterSets = filterSets.intersect(model.catalog.value?.legalSets(deck.format, model.today).orEmpty())
         val catalog = model.byId
         findViewById<TextView>(R.id.deckTitle).text = getString(R.string.deck_builder_texto, deck.name, deck.format.label)
         val errors = DeckRules.errors(deck, catalog, model.today, commanders = model.commanders)
-        val inks = deck.counts.keys.flatMap { catalog[it]?.card?.colors.orEmpty() }.toSet()
-        findViewById<TextView>(R.id.deckSummary).text = (if (deck.format == DeckFormat.CUSTOM) getString(R.string.deck_builder_summary_free, deck.counts.values.sumOf { it.toLong() }, inks.size)
-            else getString(R.string.deck_builder_summary, deck.counts.values.sumOf { it.toLong() }, inks.size, if (deck.format == DeckFormat.COCONUT) 3 else 2)) + "\n" +
-            if (errors.isEmpty()) getString(R.string.deck_builder_cumple_las_restricciones_del_catalogo) else errors.joinToString("\n")
+        val entries = DeckStats.entries(deck, catalog)
+        val total = entries.sumOf { it.quantity }
+        val inks = entries.flatMap { it.card.card.colors }.toSet()
+        val size = if (deck.format == DeckFormat.CUSTOM) getString(R.string.deck_builder_status_free, total, inks.size)
+            else getString(R.string.deck_builder_status_size, total, inks.size, if (deck.format == DeckFormat.COCONUT) 3 else 2)
+        findViewById<TextView>(R.id.deckStatus).text = size + " · " +
+            if (errors.isEmpty()) getString(R.string.deck_builder_status_ok) else resources.getQuantityString(R.plurals.deck_builder_status_warnings, errors.size, errors.size)
         findViewById<Button>(R.id.deckCommander).apply {
             visibility = if (deck.format == DeckFormat.COCONUT) View.VISIBLE else View.GONE
             text = getString(R.string.deck_builder_commander, model.commanders[deck.commanderId]?.name ?: getString(R.string.deck_builder_unknown))
             setOnClickListener { model.commanders[deck.commanderId]?.let { commanderDetails(it, false) } }
         }
+        findViewById<com.google.android.material.tabs.TabLayout>(R.id.deckTabs).getTabAt(1)?.setText(getString(R.string.deck_builder_tab_deck_count, total))
+        val adding = model.editorTab == 0
+        findViewById<View>(R.id.deckAddPanel).visibility = if (adding) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.deckSummaryPanel).visibility = if (adding) View.GONE else View.VISIBLE
+        if (!adding) { renderSummary(deck, entries, errors); return }
         val query = normalize(findViewById<EditText>(R.id.deckSearch).text.toString())
-        val only = findViewById<CheckBox>(R.id.deckOnly).isChecked
         findViewById<Button>(R.id.deckFilters).text = if (filterInks.isEmpty() && filterSets.isEmpty() && filterRarities.isEmpty()) getString(R.string.common_filtros) else getString(R.string.common_filters_count, filterInks.size + filterSets.size + filterRarities.size)
         adapter.rows = model.catalog.value?.cards.orEmpty().filter {
             val included = (deck.counts[it.card.id] ?: 0) > 0
-            (included || (it.legal(deck.format, model.today) && (deck.selectedInks.isEmpty() || deck.selectedInks.containsAll(it.card.colors)))) && (!only || included) &&
+            (included || (it.legal(deck.format, model.today) && (deck.selectedInks.isEmpty() || deck.selectedInks.containsAll(it.card.colors)))) &&
                 query.split(" ").all { part -> part in it.card.search } && (filterInks.isEmpty() || it.card.colors.any { color -> color in filterInks }) &&
                 (filterSets.isEmpty() || it.card.set in filterSets) && (filterRarities.isEmpty() || it.card.rarity in filterRarities)
         }
@@ -257,6 +299,76 @@ class DeckBuilder : AppCompatActivity() {
             text = getString(R.string.deck_builder_no_hay_cartas_con_estos)
         }
     }
+
+    /** Pestaña «Mi mazo»: avisos, estadísticas, lo que falta de tu colección y la lista por coste. */
+    private fun renderSummary(deck: SavedDeck, entries: List<DeckEntry>, errors: List<String>) {
+        val box = findViewById<LinearLayout>(R.id.deckSummaryContent)
+        box.removeAllViews()
+        fun heading(text: String) = box.addView(TextView(this).apply {
+            this.text = text; textSize = 17f; setTypeface(typeface, android.graphics.Typeface.BOLD)
+            setTextColor(getColor(R.color.ink_heading)); setPadding(0, dp(14), 0, dp(4))
+            androidx.core.view.ViewCompat.setAccessibilityHeading(this, true)
+        })
+        fun line(text: CharSequence, muted: Boolean = false) = TextView(this).apply {
+            this.text = text; textSize = 14f; setTextColor(getColor(if (muted) R.color.ink_muted else R.color.white))
+        }.also { box.addView(it) }
+        if (entries.isEmpty()) { line(getString(R.string.deck_builder_summary_empty)); return }
+
+        heading(getString(R.string.deck_builder_section_rules))
+        if (errors.isEmpty()) line(getString(R.string.deck_builder_rules_ok)) else errors.forEach { line("⚠ $it") }
+
+        val stats = DeckStats.summary(entries)
+        heading(getString(R.string.deck_builder_section_curve))
+        val highest = stats.curve.values.maxOrNull()?.coerceAtLeast(1) ?: 1
+        val chart = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = android.view.Gravity.BOTTOM }
+        for ((cost, count) in stats.curve) {
+            chart.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL; gravity = android.view.Gravity.CENTER_HORIZONTAL or android.view.Gravity.BOTTOM
+                contentDescription = getString(R.string.deck_builder_curve_desc, if (cost == DeckStats.CURVE_MAX) "${cost}+" else "$cost", count)
+                addView(TextView(this@DeckBuilder).apply { text = if (count > 0) "$count" else ""; textSize = 12f; setTextColor(getColor(R.color.white)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+                addView(View(this@DeckBuilder).apply { setBackgroundColor(getColor(R.color.ink_heading)) },
+                    LinearLayout.LayoutParams(dp(22), (dp(90) * count / highest).coerceAtLeast(if (count > 0) dp(3) else 0)))
+                addView(TextView(this@DeckBuilder).apply { text = if (cost == DeckStats.CURVE_MAX) "${cost}+" else "$cost"; textSize = 12f; setTextColor(getColor(R.color.ink_muted)); importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        }
+        box.addView(chart, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(130)))
+
+        heading(getString(R.string.deck_builder_section_details))
+        line(getString(R.string.deck_builder_inkwell, stats.inkable, stats.uninkable))
+        line(stats.byType.entries.sortedByDescending { it.value }.joinToString(" · ") { "${typeLabel(it.key)} ${it.value}" })
+        line(stats.byInk.entries.sortedByDescending { it.value }.joinToString(" · ") { "${inkLabel(it.key)} ${it.value}" })
+
+        heading(getString(R.string.deck_builder_section_collection))
+        val needs = DeckStats.needs(entries, model.catalog.value?.cards.orEmpty(), owned)
+        val missing = needs.filter { it.missing > 0 }
+        if (missing.isEmpty()) line(getString(R.string.deck_builder_have_all))
+        else {
+            line(resources.getQuantityString(R.plurals.deck_builder_missing_total, DeckStats.missing(needs), DeckStats.missing(needs), missing.size))
+            missing.forEach { line(getString(R.string.deck_builder_missing_line, it.missing, it.name, it.owned), muted = true) }
+            box.addView(Button(this).apply {
+                text = getString(R.string.deck_builder_add_missing_wishlist)
+                setOnClickListener { model.addToWishlist(missing.flatMap { it.cardIds }) }
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(6) })
+        }
+        line(getString(R.string.deck_builder_collection_note), muted = true)
+
+        val missingByName = needs.associate { it.name to it.missing }
+        for ((cost, group) in DeckStats.byCost(entries)) {
+            heading(if (cost == null) getString(R.string.deck_builder_cost_unknown, group.sumOf { it.quantity })
+                else getString(R.string.deck_builder_cost_group, cost, group.sumOf { it.quantity }))
+            group.forEach { entry ->
+                val lack = missingByName[entry.card.card.name] ?: 0
+                line(getString(R.string.deck_builder_deck_line, entry.quantity, entry.card.card.name) +
+                    if (lack > 0) getString(R.string.deck_builder_deck_line_missing, lack) else "").apply {
+                    setPadding(0, dp(6), 0, dp(6))
+                    setOnClickListener { quantities(entry.card) }
+                    setOnLongClickListener { preview(entry.card); true }
+                    background = android.util.TypedValue().let { value -> theme.resolveAttribute(android.R.attr.selectableItemBackground, value, true); getDrawable(value.resourceId) }
+                }
+            }
+        }
+    }
+
     private fun quantities(card: DeckCard) {
         if (model.busy.value == true) return
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(24, 16, 24, 16) }
@@ -299,14 +411,55 @@ class DeckBuilder : AppCompatActivity() {
         override fun getItem(position: Int) = rows[position]
         override fun getItemId(position: Int) = rows[position].card.id.toLong()
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-            val row = convertView ?: LayoutInflater.from(this@DeckBuilder).inflate(R.layout.row_card, parent, false)
-            val card = rows[position].card
-            row.findViewById<TextView>(R.id.cardName).text = card.name
-            row.findViewById<TextView>(R.id.cardIdentifier).text = card.identifier
-            row.findViewById<TextView>(R.id.cardCounts).text = getString(R.string.deck_builder_in_deck_owned, model.selected.value?.counts?.get(card.id) ?: 0, (owned["${card.id}_normal"] ?: 0) + (owned["${card.id}_foil"] ?: 0))
-            row.findViewById<TextView>(R.id.cardRowHint).text = getString(R.string.deck_builder_toca_para_anadir_quitar_manten)
-            row.findViewById<ImageView>(R.id.cardImage).load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
-            return row
+            val view = convertView ?: LayoutInflater.from(this@DeckBuilder).inflate(R.layout.item_deck_card, parent, false)
+            val deckCard = rows[position]
+            val card = deckCard.card
+            val quantity = model.selected.value?.counts?.get(card.id) ?: 0
+            val busy = model.busy.value == true
+            view.findViewById<TextView>(R.id.cardName).text = card.name
+            view.findViewById<TextView>(R.id.cardOwned).text = getString(R.string.deck_builder_owned, ownedCount(card.id))
+            view.findViewById<TextView>(R.id.cardCount).text = quantity.toString()
+            view.findViewById<TextView>(R.id.cardBadge).apply { text = "×$quantity"; visibility = if (quantity > 0) View.VISIBLE else View.GONE }
+            view.setBackgroundResource(if (quantity > 0) R.drawable.ink_panel_playset else R.drawable.ink_panel)
+            view.findViewById<Button>(R.id.cardMinus).apply {
+                isEnabled = !busy && quantity > 0
+                contentDescription = getString(R.string.deck_builder_remove_desc, card.name)
+                setOnClickListener { model.change(card.id, -1) }
+            }
+            view.findViewById<Button>(R.id.cardPlus).apply {
+                isEnabled = !busy
+                contentDescription = getString(R.string.deck_builder_add_desc, card.name)
+                setOnClickListener { model.change(card.id, 1) }
+            }
+            view.findViewById<ImageView>(R.id.cardImage).apply {
+                contentDescription = getString(R.string.coincidencias_ampliar_carta) + ": " + card.name
+                setOnClickListener { preview(deckCard) }
+                load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
+            }
+            return view
+        }
+    }
+
+    private inner class DeckListAdapter : BaseAdapter() {
+        var rows = emptyList<SavedDeck>()
+        override fun getCount() = rows.size
+        override fun getItem(position: Int) = rows[position]
+        override fun getItemId(position: Int) = position.toLong()
+        override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+            val view = convertView ?: LayoutInflater.from(this@DeckBuilder).inflate(R.layout.item_deck_row, parent, false)
+            val deck = rows[position]
+            val entries = DeckStats.entries(deck, model.byId)
+            val total = entries.sumOf { it.quantity }
+            val errors = DeckRules.errors(deck, model.byId, model.today, commanders = model.commanders)
+            val missing = DeckStats.missing(DeckStats.needs(entries, model.catalog.value?.cards.orEmpty(), owned))
+            view.findViewById<TextView>(R.id.deckRowName).text = deck.name
+            view.findViewById<TextView>(R.id.deckRowDetail).text = getString(R.string.deck_builder_row_detail, deck.format.label, total,
+                deck.selectedInks.joinToString(" / ") { inkLabel(it) })
+            view.findViewById<TextView>(R.id.deckRowStatus).text = listOf(
+                if (errors.isEmpty()) getString(R.string.deck_builder_status_ok) else resources.getQuantityString(R.plurals.deck_builder_status_warnings, errors.size, errors.size),
+                if (missing == 0) getString(R.string.deck_builder_row_have_all) else resources.getQuantityString(R.plurals.deck_builder_row_missing, missing, missing)
+            ).joinToString(" · ")
+            return view
         }
     }
 }

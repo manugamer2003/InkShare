@@ -1,0 +1,5 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/ink_panel" android:orientation="vertical" android:padding="12dp">
+    <TextView android:id="@+id/deckRowName" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_heading" android:textSize="17sp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end" />
+    <TextView android:id="@+id/deckRowDetail" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:textSize="14sp" />
+    <TextView android:id="@+id/deckRowStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:textSize="13sp" />
+</LinearLayout>

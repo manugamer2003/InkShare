@@ -56,23 +56,11 @@
     <string name="cuenta_adminrules">Administrador: respuestas de reglas</string>
     <string name="cuenta_updatecatalogs">Comprobar actualización de cartas</string>
     <string name="cuenta_checkappupdate">Comprobar actualizaciones de InkShare</string>
-    <string name="deck_builder_deckbuilderheading">Constructor de mazos</string>
     <string name="deck_builder_elige_el_formato">Elige el formato</string>
-    <string name="deck_builder_createcore">Crear mazo Core</string>
-    <string name="deck_builder_rotaci_n_vigente_y_reimpresion">Rotación vigente y reimpresiones legales. Mínimo 60 cartas, hasta dos tintas y cuatro copias por nombre completo, salvo excepciones de la propia carta.</string>
-    <string name="deck_builder_createinfinity">Crear mazo Infinity</string>
-    <string name="deck_builder_sin_rotaci_n_mismas_restriccio">Sin rotación. Mismas restricciones de tamaño, tintas y copias; se aplica la legalidad y la lista de prohibidas de Infinity.</string>
-    <string name="deck_builder_createcoconut">Crear mazo Coconut</string>
-    <string name="deck_builder_elige_primero_tu_comandante_m_">Elige primero tu comandante. Mínimo 60 cartas, hasta tres tintas incluyendo las del comandante. Una copia por nombre, salvo la carta asociada y otras excepciones. Legalidad de Infinity.</string>
-    <string name="deck_builder_createcustom">Crear mazo personalizado</string>
-    <string name="deck_builder_todas_las_cartas_con_tinta_inc">Todas las cartas con tinta, incluidas futuras colecciones y cartas prohibidas en otros formatos. Excluye las cartas sin tinta de Illumineer’s Quest. Sin restricciones de tamaño, copias ni combinación de tintas.</string>
     <string name="deck_builder_saveddecks">Mis mazos</string>
-    <string name="deck_builder_deckcommander">Comandante</string>
-    <string name="deck_builder_backtoformats">Mis mazos</string>
     <string name="deck_builder_managedeck">Gestionar</string>
     <string name="deck_builder_decksearch_hint">Buscar carta o edición</string>
     <string name="deck_builder_deckfilters">Filtros</string>
-    <string name="deck_builder_deckonly">Solo cartas del mazo</string>
     <string name="deck_builder_exitdeckbuilder">Volver a colección</string>
     <string name="inicio_sesion_inkshare">InkShare</string>
     <string name="inicio_sesion_tu_colecci_n_y_tus_amigos_en_u">Tu colección y tus amigos, en un mismo lugar.</string>
@@ -300,7 +288,6 @@
     <string name="cuenta_no_se_pudo_resolver_los">No se pudo resolver. Los cambios siguen guardados: %1$s</string>
     <string name="common_continuar">Continuar</string>
     <!-- DeckBuilder.kt -->
-    <string name="deck_builder_cartas">%1$s · %2$s · %3$d cartas</string>
     <string name="deck_builder_cambiar_nombre">Cambiar nombre</string>
     <string name="deck_builder_eliminar_mazo">Eliminar mazo</string>
     <string name="deck_builder_importar_desde_texto">Importar desde texto</string>
@@ -338,8 +325,6 @@
     <string name="deck_builder_elige_tu_comandante_coconut">Elige tu comandante Coconut</string>
     <string name="deck_builder_elegir_comandante">Elegir comandante</string>
     <string name="deck_builder_escribe_un_nombre">Escribe un nombre</string>
-    <string name="deck_builder_mis_mazos">Mis mazos (%1$d)</string>
-    <string name="deck_builder_cumple_las_restricciones_del_catalogo">Cumple las restricciones del catálogo.</string>
     <string name="common_filtros">Filtros</string>
     <string name="deck_builder_no_hay_cartas_con_estos">No hay cartas con estos filtros. Revisa las tintas, colecciones o ‘Solo cartas del mazo’.</string>
     <string name="deck_builder_quitar_una">− Quitar una</string>
@@ -347,7 +332,6 @@
     <string name="deck_builder_hecho">Hecho</string>
     <string name="deck_builder_pellizca_para_ampliar">%1$s\nPellizca para ampliar</string>
     <string name="deck_builder_no_se_pudo_cargar_la">No se pudo cargar la imagen.</string>
-    <string name="deck_builder_toca_para_anadir_quitar_manten">Toca para añadir/quitar · Mantén para ampliar</string>
     <!-- InicioSesion.kt -->
     <string name="inicio_sesion_sesion_cerrada_puedes_elegir_otra">Sesión cerrada. Puedes elegir otra cuenta Google.</string>
     <string name="inicio_sesion_falta_el_cliente_oauth_web">Falta el cliente OAuth web. Habilita Google en Firebase y descarga de nuevo google-services.json.</string>
@@ -996,11 +980,8 @@
     <string name="contador_position_winner">Posición %1$s · %2$s ★</string>
     <string name="deck_builder_commander_choice">%1$s · %2$s</string>
     <string name="deck_builder_legality_date">Legalidad según catálogo: %1$s. Actualiza el catálogo cuando cambien los formatos. Mazos compartidos con tu cuenta. Para editar necesitas conexión.</string>
-    <string name="deck_builder_summary_free">%1$d cartas · %2$d tintas</string>
-    <string name="deck_builder_summary">%1$d cartas · %2$d/%3$d tintas</string>
     <string name="deck_builder_in_deck_limit">En el mazo: %1$d\nLímite por nombre: %2$s</string>
     <string name="deck_builder_no_limit">sin límite</string>
-    <string name="deck_builder_in_deck_owned">En el mazo: %1$d · Tienes esta edición: %2$d</string>
     <string name="live_scanner_batch_row">%1$d × %2$s · %3$s\n%4$s · %5$s</string>
     <string name="loans_vm_item_label">%1$s × %2$s · %3$s · %4$s</string>
     <string name="prestamos_request_help">Pide hasta 10 cartas/acabados a @%1$s. Tu amigo decidirá si acepta; la solicitud no reserva cartas.</string>
@@ -1046,4 +1027,53 @@
     <!-- Cada idioma se muestra en su propio idioma -->
     <string name="language_spanish" translatable="false">Español</string>
     <string name="language_english" translatable="false">English</string>
+    <!-- Constructor de mazos (nuevo) -->
+    <string name="deck_builder_new_deck">+ Nuevo mazo</string>
+    <string name="deck_builder_no_decks">Todavía no tienes mazos. Pulsa «+ Nuevo mazo» para crear el primero.</string>
+    <string name="deck_builder_back_to_list">← Mis mazos</string>
+    <string name="deck_builder_tab_add">Añadir cartas</string>
+    <string name="deck_builder_tab_deck">Mi mazo</string>
+    <string name="deck_builder_tab_deck_count">Mi mazo (%1$d)</string>
+    <string name="deck_builder_format_core_hint">Rotación actual · 60 cartas · 2 tintas · 4 copias</string>
+    <string name="deck_builder_format_infinity_hint">Todas las colecciones · 60 cartas · 2 tintas · 4 copias</string>
+    <string name="deck_builder_format_coconut_hint">Con comandante · 60 cartas · 3 tintas · 1 copia</string>
+    <string name="deck_builder_format_custom_hint">Sin límites de cartas, copias ni tintas</string>
+    <string name="deck_builder_status_free">%1$d cartas · %2$d tintas</string>
+    <string name="deck_builder_status_size">%1$d/60 cartas · %2$d/%3$d tintas</string>
+    <string name="deck_builder_status_ok">✓ Cumple las reglas</string>
+    <string name="deck_builder_summary_empty">El mazo está vacío. Añade cartas en la pestaña «Añadir cartas».</string>
+    <string name="deck_builder_section_rules">Reglas del formato</string>
+    <string name="deck_builder_rules_ok">✓ El mazo cumple las reglas del formato.</string>
+    <string name="deck_builder_section_curve">Curva de costes</string>
+    <string name="deck_builder_curve_desc">Coste %1$s: %2$d cartas</string>
+    <string name="deck_builder_section_details">Tintero, tipos y tintas</string>
+    <string name="deck_builder_inkwell">Tintables %1$d · No tintables %2$d</string>
+    <string name="deck_builder_section_collection">Tu colección</string>
+    <string name="deck_builder_have_all">✓ Tienes todas las cartas del mazo.</string>
+    <string name="deck_builder_missing_line">Faltan %1$d × %2$s (tienes %3$d)</string>
+    <string name="deck_builder_add_missing_wishlist">Añadir las que faltan a la Wishlist</string>
+    <string name="deck_builder_collection_note">Cuenta cualquier edición con el mismo nombre, normal o foil, incluidas las prestadas.</string>
+    <string name="deck_builder_cost_unknown">Coste desconocido · %1$d</string>
+    <string name="deck_builder_cost_group">Coste %1$d · %2$d cartas</string>
+    <string name="deck_builder_deck_line">%1$d × %2$s</string>
+    <string name="deck_builder_deck_line_missing">"  · faltan %1$d"</string>
+    <string name="deck_builder_owned">Tienes %1$d</string>
+    <string name="deck_builder_remove_desc">Quitar una copia de %1$s</string>
+    <string name="deck_builder_add_desc">Añadir una copia de %1$s</string>
+    <string name="deck_builder_row_detail">%1$s · %2$d cartas · %3$s</string>
+    <string name="deck_builder_row_have_all">✓ Tienes todas</string>
+    <string name="deck_builder_vm_wishlist_added">%1$d cartas añadidas a tu Wishlist.</string>
+    <string name="deck_builder_vm_wishlist_failed">No se pudo actualizar la Wishlist: %1$s</string>
+    <plurals name="deck_builder_status_warnings">
+        <item quantity="one">⚠ %1$d aviso</item>
+        <item quantity="other">⚠ %1$d avisos</item>
+    </plurals>
+    <plurals name="deck_builder_missing_total">
+        <item quantity="one">Te falta %1$d carta (%2$d distintas).</item>
+        <item quantity="other">Te faltan %1$d cartas (%2$d distintas).</item>
+    </plurals>
+    <plurals name="deck_builder_row_missing">
+        <item quantity="one">Te falta %1$d carta</item>
+        <item quantity="other">Te faltan %1$d cartas</item>
+    </plurals>
 </resources>

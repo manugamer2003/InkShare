@@ -49,23 +49,11 @@
     <string name="cuenta_adminrules">Admin: rules answers</string>
     <string name="cuenta_updatecatalogs">Check for card updates</string>
     <string name="cuenta_checkappupdate">Check for InkShare updates</string>
-    <string name="deck_builder_deckbuilderheading">Deck builder</string>
     <string name="deck_builder_elige_el_formato">Choose the format</string>
-    <string name="deck_builder_createcore">Create Core deck</string>
-    <string name="deck_builder_rotaci_n_vigente_y_reimpresion">Current rotation and legal reprints. At least 60 cards, up to two inks and four copies per full name, except for the card\'s own exceptions.</string>
-    <string name="deck_builder_createinfinity">Create Infinity deck</string>
-    <string name="deck_builder_sin_rotaci_n_mismas_restriccio">No rotation. Same size, ink and copy restrictions; Infinity legality and banned list apply.</string>
-    <string name="deck_builder_createcoconut">Create Coconut deck</string>
-    <string name="deck_builder_elige_primero_tu_comandante_m_">Choose your commander first. At least 60 cards, up to three inks including the commander\'s. One copy per name, except the linked card and other exceptions. Infinity legality.</string>
-    <string name="deck_builder_createcustom">Create custom deck</string>
-    <string name="deck_builder_todas_las_cartas_con_tinta_inc">All inked cards, including future sets and cards banned in other formats. Excludes the inkless Illumineer’s Quest cards. No size, copy or ink combination restrictions.</string>
     <string name="deck_builder_saveddecks">My decks</string>
-    <string name="deck_builder_deckcommander">Commander</string>
-    <string name="deck_builder_backtoformats">My decks</string>
     <string name="deck_builder_managedeck">Manage</string>
     <string name="deck_builder_decksearch_hint">Search card or edition</string>
     <string name="deck_builder_deckfilters">Filters</string>
-    <string name="deck_builder_deckonly">Only cards in the deck</string>
     <string name="deck_builder_exitdeckbuilder">Back to collection</string>
     <string name="inicio_sesion_tu_colecci_n_y_tus_amigos_en_u">Your collection and your friends, in one place.</string>
     <string name="inicio_sesion_googlelogin">Sign in with Google</string>
@@ -281,7 +269,6 @@
     <string name="cuenta_descartar_solo_este_cambio_o">\n\nDiscard ONLY this conflicting change or batch? Firebase quantities will be kept and the other pending changes will be sent afterwards. Requires a connection.</string>
     <string name="cuenta_no_se_pudo_resolver_los">Could not resolve it. The changes are still saved: %1$s</string>
     <string name="common_continuar">Continue</string>
-    <string name="deck_builder_cartas">%1$s · %2$s · %3$d cards</string>
     <string name="deck_builder_cambiar_nombre">Rename</string>
     <string name="deck_builder_eliminar_mazo">Delete deck</string>
     <string name="deck_builder_importar_desde_texto">Import from text</string>
@@ -317,8 +304,6 @@
     <string name="deck_builder_elige_tu_comandante_coconut">Choose your Coconut commander</string>
     <string name="deck_builder_elegir_comandante">Choose commander</string>
     <string name="deck_builder_escribe_un_nombre">Enter a name</string>
-    <string name="deck_builder_mis_mazos">My decks (%1$d)</string>
-    <string name="deck_builder_cumple_las_restricciones_del_catalogo">Meets the catalog restrictions.</string>
     <string name="common_filtros">Filters</string>
     <string name="deck_builder_no_hay_cartas_con_estos">No cards with these filters. Check the inks, sets or ‘Only cards in the deck’.</string>
     <string name="deck_builder_quitar_una">− Remove one</string>
@@ -326,7 +311,6 @@
     <string name="deck_builder_hecho">Done</string>
     <string name="deck_builder_pellizca_para_ampliar">%1$s\nPinch to zoom</string>
     <string name="deck_builder_no_se_pudo_cargar_la">Could not load the image.</string>
-    <string name="deck_builder_toca_para_anadir_quitar_manten">Tap to add/remove · Hold to enlarge</string>
     <string name="inicio_sesion_sesion_cerrada_puedes_elegir_otra">Signed out. You can choose another Google account.</string>
     <string name="inicio_sesion_falta_el_cliente_oauth_web">The OAuth web client is missing. Enable Google in Firebase and download google-services.json again.</string>
     <string name="inicio_sesion_la_respuesta_de_google_no">Google\'s response is not valid</string>
@@ -890,11 +874,8 @@
     <string name="contador_position">Seat %1$s · %2$s</string>
     <string name="contador_position_winner">Seat %1$s · %2$s ★</string>
     <string name="deck_builder_legality_date">Legality according to catalog: %1$s. Update the catalog when formats change. Decks shared with your account. You need a connection to edit.</string>
-    <string name="deck_builder_summary_free">%1$d cards · %2$d inks</string>
-    <string name="deck_builder_summary">%1$d cards · %2$d/%3$d inks</string>
     <string name="deck_builder_in_deck_limit">In the deck: %1$d\nLimit per name: %2$s</string>
     <string name="deck_builder_no_limit">no limit</string>
-    <string name="deck_builder_in_deck_owned">In the deck: %1$d · You own this edition: %2$d</string>
     <string name="prestamos_request_help">Ask @%1$s for up to 10 cards/finishes. Your friend will decide whether to accept; the request does not reserve cards.</string>
     <string name="prestamos_lent_to">Lent to @%1$s</string>
     <string name="prestamos_received_from">Received from @%1$s</string>
@@ -974,4 +955,53 @@
     <string name="live_scanner_batch_row">%1$d × %2$s · %3$s\n%4$s · %5$s</string>
     <string name="loans_vm_item_label">%1$s × %2$s · %3$s · %4$s</string>
     <string name="prestamos_finish_choice">%1$s · %2$s</string>
+    <!-- Constructor de mazos (nuevo) -->
+    <string name="deck_builder_new_deck">+ New deck</string>
+    <string name="deck_builder_no_decks">You have no decks yet. Tap «+ New deck» to create your first one.</string>
+    <string name="deck_builder_back_to_list">← My decks</string>
+    <string name="deck_builder_tab_add">Add cards</string>
+    <string name="deck_builder_tab_deck">My deck</string>
+    <string name="deck_builder_tab_deck_count">My deck (%1$d)</string>
+    <string name="deck_builder_format_core_hint">Current rotation · 60 cards · 2 inks · 4 copies</string>
+    <string name="deck_builder_format_infinity_hint">All sets · 60 cards · 2 inks · 4 copies</string>
+    <string name="deck_builder_format_coconut_hint">With commander · 60 cards · 3 inks · 1 copy</string>
+    <string name="deck_builder_format_custom_hint">No limits on cards, copies or inks</string>
+    <string name="deck_builder_status_free">%1$d cards · %2$d inks</string>
+    <string name="deck_builder_status_size">%1$d/60 cards · %2$d/%3$d inks</string>
+    <string name="deck_builder_status_ok">✓ Follows the rules</string>
+    <string name="deck_builder_summary_empty">The deck is empty. Add cards in the «Add cards» tab.</string>
+    <string name="deck_builder_section_rules">Format rules</string>
+    <string name="deck_builder_rules_ok">✓ The deck follows the format rules.</string>
+    <string name="deck_builder_section_curve">Cost curve</string>
+    <string name="deck_builder_curve_desc">Cost %1$s: %2$d cards</string>
+    <string name="deck_builder_section_details">Inkwell, types and inks</string>
+    <string name="deck_builder_inkwell">Inkable %1$d · Uninkable %2$d</string>
+    <string name="deck_builder_section_collection">Your collection</string>
+    <string name="deck_builder_have_all">✓ You own every card in the deck.</string>
+    <string name="deck_builder_missing_line">Missing %1$d × %2$s (you have %3$d)</string>
+    <string name="deck_builder_add_missing_wishlist">Add missing cards to Wishlist</string>
+    <string name="deck_builder_collection_note">Any edition with the same name counts, normal or foil, including lent copies.</string>
+    <string name="deck_builder_cost_unknown">Unknown cost · %1$d</string>
+    <string name="deck_builder_cost_group">Cost %1$d · %2$d cards</string>
+    <string name="deck_builder_deck_line">%1$d × %2$s</string>
+    <string name="deck_builder_deck_line_missing">"  · missing %1$d"</string>
+    <string name="deck_builder_owned">You have %1$d</string>
+    <string name="deck_builder_remove_desc">Remove one copy of %1$s</string>
+    <string name="deck_builder_add_desc">Add one copy of %1$s</string>
+    <string name="deck_builder_row_detail">%1$s · %2$d cards · %3$s</string>
+    <string name="deck_builder_row_have_all">✓ You own them all</string>
+    <string name="deck_builder_vm_wishlist_added">%1$d cards added to your Wishlist.</string>
+    <string name="deck_builder_vm_wishlist_failed">Could not update the Wishlist: %1$s</string>
+    <plurals name="deck_builder_status_warnings">
+        <item quantity="one">⚠ %1$d warning</item>
+        <item quantity="other">⚠ %1$d warnings</item>
+    </plurals>
+    <plurals name="deck_builder_missing_total">
+        <item quantity="one">You are missing %1$d card (%2$d different).</item>
+        <item quantity="other">You are missing %1$d cards (%2$d different).</item>
+    </plurals>
+    <plurals name="deck_builder_row_missing">
+        <item quantity="one">%1$d card missing</item>
+        <item quantity="other">%1$d cards missing</item>
+    </plurals>
 </resources>

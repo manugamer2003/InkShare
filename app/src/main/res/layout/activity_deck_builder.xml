@@ -1,38 +1,40 @@
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/home_background" android:padding="16dp">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_deckbuilderheading" android:textColor="@color/ink_heading" android:textSize="26sp" android:fontFamily="serif" android:id="@+id/deckBuilderHeading" />
-    <TextView android:id="@+id/deckMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:accessibilityLiveRegion="polite" android:layout_marginVertical="8dp" />
-    <ScrollView android:id="@+id/deckFormats" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical">
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_elige_el_formato" android:textColor="@color/ink_heading" android:textSize="20sp" />
-            <Button android:id="@+id/createCore" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createcore" android:layout_marginVertical="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_rotaci_n_vigente_y_reimpresion" android:textColor="@color/white" />
-            <Button android:id="@+id/createInfinity" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createinfinity" android:layout_marginVertical="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_sin_rotaci_n_mismas_restriccio" android:textColor="@color/white" />
-            <Button android:id="@+id/createCoconut" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createcoconut" android:layout_marginVertical="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_elige_primero_tu_comandante_m_" android:textColor="@color/white" />
-            <Button android:id="@+id/createCustom" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_createcustom" android:layout_marginTop="16dp" android:layout_marginBottom="6dp" />
-            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_todas_las_cartas_con_tinta_inc" android:textColor="@color/white" />
-            <Button android:id="@+id/savedDecks" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_saveddecks" android:layout_marginVertical="6dp" />
-            <TextView android:id="@+id/deckDataDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:layout_marginTop="12dp" />
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:background="@drawable/home_background" android:padding="16dp">
+    <TextView android:id="@+id/deckMessage" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:textSize="12sp" android:accessibilityLiveRegion="polite" />
+
+    <!-- Inicio: lista de mazos y botón para crear uno -->
+    <LinearLayout android:id="@+id/deckHome" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+            <TextView android:id="@+id/deckBuilderHeading" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/deck_builder_saveddecks" android:textColor="@color/ink_heading" android:textSize="24sp" android:fontFamily="serif" android:textStyle="bold" />
+            <Button android:id="@+id/newDeck" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/deck_builder_new_deck" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
         </LinearLayout>
-    </ScrollView>
-    <LinearLayout android:id="@+id/deckEditor" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
-        <TextView android:id="@+id/deckTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_heading" android:textStyle="bold" android:textSize="19sp" />
-        <Button android:id="@+id/deckCommander" android:layout_width="match_parent" android:layout_height="wrap_content" android:visibility="gone" android:text="@string/deck_builder_deckcommander" android:maxLines="2" />
-        <ScrollView android:layout_width="match_parent" android:layout_height="56dp">
-            <TextView android:id="@+id/deckSummary" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/white" android:accessibilityLiveRegion="polite" />
-        </ScrollView>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:baselineAligned="false">
-            <Button android:id="@+id/backToFormats" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:text="@string/deck_builder_backtoformats" android:layout_marginEnd="6dp" />
-            <Button android:id="@+id/manageDeck" android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:minWidth="0dp" android:text="@string/deck_builder_managedeck" android:layout_marginStart="6dp" />
-        </LinearLayout>
-        <EditText android:id="@+id/deckSearch" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="text" android:maxLines="1" android:hint="@string/deck_builder_decksearch_hint" />
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-            <Button android:id="@+id/deckFilters" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/deck_builder_deckfilters" android:layout_marginEnd="8dp" />
-            <CheckBox android:id="@+id/deckOnly" android:layout_width="0dp" android:layout_height="wrap_content" android:text="@string/deck_builder_deckonly" android:textColor="@color/white" android:layout_weight="1" />
-        </LinearLayout>
-        <TextView android:id="@+id/deckEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="@color/ink_muted" android:visibility="gone" />
-        <ListView android:id="@+id/deckCards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:divider="@android:color/transparent" android:dividerHeight="8dp" />
+        <TextView android:id="@+id/decksEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:text="@string/deck_builder_no_decks" android:textColor="@color/white" android:visibility="gone" />
+        <ListView android:id="@+id/deckList" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="8dp" android:divider="@android:color/transparent" android:dividerHeight="8dp" />
+        <TextView android:id="@+id/deckDataDate" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textColor="@color/ink_muted" android:textSize="11sp" />
     </LinearLayout>
-    <Button android:id="@+id/exitDeckBuilder" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/deck_builder_exitdeckbuilder" android:layout_marginTop="8dp" />
+
+    <!-- Editor: cabecera, estado y dos pestañas -->
+    <LinearLayout android:id="@+id/deckEditor" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical" android:visibility="gone">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="4dp">
+            <TextView android:id="@+id/deckTitle" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textColor="@color/ink_heading" android:textStyle="bold" android:textSize="19sp" android:maxLines="2" android:ellipsize="end" />
+            <Button android:id="@+id/manageDeck" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="8dp" android:text="@string/deck_builder_managedeck" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+        </LinearLayout>
+        <Button android:id="@+id/deckCommander" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:visibility="gone" android:maxLines="1" android:ellipsize="end" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+        <TextView android:id="@+id/deckStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/white" android:textSize="14sp" android:accessibilityLiveRegion="polite" />
+        <com.google.android.material.tabs.TabLayout android:id="@+id/deckTabs" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/InkShare.Tabs" app:tabMode="fixed" app:tabGravity="fill" android:background="@android:color/transparent" />
+
+        <LinearLayout android:id="@+id/deckAddPanel" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="6dp">
+                <EditText android:id="@+id/deckSearch" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:paddingTop="0dp" android:paddingBottom="0dp" android:background="@drawable/bg_campo_usuario" android:textColor="@color/white" android:textColorHint="@color/ink_muted" android:textSize="15sp" android:inputType="text" android:maxLines="1" android:hint="@string/deck_builder_decksearch_hint" android:importantForAutofill="no" />
+                <Button android:id="@+id/deckFilters" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="6dp" android:text="@string/deck_builder_deckfilters" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+            </LinearLayout>
+            <TextView android:id="@+id/deckEmpty" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:textColor="@color/white" android:visibility="gone" />
+            <GridView android:id="@+id/deckCards" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:numColumns="2" android:stretchMode="columnWidth" android:horizontalSpacing="8dp" android:verticalSpacing="8dp" />
+        </LinearLayout>
+
+        <ScrollView android:id="@+id/deckSummaryPanel" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:visibility="gone">
+            <LinearLayout android:id="@+id/deckSummaryContent" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingBottom="8dp" />
+        </ScrollView>
+        <Button android:id="@+id/backToFormats" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="6dp" android:text="@string/deck_builder_back_to_list" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+    </LinearLayout>
+    <Button android:id="@+id/exitDeckBuilder" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="6dp" android:text="@string/deck_builder_exitdeckbuilder" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
 </LinearLayout>
