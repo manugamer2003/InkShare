@@ -121,7 +121,7 @@
     <string name="prestamos_newloan">Crear préstamo</string>
     <string name="prestamos_loandrafthelp">Elige hasta 10 cartas/acabados distintos. El préstamo registra la entrega; no cambia las cantidades de tu colección ni reserva copias.</string>
     <string name="prestamos_pickfriend">Elegir amigo</string>
-    <string name="prestamos_addloancard">Añadir carta y cantidad</string>
+    <string name="prestamos_addloancard">Elegir cartas</string>
     <string name="prestamos_saveloan">Revisar y crear préstamo</string>
     <string name="prestamos_cancelloan">Descartar borrador</string>
     <string name="sales_salestitle">Mis cartas a la venta</string>
@@ -407,13 +407,10 @@
     <string name="prestamos_no_hay_solicitudes_en_esta">No hay solicitudes en esta pestaña.</string>
     <string name="prestamos_todavia_no_hay_prestamos_cerrados">Todavía no hay préstamos cerrados.</string>
     <string name="prestamos_no_hay_prestamos_activos">No hay préstamos activos.</string>
-    <string name="prestamos_texto">%1$s · %2$s</string>
     <string name="prestamos_no_hay_cartas_disponibles_en">No hay cartas disponibles en esta colección. Comprueba el acceso y la conexión.</string>
     <string name="prestamos_buscar_carta_o_edicion">Buscar carta o edición</string>
     <string name="prestamos_cartas_de_tu_amigo">Cartas de tu amigo</string>
     <string name="prestamos_cartas_de_tu_coleccion">Cartas de tu colección</string>
-    <string name="prestamos_cantidad">Cantidad</string>
-    <string name="prestamos_anadir">Añadir</string>
     <string name="prestamos_indica_una_cantidad_entre_1">Indica una cantidad entre 1 y %1$d</string>
     <string name="prestamos_maximo_10_cartas_acabados_distintos">Máximo 10 cartas/acabados distintos por préstamo.</string>
     <string name="prestamos_pendiente">Pendiente</string>
@@ -979,8 +976,6 @@
     <string name="prestamos_cards_pending">%1$d cartas pendientes · %2$s</string>
     <string name="prestamos_request_from">De @%1$s · %2$s\n%3$s cartas</string>
     <string name="prestamos_request_to">A @%1$s · %2$s\n%3$s cartas</string>
-    <string name="prestamos_finish_choice">%1$s · %2$s</string>
-    <string name="prestamos_in_collection">%1$d en la colección</string>
     <string name="prestamos_loan_item">%1$s · %2$s · %3$s\nPrestadas: %4$d · Devueltas: %5$d · Pendientes: %6$d</string>
     <string name="prestamos_loan_item_total">%1$s · %2$s · %3$s\nTotal prestado: %4$d</string>
     <string name="prestamos_created">Creado: %1$s</string>
@@ -1093,4 +1088,12 @@
         <item quantity="one">Te falta %1$d carta</item>
         <item quantity="other">Te faltan %1$d cartas</item>
     </plurals>
+    <!-- Selector de cartas para préstamos -->
+    <string name="prestamos_picker_has">%1$s · tiene %2$d</string>
+    <string name="prestamos_picker_free">%1$s · libres %2$d/%3$d</string>
+    <string name="prestamos_picker_summary">En el préstamo: %1$d cartas · %2$d/10 distintas</string>
+    <string name="prestamos_picker_done">Hecho</string>
+    <string name="prestamos_picker_no_results">No hay cartas con esa búsqueda.</string>
+    <string name="prestamos_picker_add_desc">Añadir una copia %1$s de %2$s</string>
+    <string name="prestamos_picker_remove_desc">Quitar una copia %1$s de %2$s</string>
 </resources>

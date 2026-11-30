@@ -10,6 +10,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import com.google.android.material.tabs.TabLayout
+import coil.load
 import java.text.DateFormat
 
 class Prestamos : AppCompatActivity() {
@@ -142,49 +143,105 @@ class Prestamos : AppCompatActivity() {
             text = if (model.tab >= 2) getString(R.string.prestamos_no_hay_solicitudes_en_esta) else if (model.history) getString(R.string.prestamos_todavia_no_hay_prestamos_cerrados) else getString(R.string.prestamos_no_hay_prestamos_activos)
         }
     }
-    private fun loanCardLabel(card: LorcanaCard): String = getString(R.string.prestamos_texto, card.name, card.identifier) +
-        if (model.requesting) "" else "\n" + listOf(false, true)
-            .filter { if (it) card.hasFoil else card.hasNormal }.joinToString("\n") {
-                "${if (it) "Foil" else "Normal"}: ${model.availability(card.id, it, collection.count(card, it))}"
-            }
+    /** Cuántas copias de este acabado se pueden poner en el préstamo (las de la colección). */
+    private fun maxCopies(card: LorcanaCard, foil: Boolean) = collection.count(card, foil)
+    private fun inDraft(card: LorcanaCard, foil: Boolean) = model.draft.value.orEmpty().firstOrNull { it.key == CollectionStore.key(card.id, foil) }?.quantity ?: 0
+    private fun finishLabel(card: LorcanaCard, foil: Boolean): String {
+        val name = getString(if (foil) R.string.common_foil else R.string.common_normal)
+        val total = collection.count(card, foil)
+        if (model.requesting) return getString(R.string.prestamos_picker_has, name, total)
+        val lent = model.lentCounts.value?.get(CollectionStore.key(card.id, foil))
+        return if (lent == null) getString(R.string.prestamos_picker_has, name, total)
+            else getString(R.string.prestamos_picker_free, name, (total - lent).coerceAtLeast(0), total)
+    }
+    /** Suma o resta una copia de un acabado en el borrador, respetando el máximo y las 10 cartas/acabados. */
+    private fun step(card: LorcanaCard, foil: Boolean, delta: Int) {
+        if (model.busy.value == true) return
+        val next = inDraft(card, foil) + delta
+        val key = CollectionStore.key(card.id, foil)
+        val existing = model.draft.value.orEmpty().firstOrNull { it.key == key }
+        when {
+            next <= 0 -> existing?.let { model.remove(it) }
+            next > maxCopies(card, foil) -> toast(getString(R.string.prestamos_indica_una_cantidad_entre_1, maxCopies(card, foil)))
+            existing == null && model.draft.value.orEmpty().size >= 10 -> toast(getString(R.string.prestamos_maximo_10_cartas_acabados_distintos))
+            else -> model.put(LoanItem(card.id, card.name, card.identifier, foil, next))
+        }
+    }
+
+    /** Selector de cartas a pantalla casi completa: cuadrícula con imagen y − / + por acabado. */
     private fun chooseCard() {
         val cards = collection.cards.value.orEmpty().filter { collection.count(it, false) + collection.count(it, true) > 0 }
         if (cards.isEmpty()) { toast(getString(R.string.prestamos_no_hay_cartas_disponibles_en)); return }
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(24, 8, 24, 8) }
-        val search = EditText(this).apply { hint = getString(R.string.prestamos_buscar_carta_o_edicion); inputType = InputType.TYPE_CLASS_TEXT }
-        val list = ListView(this)
-        var rows = cards
-        val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, rows.map { loanCardLabel(it) })
-        list.adapter = adapter
-        box.addView(search); box.addView(list, LinearLayout.LayoutParams(-1, (310 * resources.displayMetrics.density).toInt()))
-        val dialog = AlertDialog.Builder(this).setTitle(if (model.requesting) getString(R.string.prestamos_cartas_de_tu_amigo) else getString(R.string.prestamos_cartas_de_tu_coleccion)).setView(box).setNegativeButton(getString(R.string.common_cancelar), null).create()
-        search.doAfterTextChanged { text ->
+        val content = layoutInflater.inflate(R.layout.dialog_loan_picker, null)
+        // Altura fija dentro del diálogo para que la cuadrícula pueda desplazarse.
+        val root = findViewById<View>(R.id.main)
+        val availableHeight = root.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+        content.layoutParams = android.view.ViewGroup.LayoutParams(android.view.ViewGroup.LayoutParams.MATCH_PARENT, (availableHeight * 0.72f).toInt())
+        val grid = content.findViewById<GridView>(R.id.pickerCards)
+        val summary = content.findViewById<TextView>(R.id.pickerSummary)
+        val adapter = PickerAdapter(cards)
+        grid.adapter = adapter
+        fun update() {
+            adapter.notifyDataSetChanged()
+            val draft = model.draft.value.orEmpty()
+            summary.text = getString(R.string.prestamos_picker_summary, draft.sumOf { it.quantity }, draft.size)
+            content.findViewById<View>(R.id.pickerEmpty).visibility = if (adapter.rows.isEmpty()) View.VISIBLE else View.GONE
+        }
+        content.findViewById<EditText>(R.id.pickerSearch).doAfterTextChanged { text ->
             val terms = normalize(text.toString()).split(" ")
-            rows = cards.filter { card -> terms.all { it in card.search } }
-            adapter.clear(); adapter.addAll(rows.map { loanCardLabel(it) })
+            adapter.rows = cards.filter { card -> terms.all { it in card.search } }
+            update()
         }
-        list.setOnItemClickListener { _, _, position, _ -> dialog.dismiss(); quantity(rows[position]) }
+        val draftObserver = androidx.lifecycle.Observer<List<LoanItem>> { update() }
+        val busyObserver = androidx.lifecycle.Observer<Boolean> { update() }
+        model.draft.observe(this, draftObserver); model.busy.observe(this, busyObserver)
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(if (model.requesting) getString(R.string.prestamos_cartas_de_tu_amigo) else getString(R.string.prestamos_cartas_de_tu_coleccion))
+            .setView(content).setPositiveButton(getString(R.string.prestamos_picker_done), null).create()
+        dialog.setOnDismissListener { model.draft.removeObserver(draftObserver); model.busy.removeObserver(busyObserver) }
         dialog.show()
+        dialog.window?.setLayout(((root.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels) * .96f).toInt(), android.view.ViewGroup.LayoutParams.WRAP_CONTENT)
+        update()
     }
-    private fun quantity(card: LorcanaCard) {
-        val finishes = listOf(false, true).filter { collection.count(card, it) > 0 }
-        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(32, 8, 32, 8) }
-        val finish = Spinner(this).apply { adapter = ArrayAdapter(this@Prestamos, android.R.layout.simple_spinner_dropdown_item,
-            finishes.map { getString(R.string.prestamos_finish_choice, if (it) getString(R.string.common_foil) else getString(R.string.common_normal), if (model.requesting) getString(R.string.prestamos_in_collection, collection.count(card, it)) else model.availability(card.id, it, collection.count(card, it))) }) }
-        val amount = EditText(this).apply { hint = getString(R.string.prestamos_cantidad); inputType = InputType.TYPE_CLASS_NUMBER; setText("1") }
-        box.addView(finish); box.addView(amount)
-        val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(box).setPositiveButton(getString(R.string.prestamos_anadir), null).setNegativeButton(getString(R.string.common_cancelar), null).create()
-        dialog.setOnShowListener {
-            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
-                val foil = finishes.getOrNull(finish.selectedItemPosition) ?: return@setOnClickListener
-                val qty = amount.text.toString().toIntOrNull()
-                if (qty == null || qty !in 1..collection.count(card, foil)) { amount.error = getString(R.string.prestamos_indica_una_cantidad_entre_1, collection.count(card, foil)); return@setOnClickListener }
-                val key = CollectionStore.key(card.id, foil)
-                if (model.draft.value.orEmpty().size >= 10 && model.draft.value.orEmpty().none { it.key == key }) { toast(getString(R.string.prestamos_maximo_10_cartas_acabados_distintos)); return@setOnClickListener }
-                model.put(LoanItem(card.id, card.name, card.identifier, foil, qty)); dialog.dismiss()
+
+    private inner class PickerAdapter(var rows: List<LorcanaCard>) : BaseAdapter() {
+        override fun getCount() = rows.size
+        override fun getItem(position: Int) = rows[position]
+        override fun getItemId(position: Int) = rows[position].id.toLong()
+        override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+            val view = convertView ?: layoutInflater.inflate(R.layout.item_loan_card, parent, false)
+            val card = rows[position]
+            val busy = model.busy.value == true
+            val chosen = inDraft(card, false) + inDraft(card, true)
+            view.setBackgroundResource(if (chosen > 0) R.drawable.ink_panel_playset else R.drawable.ink_panel)
+            view.findViewById<TextView>(R.id.cardName).text = card.name
+            view.findViewById<TextView>(R.id.cardBadge).apply { text = "×$chosen"; visibility = if (chosen > 0) View.VISIBLE else View.GONE }
+            view.findViewById<ImageView>(R.id.cardImage).apply {
+                contentDescription = "${card.name}, ${card.identifier}"
+                load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
             }
+            for (foil in listOf(false, true)) {
+                val row = view.findViewById<View>(if (foil) R.id.foilRow else R.id.normalRow)
+                val available = maxCopies(card, foil) > 0
+                row.visibility = if (available) View.VISIBLE else View.GONE
+                if (!available) continue
+                val quantity = inDraft(card, foil)
+                val finish = getString(if (foil) R.string.common_foil else R.string.common_normal)
+                view.findViewById<TextView>(if (foil) R.id.foilLabel else R.id.normalLabel).text = finishLabel(card, foil)
+                view.findViewById<TextView>(if (foil) R.id.foilCount else R.id.normalCount).text = quantity.toString()
+                view.findViewById<Button>(if (foil) R.id.foilMinus else R.id.normalMinus).apply {
+                    isEnabled = !busy && quantity > 0
+                    contentDescription = getString(R.string.prestamos_picker_remove_desc, finish, card.name)
+                    setOnClickListener { step(card, foil, -1) }
+                }
+                view.findViewById<Button>(if (foil) R.id.foilPlus else R.id.normalPlus).apply {
+                    isEnabled = !busy && quantity < maxCopies(card, foil)
+                    contentDescription = getString(R.string.prestamos_picker_add_desc, finish, card.name)
+                    setOnClickListener { step(card, foil, 1) }
+                }
+            }
+            return view
         }
-        dialog.show()
     }
     override fun onStart() { super.onStart(); if (::listAdapter.isInitialized && Session.ready()) collection.openSharedView() }
     override fun onStop() { if (::listAdapter.isInitialized) collection.closeSharedView(); super.onStop() }
