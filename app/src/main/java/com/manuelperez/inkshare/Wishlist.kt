@@ -27,7 +27,7 @@ class Wishlist : AppCompatActivity() {
         rarity = savedInstanceState?.getString("rarity")
         findViewById<TextView>(R.id.wishlistTitle).text = if (model.readOnly) getString(R.string.wishlist_wishlist_de, model.ownerName) else getString(R.string.wishlist_wishlisttitle)
         adapter = WishesAdapter()
-        findViewById<ListView>(R.id.wishlistCards).apply {
+        findViewById<GridView>(R.id.wishlistCards).apply {
             adapter = this@Wishlist.adapter
             setOnItemClickListener { _, _, p, _ -> val card = this@Wishlist.adapter.rows[p]; if (model.readOnly) preview(card) else model.toggle(card) }
             setOnItemLongClickListener { _, _, p, _ -> preview(this@Wishlist.adapter.rows[p]); true }
@@ -40,7 +40,13 @@ class Wishlist : AppCompatActivity() {
         findViewById<Button>(R.id.wishlistFilters).setOnClickListener { filters() }
         findViewById<Button>(R.id.wishlistBack).setOnClickListener { finish() }
         model.cards.observe(this) { refresh() }; model.wanted.observe(this) { refresh() }
-        model.status.observe(this) { findViewById<TextView>(R.id.wishlistStatus).text = it }
+        model.status.observe(this) { text ->
+            // Solo se muestran avisos (sin conexión, cambios pendientes, errores), no los estados normales.
+            findViewById<TextView>(R.id.wishlistStatus).apply {
+                this.text = text
+                visibility = if (CollectionHeader.quiet(text, quietTexts)) View.GONE else View.VISIBLE
+            }
+        }
         model.editable.observe(this) { adapter.notifyDataSetChanged() }
     }
     override fun onStart() { super.onStart(); if (::adapter.isInitialized) model.start() }
@@ -49,6 +55,8 @@ class Wishlist : AppCompatActivity() {
         outState.putString("set", set); outState.putString("ink", ink); outState.putString("type", type); outState.putString("rarity", rarity)
         super.onSaveInstanceState(outState)
     }
+    private val quietTexts by lazy { listOf(R.string.wishlist_vm_cargando_wishlist, R.string.wishlist_vm_wishlist_compartida_solo_lectura,
+        R.string.wishlist_vm_wishlist_sincronizada_con_firebase_toca).map { getString(it) } }
     private fun refresh() {
         val wanted = model.wanted.value.orEmpty()
         val query = normalize(findViewById<EditText>(R.id.wishlistSearch).text.toString())
@@ -58,8 +66,10 @@ class Wishlist : AppCompatActivity() {
                 (set.isEmpty() || card.set == set) && (ink.isEmpty() || ink in card.colors) && (type.isEmpty() || card.type == type) && (rarity == null || card.rarity == rarity)
         }
         adapter.notifyDataSetChanged()
-        findViewById<TextView>(R.id.wishlistCount).text = getString(R.string.wishlist_cartas_deseadas_resultados, wanted.size, adapter.rows.size)
+        findViewById<TextView>(R.id.wishlistCount).text = getString(R.string.wishlist_count_short, wanted.size)
         findViewById<TextView>(R.id.wishlistEmpty).visibility = if (adapter.rows.isEmpty()) View.VISIBLE else View.GONE
+        findViewById<Button>(R.id.wishlistFilters).text = listOf(set, ink, type, rarity.orEmpty()).count { it.isNotEmpty() }.let { n ->
+            if (n == 0) getString(R.string.common_filtros) else getString(R.string.common_filters_count, n) }
     }
     private fun filters() {
         AlertDialog.Builder(this).setTitle(getString(R.string.wishlist_filtrar_wishlist)).setItems(arrayOf(getString(R.string.common_coleccion), getString(R.string.common_tinta), getString(R.string.common_tipo), getString(R.string.common_rareza), getString(R.string.common_quitar_filtros))) { _, option ->
@@ -102,14 +112,15 @@ class Wishlist : AppCompatActivity() {
         override fun getItem(position: Int) = rows[position]
         override fun getItemId(position: Int) = rows[position].id.toLong()
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-            val view = convertView ?: layoutInflater.inflate(R.layout.row_card, parent, false)
+            val view = convertView ?: layoutInflater.inflate(R.layout.item_card_tile, parent, false)
             val card = rows[position]
             val marked = card.id in model.wanted.value.orEmpty()
+            view.setBackgroundResource(if (marked) R.drawable.ink_panel_playset else R.drawable.ink_panel)
             view.findViewById<TextView>(R.id.cardName).text = card.name
-            view.findViewById<TextView>(R.id.cardIdentifier).text = getString(R.string.wishlist_texto, card.identifier, card.setName)
             view.findViewById<TextView>(R.id.cardCounts).text = if (marked) getString(R.string.wishlist_en_wishlist) else getString(R.string.wishlist_sin_marcar)
-            view.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) getString(R.string.wishlist_toca_para_ampliar) else getString(R.string.wishlist_toca_para_marcar_quitar_manten)
-            view.findViewById<ImageView>(R.id.cardImage).load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
+            view.findViewById<TextView>(R.id.cardExtras).visibility = View.GONE
+            view.contentDescription = "${card.name}, ${card.identifier}, " + view.findViewById<TextView>(R.id.cardCounts).text
+            view.findViewById<ImageView>(R.id.cardImage).load(card.image) { crossfade(true); placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
             return view
         }
     }

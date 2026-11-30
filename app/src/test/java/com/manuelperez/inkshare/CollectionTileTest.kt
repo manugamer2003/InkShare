@@ -18,4 +18,11 @@ class CollectionTileTest {
         assertEquals("En mazos 4", CollectionTile.extras(0, 4))
         assertEquals("Prestadas 2 · En mazos 3", CollectionTile.extras(2, 3))
     }
+    @Test fun saleLabels() {
+        assertEquals("No está en venta", CollectionTile.sale(false, 2, 0))
+        assertEquals("En venta: Normal 2", CollectionTile.sale(true, 2, 0))
+        assertEquals("En venta: Normal 1 · Foil 3", CollectionTile.sale(true, 1, 3))
+        assertEquals("En venta (sin cantidad)", CollectionTile.sale(true, null, null))
+        assertEquals("En venta (sin cantidad)", CollectionTile.sale(true, 0, 0))
+    }
 }

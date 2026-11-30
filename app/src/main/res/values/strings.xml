@@ -125,7 +125,6 @@
     <string name="prestamos_saveloan">Revisar y crear préstamo</string>
     <string name="prestamos_cancelloan">Descartar borrador</string>
     <string name="sales_salestitle">Mis cartas a la venta</string>
-    <string name="sales_salessearch_hint">Buscar carta o colección</string>
     <string name="sales_salesonly">Solo en venta</string>
     <string name="sales_salesfilters">Filtros</string>
     <string name="sales_salesmatches">Coincidencias con amigos</string>
@@ -140,7 +139,6 @@
     <string name="torneos_tournamentofficial">Abrir torneo en navegador</string>
     <string name="torneos_tournamentback">Volver</string>
     <string name="wishlist_wishlisttitle">Mi Wishlist</string>
-    <string name="wishlist_wishlistsearch_hint">Buscar carta o colección</string>
     <string name="wishlist_wishlistonly">Solo deseadas</string>
     <string name="wishlist_wishlistfilters">Filtros</string>
     <string name="wishlist_wishlistempty">No hay cartas para mostrar con estos filtros.</string>
@@ -460,9 +458,7 @@
     <string name="rules_answer_admin_no_se_pudo_guardar">No se pudo guardar: %1$s</string>
     <!-- Sales.kt -->
     <string name="sales_cartas_a_la_venta_de">Cartas a la venta de @%1$s</string>
-    <string name="sales_copias_en_venta">%1$d copias en venta</string>
     <string name="sales_anuncios_sin_cantidad">" · %1$d anuncios sin cantidad"</string>
-    <string name="sales_cartas_distintas_en_venta_resultados">%1$d cartas distintas en venta · %2$s · %3$d resultados</string>
     <string name="sales_cantidades_no_disponibles">Cantidades no disponibles</string>
     <string name="sales_coleccion_normal_foil_total">Colección — Normal: %1$d · Foil: %2$d · Total: %3$d</string>
     <string name="sales_indica_solo_las_copias_que">\nIndica solo las copias que vendes. Tu colección no se modifica.</string>
@@ -482,15 +478,11 @@
     <string name="common_quitar_filtros">Quitar filtros</string>
     <string name="sales_pellizca_para_ampliar">%1$s · %2$s\n%3$s\n%4$s\nPellizca para ampliar</string>
     <string name="sales_no_se_pudo_cargar_la">No se pudo cargar la imagen.</string>
-    <string name="sales_toca_para_ampliar">Toca para ampliar</string>
-    <string name="sales_toca_para_editar_cantidades_manten">Toca para editar cantidades · Mantén para ampliar</string>
-    <string name="sales_playset_completo">"Playset completo · "</string>
     <!-- Torneos.kt -->
     <string name="torneos_corte_publicado_sugerido">Corte publicado / sugerido</string>
     <string name="torneos_no_hay_navegador_disponible">No hay navegador disponible</string>
     <!-- Wishlist.kt -->
     <string name="wishlist_wishlist_de">Wishlist de @%1$s</string>
-    <string name="wishlist_cartas_deseadas_resultados">%1$d cartas deseadas · %2$d resultados</string>
     <string name="wishlist_filtrar_wishlist">Filtrar Wishlist</string>
     <string name="common_todas_las_rarezas">Todas las rarezas</string>
     <string name="common_todas_las_colecciones">Todas las colecciones</string>
@@ -499,11 +491,8 @@
     <string name="wishlist_elige_filtro">Elige filtro</string>
     <string name="wishlist_pellizca_para_ampliar">%1$s · %2$s\nPellizca para ampliar</string>
     <string name="wishlist_no_se_pudo_cargar_la">No se pudo cargar la imagen.</string>
-    <string name="wishlist_texto">%1$s · %2$s</string>
     <string name="wishlist_en_wishlist">★ En Wishlist</string>
     <string name="wishlist_sin_marcar">☆ Sin marcar</string>
-    <string name="wishlist_toca_para_ampliar">Toca para ampliar</string>
-    <string name="wishlist_toca_para_marcar_quitar_manten">Toca para marcar/quitar · Mantén para ampliar</string>
     <!-- AppUpdateActivity.kt -->
     <string name="app_update_activity_comprobando_actualizaciones">Comprobando actualizaciones…</string>
     <string name="app_update_activity_todavia_no_hay_una_actualizacion">Todavía no hay una actualización publicada en GitHub.</string>
@@ -1076,4 +1065,13 @@
         <item quantity="one">Te falta %1$d carta</item>
         <item quantity="other">Te faltan %1$d cartas</item>
     </plurals>
+    <!-- Wishlist y Ventas en cuadrícula -->
+    <string name="sales_matches_short">Coincidencias</string>
+    <string name="wishlist_count_short">%1$d deseadas</string>
+    <string name="sales_count_short">%1$d en venta · %2$s</string>
+    <string name="sales_tile_not_for_sale">No está en venta</string>
+    <string name="sales_tile_unspecified">En venta (sin cantidad)</string>
+    <string name="sales_tile_for_sale">En venta: %1$s</string>
+    <string name="sales_tile_owned">Tienes %1$d</string>
+    <string name="sales_copies">%1$d copias</string>
 </resources>

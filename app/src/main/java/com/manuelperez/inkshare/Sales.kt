@@ -26,7 +26,7 @@ class Sales : AppCompatActivity() {
             savedInstanceState?.getIntegerArrayList("quantities")?.toSet().orEmpty())
         findViewById<TextView>(R.id.salesTitle).text = if (model.readOnly) getString(R.string.sales_cartas_a_la_venta_de, model.ownerName) else getString(R.string.sales_salestitle)
         adapter = WishesAdapter()
-        findViewById<ListView>(R.id.salesCards).apply {
+        findViewById<GridView>(R.id.salesCards).apply {
             adapter = this@Sales.adapter
             setOnItemClickListener { _, _, p, _ -> val card = this@Sales.adapter.rows[p]; if (model.readOnly) preview(card) else editSale(card) }
             setOnItemLongClickListener { _, _, p, _ -> preview(this@Sales.adapter.rows[p]); true }
@@ -73,14 +73,22 @@ class Sales : AppCompatActivity() {
         }
         adapter.notifyDataSetChanged()
         val unspecified = wanted.count { model.saleTotal(it) == null }
-        val copies = getString(R.string.sales_copias_en_venta, wanted.sumOf { model.saleTotal(it) ?: 0L }) +
+        val copies = getString(R.string.sales_copies, wanted.sumOf { model.saleTotal(it) ?: 0L }) +
             if (unspecified > 0) getString(R.string.sales_anuncios_sin_cantidad, unspecified) else ""
-        findViewById<TextView>(R.id.salesCount).text = getString(R.string.sales_cartas_distintas_en_venta_resultados, wanted.size, copies, adapter.rows.size)
+        findViewById<TextView>(R.id.salesCount).text = getString(R.string.sales_count_short, wanted.size, copies)
         findViewById<Button>(R.id.salesFilters).text = if (selection.count == 0) getString(R.string.common_filtros) else getString(R.string.common_filters_count, selection.count)
         findViewById<TextView>(R.id.salesEmpty).visibility = if (adapter.rows.isEmpty()) View.VISIBLE else View.GONE
     }
+    private val quietTexts by lazy { listOf(R.string.sales_vm_cargando_cartas_a_la_venta, R.string.sales_vm_cargando_cantidades_de_la_coleccion,
+        R.string.sales_vm_cantidades_de_la_coleccion_normal, R.string.sales_vm_cartas_a_la_venta_compartidas,
+        R.string.sales_vm_cartas_a_la_venta_sincronizadas).map { getString(it) } }
+    /** Solo se muestran avisos (sin conexión, cambios pendientes, errores), no los estados normales. */
     private fun updateStatus() {
-        findViewById<TextView>(R.id.salesStatus).text = model.status.value.orEmpty() + "\n" + model.countStatus.value.orEmpty()
+        val notices = listOf(model.status.value, model.countStatus.value).filterNot { CollectionHeader.quiet(it, quietTexts) }
+        findViewById<TextView>(R.id.salesStatus).apply {
+            text = notices.joinToString("\n")
+            visibility = if (notices.isEmpty()) View.GONE else View.VISIBLE
+        }
     }
     private fun quantities(card: LorcanaCard): String = if (model.total(card.id) == null) getString(R.string.sales_cantidades_no_disponibles) else
         getString(R.string.sales_coleccion_normal_foil_total, model.count(card.id, false), model.count(card.id, true), model.total(card.id))
@@ -162,17 +170,21 @@ class Sales : AppCompatActivity() {
         override fun getItem(position: Int) = rows[position]
         override fun getItemId(position: Int) = rows[position].id.toLong()
         override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
-            val view = convertView ?: layoutInflater.inflate(R.layout.row_card, parent, false)
+            val view = convertView ?: layoutInflater.inflate(R.layout.item_card_tile, parent, false)
             val card = rows[position]
-            val marked = card.id in model.wanted.value.orEmpty()
-            val playset = (model.total(card.id) ?: 0L) >= 4
-            view.setBackgroundResource(if (playset) R.drawable.ink_panel_playset else R.drawable.ink_panel)
+            val onSale = card.id in model.wanted.value.orEmpty()
+            val offer = model.offers.value?.get(card.id)
+            view.setBackgroundResource(if (onSale) R.drawable.ink_panel_playset else R.drawable.ink_panel)
             view.findViewById<TextView>(R.id.cardName).text = card.name
-            view.findViewById<TextView>(R.id.cardIdentifier).text = getString(R.string.sales_texto, card.identifier, card.setName)
-            view.findViewById<TextView>(R.id.cardCounts).text = model.saleLabel(card.id) + "\n" + quantities(card)
-            view.findViewById<TextView>(R.id.cardRowHint).text = if (model.readOnly) getString(R.string.sales_toca_para_ampliar) else getString(R.string.sales_toca_para_editar_cantidades_manten)
-            if (playset) view.findViewById<TextView>(R.id.cardRowHint).text = getString(R.string.sales_playset_completo) + view.findViewById<TextView>(R.id.cardRowHint).text
-            view.findViewById<ImageView>(R.id.cardImage).load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
+            view.findViewById<TextView>(R.id.cardCounts).text = CollectionTile.sale(onSale, offer?.first, offer?.second)
+            val owned = model.total(card.id)
+            view.findViewById<TextView>(R.id.cardExtras).apply {
+                text = owned?.let { getString(R.string.sales_tile_owned, it) }.orEmpty()
+                visibility = if (owned == null) View.GONE else View.VISIBLE
+            }
+            view.contentDescription = listOf(card.name, card.identifier, view.findViewById<TextView>(R.id.cardCounts).text,
+                view.findViewById<TextView>(R.id.cardExtras).text).filter { it.isNotEmpty() }.joinToString(", ")
+            view.findViewById<ImageView>(R.id.cardImage).load(card.image) { crossfade(true); placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
             return view
         }
     }

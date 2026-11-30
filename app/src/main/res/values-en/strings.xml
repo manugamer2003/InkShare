@@ -116,7 +116,6 @@
     <string name="prestamos_saveloan">Review and create loan</string>
     <string name="prestamos_cancelloan">Discard draft</string>
     <string name="sales_salestitle">My cards for sale</string>
-    <string name="sales_salessearch_hint">Search card or set</string>
     <string name="sales_salesonly">Only for sale</string>
     <string name="sales_salesfilters">Filters</string>
     <string name="sales_salesmatches">Matches with friends</string>
@@ -130,7 +129,6 @@
     <string name="torneos_tournamentofficial">Open tournament in browser</string>
     <string name="torneos_tournamentback">Back</string>
     <string name="wishlist_wishlisttitle">My Wishlist</string>
-    <string name="wishlist_wishlistsearch_hint">Search card or set</string>
     <string name="wishlist_wishlistonly">Wanted only</string>
     <string name="wishlist_wishlistfilters">Filters</string>
     <string name="wishlist_wishlistempty">No cards to show with these filters.</string>
@@ -431,9 +429,7 @@
     <string name="rules_answer_admin_guardada_vuelve_al_historial_y">Saved. Go back to history and tap Search to refresh it.</string>
     <string name="rules_answer_admin_no_se_pudo_guardar">Could not save: %1$s</string>
     <string name="sales_cartas_a_la_venta_de">\@%1$s\'s cards for sale</string>
-    <string name="sales_copias_en_venta">%1$d copies for sale</string>
     <string name="sales_anuncios_sin_cantidad">" · %1$d listings without quantity"</string>
-    <string name="sales_cartas_distintas_en_venta_resultados">%1$d different cards for sale · %2$s · %3$d results</string>
     <string name="sales_cantidades_no_disponibles">Quantities not available</string>
     <string name="sales_coleccion_normal_foil_total">Collection — Normal: %1$d · Foil: %2$d · Total: %3$d</string>
     <string name="sales_indica_solo_las_copias_que">\nEnter only the copies you are selling. Your collection is not changed.</string>
@@ -452,13 +448,9 @@
     <string name="common_quitar_filtros">Clear filters</string>
     <string name="sales_pellizca_para_ampliar">%1$s · %2$s\n%3$s\n%4$s\nPinch to zoom</string>
     <string name="sales_no_se_pudo_cargar_la">Could not load the image.</string>
-    <string name="sales_toca_para_ampliar">Tap to enlarge</string>
-    <string name="sales_toca_para_editar_cantidades_manten">Tap to edit quantities · Hold to enlarge</string>
-    <string name="sales_playset_completo">"Full playset · "</string>
     <string name="torneos_corte_publicado_sugerido">Published / suggested cut</string>
     <string name="torneos_no_hay_navegador_disponible">No browser available</string>
     <string name="wishlist_wishlist_de">\@%1$s\'s Wishlist</string>
-    <string name="wishlist_cartas_deseadas_resultados">%1$d wanted cards · %2$d results</string>
     <string name="wishlist_filtrar_wishlist">Filter Wishlist</string>
     <string name="common_todas_las_rarezas">All rarities</string>
     <string name="common_todas_las_colecciones">All sets</string>
@@ -469,8 +461,6 @@
     <string name="wishlist_no_se_pudo_cargar_la">Could not load the image.</string>
     <string name="wishlist_en_wishlist">★ On Wishlist</string>
     <string name="wishlist_sin_marcar">☆ Not marked</string>
-    <string name="wishlist_toca_para_ampliar">Tap to enlarge</string>
-    <string name="wishlist_toca_para_marcar_quitar_manten">Tap to mark/unmark · Hold to enlarge</string>
     <string name="app_update_activity_comprobando_actualizaciones">Checking for updates…</string>
     <string name="app_update_activity_todavia_no_hay_una_actualizacion">No update has been published on GitHub yet.</string>
     <string name="app_update_activity_tienes_la_ultima_version_disponible">You have the latest version available.</string>
@@ -939,7 +929,6 @@
     <string name="common_foil">Foil</string>
     <string name="prestamos_texto">%1$s · %2$s</string>
     <string name="sales_texto">%1$s · %2$s</string>
-    <string name="wishlist_texto">%1$s · %2$s</string>
     <string name="tournament_vm_top">Top %1$s</string>
     <string name="common_normal">Normal</string>
     <string name="quantity_dialog_texto">%1$s · %2$s</string>
@@ -1004,4 +993,13 @@
         <item quantity="one">%1$d card missing</item>
         <item quantity="other">%1$d cards missing</item>
     </plurals>
+    <!-- Wishlist y Ventas en cuadrícula -->
+    <string name="sales_matches_short">Matches</string>
+    <string name="wishlist_count_short">%1$d wanted</string>
+    <string name="sales_count_short">%1$d for sale · %2$s</string>
+    <string name="sales_tile_not_for_sale">Not for sale</string>
+    <string name="sales_tile_unspecified">For sale (no quantity)</string>
+    <string name="sales_tile_for_sale">For sale: %1$s</string>
+    <string name="sales_tile_owned">You have %1$d</string>
+    <string name="sales_copies">%1$d copies</string>
 </resources>
