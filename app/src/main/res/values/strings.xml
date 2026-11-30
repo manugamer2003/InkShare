@@ -1074,4 +1074,6 @@
     <string name="sales_tile_for_sale">En venta: %1$s</string>
     <string name="sales_tile_owned">Tienes %1$d</string>
     <string name="sales_copies">%1$d copias</string>
+    <string name="deck_builder_active">Mazo activo · sus copias se marcan en tu colección</string>
+    <string name="deck_builder_row_active">★ %1$s</string>
 </resources>

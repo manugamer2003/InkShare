@@ -179,5 +179,10 @@ class DeckBuilderViewModel(app: Application, private val state: SavedStateHandle
             message.value = str(R.string.deck_builder_vm_wishlist_added, cardIds.distinct().size)
         } catch (e: Exception) { message.value = str(R.string.deck_builder_vm_wishlist_failed, e.localizedMessage) }
     }
+    /** Mazo activo: sus copias se indican en la colección («En mazos»). */
+    fun setActive(active: Boolean) = save { existing ->
+        val deck = checkNotNull(existing.find { it.id == selected.value?.id }) { str(R.string.deck_builder_vm_el_mazo_ya_no_existe) }
+        existing.map { if (it.id == deck.id) it.copy(active = active) else it } to deck.id
+    }
     fun delete() = save { existing -> existing.filterNot { it.id == selected.value?.id } to null }
 }

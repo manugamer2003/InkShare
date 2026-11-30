@@ -280,6 +280,13 @@ class DeckBuilder : AppCompatActivity() {
             text = getString(R.string.deck_builder_commander, model.commanders[deck.commanderId]?.name ?: getString(R.string.deck_builder_unknown))
             setOnClickListener { model.commanders[deck.commanderId]?.let { commanderDetails(it, false) } }
         }
+        findViewById<CheckBox>(R.id.deckActive).apply {
+            setOnCheckedChangeListener(null)
+            isChecked = deck.active
+            isEnabled = model.ready && !busy
+            // Si no se puede guardar (sin conexión), la casilla vuelve a su estado real.
+            setOnCheckedChangeListener { _, checked -> model.setActive(checked); if (model.busy.value != true) refresh() }
+        }
         findViewById<com.google.android.material.tabs.TabLayout>(R.id.deckTabs).getTabAt(1)?.setText(getString(R.string.deck_builder_tab_deck_count, total))
         val adding = model.editorTab == 0
         findViewById<View>(R.id.deckAddPanel).visibility = if (adding) View.VISIBLE else View.GONE
@@ -452,7 +459,7 @@ class DeckBuilder : AppCompatActivity() {
             val total = entries.sumOf { it.quantity }
             val errors = DeckRules.errors(deck, model.byId, model.today, commanders = model.commanders)
             val missing = DeckStats.missing(DeckStats.needs(entries, model.catalog.value?.cards.orEmpty(), owned))
-            view.findViewById<TextView>(R.id.deckRowName).text = deck.name
+            view.findViewById<TextView>(R.id.deckRowName).text = if (deck.active) getString(R.string.deck_builder_row_active, deck.name) else deck.name
             view.findViewById<TextView>(R.id.deckRowDetail).text = getString(R.string.deck_builder_row_detail, deck.format.label, total,
                 deck.selectedInks.joinToString(" / ") { inkLabel(it) })
             view.findViewById<TextView>(R.id.deckRowStatus).text = listOf(

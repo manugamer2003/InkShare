@@ -1002,4 +1002,6 @@
     <string name="sales_tile_for_sale">For sale: %1$s</string>
     <string name="sales_tile_owned">You have %1$d</string>
     <string name="sales_copies">%1$d copies</string>
+    <string name="deck_builder_active">Active deck · its copies are marked in your collection</string>
+    <string name="deck_builder_row_active">★ %1$s</string>
 </resources>

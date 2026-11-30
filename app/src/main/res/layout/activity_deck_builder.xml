@@ -20,6 +20,7 @@
         </LinearLayout>
         <Button android:id="@+id/deckCommander" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="4dp" android:visibility="gone" android:maxLines="1" android:ellipsize="end" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
         <TextView android:id="@+id/deckStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/white" android:textSize="14sp" android:accessibilityLiveRegion="polite" />
+        <CheckBox android:id="@+id/deckActive" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="40dp" android:textSize="14sp" android:textColor="@color/white" android:text="@string/deck_builder_active" />
         <com.google.android.material.tabs.TabLayout android:id="@+id/deckTabs" android:layout_width="match_parent" android:layout_height="wrap_content" style="@style/InkShare.Tabs" app:tabMode="fixed" app:tabGravity="fill" android:background="@android:color/transparent" />
 
         <LinearLayout android:id="@+id/deckAddPanel" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:orientation="vertical">
