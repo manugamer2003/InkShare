@@ -29,7 +29,7 @@ fun AppCompatActivity.cardQuantityDialog(
         val value = TextView(this).apply { gravity = Gravity.CENTER; textSize = 26f; setTextColor(Color.WHITE) }
         fun button(delta: Int) = Button(this).apply {
             text = if (delta > 0) "+" else "−"; textSize = 24f; setTextColor(Color.WHITE)
-            contentDescription = "${if (delta > 0) "Añadir" else "Quitar"} una copia ${if (foil) "foil" else "normal"}"
+            contentDescription = getString(if (delta > 0) { if (foil) R.string.quantity_dialog_add_foil else R.string.quantity_dialog_add_normal } else { if (foil) R.string.quantity_dialog_remove_foil else R.string.quantity_dialog_remove_normal })
             setOnClickListener {
                 if (batch == null) model.change(card, foil, delta)
                 else try { batch.setQuantity(card, foil, count(foil) + delta) }

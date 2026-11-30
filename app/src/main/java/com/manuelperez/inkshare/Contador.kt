@@ -143,7 +143,7 @@ class Contador : AppCompatActivity() {
                 else -> Color.WHITE
             })
             scoreViews[i].contentDescription = getString(R.string.contador_de_lore_manten_pulsado_para, match.names[i], score, match.mode.target)
-            nameViews[i].text = "Posición ${i + 1} · ${match.names[i]}${if (match.winner == i) " ★" else ""}"
+            nameViews[i].text = getString(if (match.winner == i) R.string.contador_position_winner else R.string.contador_position, i + 1, match.names[i])
             plusButtons[i].isEnabled = match.winner == null
             minusButtons[i].isEnabled = score > 0
             plusButtons[i].contentDescription = getString(R.string.contador_sumar_un_lore_a, match.names[i])

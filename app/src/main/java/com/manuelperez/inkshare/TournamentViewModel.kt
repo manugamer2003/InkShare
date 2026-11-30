@@ -59,8 +59,8 @@ class TournamentViewModel(app: android.app.Application) : androidx.lifecycle.And
                     all.count { it.name.equals(username.trim(), true) } != 1 -> str(R.string.tournament_vm_hay_usuarios_con_el_mismo)
                     else -> try {
                         val estimate = withContext(Dispatchers.Default) { TournamentOdds.estimate(all, target, rounds, cut) }
-                        str(R.string.tournament_vm_rondas_totales, assumptions, rounds) + (if (roundOverride != null) " (indicadas)" else " (publicadas)") +
-                            "\nEstimación: ≈${String.format(java.util.Locale.getDefault(), "%.0f", estimate.percent)} % de entrar al Top $cut." +
+                        str(R.string.tournament_vm_rondas_totales, assumptions, rounds) + str(if (roundOverride != null) R.string.tournament_vm_rounds_given else R.string.tournament_vm_rounds_published) +
+                            str(R.string.tournament_vm_estimate, String.format(java.util.Locale.getDefault(), "%.0f", estimate.percent), cut) +
                             str(R.string.tournament_vm_quedan_partidas_por_registrar_para, estimate.remaining, estimate.maxPoints) +
                             str(R.string.tournament_vm_modelo_orientativo_rivales_de_fuerza)
                     } catch (_: IllegalArgumentException) { str(R.string.tournament_vm_no_se_puede_estimar_con) }

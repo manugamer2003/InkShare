@@ -4,7 +4,8 @@ import java.net.URI
 import org.json.JSONObject
 
 data class TournamentPlayer(val name: String, val rank: Long?, val points: Long?, val wins: Long?, val losses: Long?, val draws: Long?, val registrationStatus: String = "COMPLETE") {
-    fun display() = "$name\nPuesto: ${rank?.takeIf { it > 0 } ?: "Sin publicar"} · Puntos: ${points ?: "—"}\nVictorias: ${wins ?: "—"} · Derrotas: ${losses ?: "—"} · Empates: ${draws ?: "—"}"
+    fun display() = Texts.get(R.string.tournament_player, name, rank?.takeIf { it > 0 }?.toString() ?: Texts.get(R.string.tournament_unpublished),
+        points ?: "—", wins ?: "—", losses ?: "—", draws ?: "—")
 }
 object TournamentData {
     fun eventId(url: String): String {

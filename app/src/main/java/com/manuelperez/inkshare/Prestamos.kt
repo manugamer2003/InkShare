@@ -102,7 +102,7 @@ class Prestamos : AppCompatActivity() {
         findViewById<Button>(R.id.newLoan).text = if (model.requesting) getString(R.string.prestamos_pedir_otro_prestamo) else getString(R.string.prestamos_newloan)
         findViewById<Button>(R.id.saveLoan).text = if (model.requesting) getString(R.string.prestamos_revisar_y_enviar_solicitud) else getString(R.string.prestamos_saveloan)
         findViewById<Button>(R.id.pickFriend).visibility = if (model.requesting) View.GONE else View.VISIBLE
-        findViewById<TextView>(R.id.loanDraftHelp).text = if (model.requesting) "Pide hasta 10 cartas/acabados a @${intent.getStringExtra("collectionOwnerName")}. Tu amigo decidirá si acepta; la solicitud no reserva cartas." else getString(R.string.prestamos_elige_hasta_10_cartas_acabados)
+        findViewById<TextView>(R.id.loanDraftHelp).text = if (model.requesting) getString(R.string.prestamos_request_help, intent.getStringExtra("collectionOwnerName")) else getString(R.string.prestamos_elige_hasta_10_cartas_acabados)
 
         findViewById<View>(R.id.loanDraft).visibility = if (model.composing) View.VISIBLE else View.GONE
         findViewById<Button>(R.id.newLoan).visibility = if (model.composing) View.GONE else View.VISIBLE
@@ -126,14 +126,15 @@ class Prestamos : AppCompatActivity() {
         visible = model.loans.value.orEmpty().filter { it.closed == model.history }
         listAdapter.clear()
         listAdapter.addAll(visible.map {
-            "${if (it.lenderUid == model.uid) "Prestado a @${it.borrowerName}" else "Recibido de @${it.lenderName}"}\n" +
-                "${if (it.closed) it.items.sumOf { item -> item.quantity } else it.remaining.sum()} ${if (it.closed) "cartas devueltas" else "cartas pendientes"} · ${date(if (it.closed) it.closedAt else it.createdAt)}"
+            (if (it.lenderUid == model.uid) getString(R.string.prestamos_lent_to, it.borrowerName) else getString(R.string.prestamos_received_from, it.lenderName)) + "\n" +
+                (if (it.closed) getString(R.string.prestamos_cards_returned, it.items.sumOf { item -> item.quantity }, date(it.closedAt))
+                else getString(R.string.prestamos_cards_pending, it.remaining.sum(), date(it.createdAt)))
         })
         if (model.tab >= 2) {
             visibleRequests = model.requests.value.orEmpty().filter { if (model.tab == 2) it.lenderUid == model.uid else it.borrowerUid == model.uid }
             listAdapter.clear()
             listAdapter.addAll(visibleRequests.map {
-                "${if (model.tab == 2) "De @${it.borrowerName}" else "A @${it.lenderName}"} · ${requestStatus(it.status)}\n${it.items.sumOf { row -> row.quantity }} cartas"
+                getString(if (model.tab == 2) R.string.prestamos_request_from else R.string.prestamos_request_to, if (model.tab == 2) it.borrowerName else it.lenderName, requestStatus(it.status), it.items.sumOf { row -> row.quantity })
             })
         }
         findViewById<TextView>(R.id.noLoans).apply {
@@ -169,7 +170,7 @@ class Prestamos : AppCompatActivity() {
         val finishes = listOf(false, true).filter { collection.count(card, it) > 0 }
         val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(32, 8, 32, 8) }
         val finish = Spinner(this).apply { adapter = ArrayAdapter(this@Prestamos, android.R.layout.simple_spinner_dropdown_item,
-            finishes.map { "${if (it) "Foil" else "Normal"} · ${if (model.requesting) "${collection.count(card, it)} en la colección" else model.availability(card.id, it, collection.count(card, it))}" }) }
+            finishes.map { getString(R.string.prestamos_finish_choice, if (it) getString(R.string.common_foil) else getString(R.string.common_normal), if (model.requesting) getString(R.string.prestamos_in_collection, collection.count(card, it)) else model.availability(card.id, it, collection.count(card, it))) }) }
         val amount = EditText(this).apply { hint = getString(R.string.prestamos_cantidad); inputType = InputType.TYPE_CLASS_NUMBER; setText("1") }
         box.addView(finish); box.addView(amount)
         val dialog = AlertDialog.Builder(this).setTitle(card.name).setView(box).setPositiveButton(getString(R.string.prestamos_anadir), null).setNegativeButton(getString(R.string.common_cancelar), null).create()
@@ -208,9 +209,9 @@ class Prestamos : AppCompatActivity() {
     }
     private fun details(loan: Loan) {
         val builder = AlertDialog.Builder(this).setTitle("@${loan.lenderName} → @${loan.borrowerName}")
-            .setMessage("Creado: ${date(loan.createdAt)}" + (if (loan.closed) "\nDevuelto: ${date(loan.closedAt)}" else getString(R.string.prestamos_pendiente_de_devolucion)) +
+            .setMessage(getString(R.string.prestamos_created, date(loan.createdAt)) + (if (loan.closed) getString(R.string.prestamos_returned, date(loan.closedAt)) else getString(R.string.prestamos_pendiente_de_devolucion)) +
                 "\n\n" + loan.items.mapIndexed { i, item ->
-                    "${item.name} · ${item.identifier} · ${if (item.foil) "Foil" else "Normal"}\nPrestadas: ${item.quantity} · Devueltas: ${item.quantity - loan.remaining[i]} · Pendientes: ${loan.remaining[i]}" +
+                    getString(R.string.prestamos_loan_item, item.name, item.identifier, if (item.foil) getString(R.string.common_foil) else getString(R.string.common_normal), item.quantity, item.quantity - loan.remaining[i], loan.remaining[i]) +
                         if (loan.lenderUid == model.uid && !collection.readOnly)
                             getString(R.string.prestamos_tu_coleccion_2, model.availability(item.cardId, item.foil, collection.counts.value?.get(item.key) ?: 0)) else ""
                 }.joinToString("\n\n")).setNegativeButton(getString(R.string.common_volver), null)
@@ -235,7 +236,7 @@ class Prestamos : AppCompatActivity() {
         })
         val inputs = loan.items.mapIndexed { i, item ->
             box.addView(TextView(this).apply {
-                text = "${item.name} · ${item.identifier} · ${if (item.foil) "Foil" else "Normal"}\nTotal prestado: ${item.quantity}"
+                text = getString(R.string.prestamos_loan_item_total, item.name, item.identifier, if (item.foil) getString(R.string.common_foil) else getString(R.string.common_normal), item.quantity)
                 setPadding(0, (16 * resources.displayMetrics.density).toInt(), 0, 0)
             })
             EditText(this).apply {

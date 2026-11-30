@@ -427,7 +427,7 @@ class LiveScanner : AppCompatActivity() {
         val review = AlertDialog.Builder(this).setTitle(getString(R.string.live_scanner_revisar_lote_cartas, entries.sumOf { it.quantity }))
             .setItems(entries.map { entry ->
                 val card = catalog[entry.cardId]
-                "${entry.quantity} × ${card?.name} · ${if (entry.foil) "Foil" else "Normal"}\n${card?.identifier} · ${card?.setName}"
+                getString(R.string.live_scanner_batch_row, entry.quantity, card?.name, if (entry.foil) getString(R.string.common_foil) else getString(R.string.common_normal), card?.identifier, card?.setName)
             }.toTypedArray()) { _, index ->
                 val entry = entries[index]
                 catalog[entry.cardId]?.let { editBatchCard(it, entry.foil) }

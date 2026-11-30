@@ -14,7 +14,7 @@ import kotlinx.coroutines.tasks.await
 data class LoanItem(val cardId: Int, val name: String, val identifier: String, val foil: Boolean, val quantity: Int) {
     val key get() = CollectionStore.key(cardId, foil)
     fun fields() = mapOf("cardId" to cardId, "name" to name, "identifier" to identifier, "foil" to foil, "quantity" to quantity)
-    fun label() = "$quantity × $name · $identifier · ${if (foil) "Foil" else "Normal"}"
+    fun label() = Texts.get(R.string.loans_vm_item_label, quantity, name, identifier, Texts.get(if (foil) R.string.common_foil else R.string.common_normal))
 }
 data class Loan(val id: String, val lenderUid: String, val lenderName: String, val borrowerName: String,
     val items: List<LoanItem>, val closed: Boolean, val createdAt: Timestamp?, val closedAt: Timestamp?,

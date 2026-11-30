@@ -187,7 +187,7 @@ class DeckBuilder : AppCompatActivity() {
     private fun chooseCommander() {
         val choices = model.commanders.values.toList()
         AlertDialog.Builder(this).setTitle(getString(R.string.deck_builder_elige_tu_comandante_coconut))
-            .setItems(choices.map { "${it.name} · ${it.colors.joinToString(" / ")}" }.toTypedArray()) { _, index -> commanderDetails(choices[index], true) }
+            .setItems(choices.map { getString(R.string.deck_builder_commander_choice, it.name, it.colors.joinToString(" / ")) }.toTypedArray()) { _, index -> commanderDetails(choices[index], true) }
             .setNegativeButton(getString(R.string.common_cancelar), null).show()
     }
     private fun commanderDetails(commander: CoconutCommander, select: Boolean) {
@@ -226,7 +226,7 @@ class DeckBuilder : AppCompatActivity() {
         for (id in listOf(R.id.createCore, R.id.createInfinity, R.id.createCoconut, R.id.manageDeck, R.id.backToFormats, R.id.exitDeckBuilder))
             findViewById<View>(id).isEnabled = model.ready && !busy
         findViewById<Button>(R.id.savedDecks).apply { isEnabled = model.ready && !busy && !model.decks.value.isNullOrEmpty(); text = getString(R.string.deck_builder_mis_mazos, model.decks.value.orEmpty().size) }
-        findViewById<TextView>(R.id.deckDataDate).text = "Legalidad según catálogo: ${model.catalog.value?.generatedOn ?: "…"}. Actualiza el catálogo cuando cambien los formatos. Mazos compartidos con tu cuenta. Para editar necesitas conexión."
+        findViewById<TextView>(R.id.deckDataDate).text = getString(R.string.deck_builder_legality_date, model.catalog.value?.generatedOn ?: "…")
         if (deck == null) return
         filterInks = filterInks.intersect(availableFilterInks(deck))
         filterSets = filterSets.intersect(model.catalog.value?.legalSets(deck.format, model.today).orEmpty())
@@ -234,7 +234,8 @@ class DeckBuilder : AppCompatActivity() {
         findViewById<TextView>(R.id.deckTitle).text = getString(R.string.deck_builder_texto, deck.name, deck.format.label)
         val errors = DeckRules.errors(deck, catalog, model.today, commanders = model.commanders)
         val inks = deck.counts.keys.flatMap { catalog[it]?.card?.colors.orEmpty() }.toSet()
-        findViewById<TextView>(R.id.deckSummary).text = "${deck.counts.values.sumOf { it.toLong() }} cartas · ${inks.size}${if (deck.format == DeckFormat.CUSTOM) "" else "/${if (deck.format == DeckFormat.COCONUT) 3 else 2}"} tintas\n" +
+        findViewById<TextView>(R.id.deckSummary).text = (if (deck.format == DeckFormat.CUSTOM) getString(R.string.deck_builder_summary_free, deck.counts.values.sumOf { it.toLong() }, inks.size)
+            else getString(R.string.deck_builder_summary, deck.counts.values.sumOf { it.toLong() }, inks.size, if (deck.format == DeckFormat.COCONUT) 3 else 2)) + "\n" +
             if (errors.isEmpty()) getString(R.string.deck_builder_cumple_las_restricciones_del_catalogo) else errors.joinToString("\n")
         findViewById<Button>(R.id.deckCommander).apply {
             visibility = if (deck.format == DeckFormat.COCONUT) View.VISIBLE else View.GONE
@@ -266,7 +267,7 @@ class DeckBuilder : AppCompatActivity() {
         listOf(count, minus, plus, message).forEach { box.addView(it) }
         fun render() {
             val quantity = model.selected.value?.counts?.get(card.card.id) ?: 0
-            count.text = "En el mazo: $quantity\nLímite por nombre: ${model.selected.value?.let { DeckRules.copyLimit(card, it, model.commanders) }?.toString() ?: "sin límite"}"
+            count.text = getString(R.string.deck_builder_in_deck_limit, quantity, model.selected.value?.let { DeckRules.copyLimit(card, it, model.commanders) }?.toString() ?: getString(R.string.deck_builder_no_limit))
             minus.isEnabled = model.busy.value != true && quantity > 0
             plus.isEnabled = model.busy.value != true
             message.text = model.message.value
@@ -302,7 +303,7 @@ class DeckBuilder : AppCompatActivity() {
             val card = rows[position].card
             row.findViewById<TextView>(R.id.cardName).text = card.name
             row.findViewById<TextView>(R.id.cardIdentifier).text = card.identifier
-            row.findViewById<TextView>(R.id.cardCounts).text = "En el mazo: ${model.selected.value?.counts?.get(card.id) ?: 0} · Tienes esta edición: ${(owned["${card.id}_normal"] ?: 0) + (owned["${card.id}_foil"] ?: 0)}"
+            row.findViewById<TextView>(R.id.cardCounts).text = getString(R.string.deck_builder_in_deck_owned, model.selected.value?.counts?.get(card.id) ?: 0, (owned["${card.id}_normal"] ?: 0) + (owned["${card.id}_foil"] ?: 0))
             row.findViewById<TextView>(R.id.cardRowHint).text = getString(R.string.deck_builder_toca_para_anadir_quitar_manten)
             row.findViewById<ImageView>(R.id.cardImage).load(card.image) { placeholder(R.drawable.home_collection); error(R.drawable.home_collection) }
             return row
