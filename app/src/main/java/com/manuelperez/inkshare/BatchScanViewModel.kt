@@ -8,7 +8,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import java.util.UUID
 
-class BatchScanViewModel(private val state: SavedStateHandle) : ViewModel() {
+class BatchScanViewModel(app: android.app.Application, private val state: SavedStateHandle) : androidx.lifecycle.AndroidViewModel(app) {
     val enabled = state.getLiveData("batchEnabled", false)
     val quantities = state.getLiveData<HashMap<String, Int>>("batchCounts", hashMapOf())
     val locked = state.getLiveData("batchLocked", false)
@@ -25,7 +25,7 @@ class BatchScanViewModel(private val state: SavedStateHandle) : ViewModel() {
         require(if (foil) card.hasFoil else card.hasNormal)
         val key = CollectionEntry(card.id, foil, quantity).key
         val copy = HashMap(quantities.value.orEmpty())
-        require(quantity == 0 || copy.containsKey(key) || copy.size < 100) { "Máximo de 100 cartas/acabados distintos por lote" }
+        require(quantity == 0 || copy.containsKey(key) || copy.size < 100) { str(R.string.batch_scan_vm_maximo_de_100_cartas_acabados) }
         if (quantity == 0) copy.remove(key) else copy[key] = quantity
         quantities.value = copy
     }
@@ -33,7 +33,7 @@ class BatchScanViewModel(private val state: SavedStateHandle) : ViewModel() {
         try {
             val key = CollectionEntry(card.id, foil, 0).key
             setQuantity(card, foil, (quantities.value?.get(key) ?: 0) + 1)
-            message.value = "${card.name} añadida al lote. Cambia la carta: el escaneo se reinicia automáticamente a los 2,5 segundos."
+            message.value = str(R.string.batch_scan_vm_anadida_al_lote_cambia_la, card.name)
         } catch (e: Exception) { message.value = e.localizedMessage }
     }
     fun save(cards: List<LorcanaCard>) {
@@ -44,18 +44,18 @@ class BatchScanViewModel(private val state: SavedStateHandle) : ViewModel() {
         val id = batchId
         viewModelScope.launch {
             try {
-                check(Session.uid() == owner) { "La sesión ha cambiado" }
+                check(Session.uid() == owner) { str(R.string.batch_scan_vm_la_sesion_ha_cambiado) }
                 CollectionRepository(owner).addScanBatch(id, values, cards)
                 quantities.value = hashMapOf()
                 batchId = UUID.randomUUID().toString()
                 locked.value = false
-                message.value = "Lote guardado en el móvil: ${values.values.sum()} cartas. Se sincronizará automáticamente."
+                message.value = str(R.string.batch_scan_vm_lote_guardado_en_el_movil, values.values.sum())
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) {
                 if (e is IllegalArgumentException) {
                     locked.value = false
-                    message.value = "No se guardó el lote: ${e.localizedMessage}. Ajusta las cantidades y vuelve a intentarlo."
-                } else message.value = "No se pudo confirmar el guardado. Conservamos el lote: pulsa Revisar lote para reintentar sin duplicarlo. ${e.localizedMessage}"
+                    message.value = str(R.string.batch_scan_vm_no_se_guardo_el_lote, e.localizedMessage)
+                } else message.value = str(R.string.batch_scan_vm_no_se_pudo_confirmar_el, e.localizedMessage)
             } finally { busy.value = false }
         }
     }

@@ -13,7 +13,7 @@ data class Friend(val uid: String, val username: String)
 data class FriendRequest(val id: String, val senderUid: String, val receiverUid: String,
     val senderName: String, val receiverName: String)
 
-class FriendsViewModel : ViewModel() {
+class FriendsViewModel(app: android.app.Application) : androidx.lifecycle.AndroidViewModel(app) {
     private val uid = Session.uid()
     private val db = FirebaseFirestore.getInstance()
     private val collection = db.collection("users").document(uid).collection("friends")
@@ -26,7 +26,7 @@ class FriendsViewModel : ViewModel() {
         requests.whereEqualTo(field, uid).addSnapshotListener { snapshot, error ->
             if (error != null) {
                 destination.value = emptyList()
-                status.value = "No se pueden cargar las solicitudes. Comprueba la conexión y las reglas de Firebase actualizadas."
+                status.value = str(R.string.friends_vm_no_se_pueden_cargar_las)
             } else if (snapshot != null) {
                 destination.value = snapshot.documents.mapNotNull { doc ->
                     val sender = doc.getString("senderUid") ?: return@mapNotNull null
@@ -36,13 +36,13 @@ class FriendsViewModel : ViewModel() {
             }
         }
     val busy = MutableLiveData(false)
-    val status = MutableLiveData("Cargando amigos…")
+    val status = MutableLiveData(str(R.string.friends_vm_cargando_amigos))
     private val listener = collection.addSnapshotListener { snapshot, error ->
         if (error != null) {
-            status.value = "No se pudieron cargar los amigos: ${error.localizedMessage}"
+            status.value = str(R.string.friends_vm_no_se_pudieron_cargar_los, error.localizedMessage)
         } else if (snapshot != null) {
             friends.value = snapshot.documents.mapNotNull { document -> document.getString("username")?.let { Friend(document.id, it) } }.sortedBy { it.username }
-            status.value = if (snapshot.metadata.isFromCache) "Mostrando amigos guardados en este dispositivo." else if (snapshot.isEmpty) "Todavía no has añadido amigos." else "${snapshot.size()} amigos"
+            status.value = if (snapshot.metadata.isFromCache) str(R.string.friends_vm_mostrando_amigos_guardados_en_este) else if (snapshot.isEmpty) str(R.string.friends_vm_todavia_no_has_anadido_amigos) else "${snapshot.size()} amigos"
         }
     }
     private val incomingListener = watchRequests("receiverUid", incoming)
@@ -51,9 +51,9 @@ class FriendsViewModel : ViewModel() {
         if (busy.value == true) return
         busy.value = true
         viewModelScope.launch {
-            try { check(Session.uid() == uid) { "La sesión ha cambiado" }; block() }
+            try { check(Session.uid() == uid) { str(R.string.friends_vm_la_sesion_ha_cambiado) }; block() }
             catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = "No se completó: ${e.localizedMessage}" }
+            catch (e: Exception) { status.value = str(R.string.friends_vm_no_se_completo, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
@@ -63,24 +63,24 @@ class FriendsViewModel : ViewModel() {
         val notice = db.collection("notificationOutbox").document()
         db.runTransaction { tx ->
             val index = tx.get(db.collection("usernames").document(name))
-            val targetUid = requireNotNull(index.getString("uid")) { "No existe ese usuario" }
-            require(targetUid != uid) { "No puedes enviarte una solicitud" }
+            val targetUid = requireNotNull(index.getString("uid")) { str(R.string.friends_vm_no_existe_ese_usuario) }
+            require(targetUid != uid) { str(R.string.friends_vm_no_puedes_enviarte_una_solicitud) }
             val forward = requests.document("$ownName:$name")
             val reverse = requests.document("$name:$ownName")
-            require(!tx.get(forward).exists()) { "Ya tienes una solicitud pendiente para @$name" }
-            require(!tx.get(reverse).exists()) { "@$name ya te ha enviado una solicitud. Acéptala en Recibidas." }
+            require(!tx.get(forward).exists()) { str(R.string.friends_vm_ya_tienes_una_solicitud_pendiente, name) }
+            require(!tx.get(reverse).exists()) { str(R.string.friends_vm_ya_te_ha_enviado_una, name) }
             tx.set(forward, mapOf("senderUid" to uid, "receiverUid" to targetUid,
                 "senderName" to ownName, "receiverName" to name, "createdAt" to FieldValue.serverTimestamp(), "notificationId" to notice.id))
             tx.set(notice, notificationEvent("friend", forward.id, "requested", uid, ownName, targetUid))
         }.await()
-        status.value = "Solicitud enviada a @$name."
+        status.value = str(R.string.friends_vm_solicitud_enviada_a, name)
     }
     fun accept(request: FriendRequest) = action {
         require(request.receiverUid == uid)
         db.runTransaction { tx ->
             val ref = requests.document(request.id)
             val current = tx.get(ref)
-            require(current.exists() && current.getString("receiverUid") == uid) { "La solicitud ya no está disponible" }
+            require(current.exists() && current.getString("receiverUid") == uid) { str(R.string.friends_vm_la_solicitud_ya_no_esta) }
             val senderUid = requireNotNull(current.getString("senderUid"))
             val senderName = requireNotNull(current.getString("senderName"))
             val receiverName = requireNotNull(current.getString("receiverName"))
@@ -90,7 +90,7 @@ class FriendsViewModel : ViewModel() {
             val noticeId = (current.getString("notificationId") ?: (ref.id + "_legacy")) + "_result"
             tx.set(db.collection("notificationOutbox").document(noticeId), notificationEvent("friend", ref.id, "accepted", uid, receiverName, senderUid))
         }.await()
-        status.value = "Solicitud aceptada. Ya sois amigos y podéis ver vuestras colecciones."
+        status.value = str(R.string.friends_vm_solicitud_aceptada_ya_sois_amigos)
     }
     fun dismiss(request: FriendRequest) = action {
         db.runTransaction { tx ->
@@ -105,14 +105,14 @@ class FriendsViewModel : ViewModel() {
                 }
             }
         }.await()
-        status.value = if (request.senderUid == uid) "Solicitud cancelada." else "Solicitud rechazada."
+        status.value = if (request.senderUid == uid) str(R.string.friends_vm_solicitud_cancelada) else str(R.string.friends_vm_solicitud_rechazada)
     }
     fun remove(friend: Friend) = action {
         val batch = db.batch()
         batch.delete(collection.document(friend.uid))
         batch.delete(db.document("users/${friend.uid}/friends/$uid"))
         batch.commit().await()
-        status.value = "Amistad eliminada para ambos. Los préstamos existentes se conservan."
+        status.value = str(R.string.friends_vm_amistad_eliminada_para_ambos_los)
     }
     override fun onCleared() { listener.remove(); incomingListener.remove(); outgoingListener.remove(); super.onCleared() }
 }

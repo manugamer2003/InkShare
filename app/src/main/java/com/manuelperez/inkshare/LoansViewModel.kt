@@ -23,7 +23,7 @@ data class Loan(val id: String, val lenderUid: String, val lenderName: String, v
 data class LoanRequest(val id: String, val lenderUid: String, val lenderName: String,
     val borrowerUid: String, val borrowerName: String, val items: List<LoanItem>, val status: String)
 
-class LoansViewModel : ViewModel() {
+class LoansViewModel(app: android.app.Application) : androidx.lifecycle.AndroidViewModel(app) {
     val uid = Session.uid()
     private val db = FirebaseFirestore.getInstance()
     private val collection = db.collection("loans")
@@ -33,10 +33,10 @@ class LoansViewModel : ViewModel() {
         private set
     fun availability(cardId: Int, foil: Boolean, total: Int): String =
         LoanAvailability.label(total, lentCounts.value?.get(CollectionStore.key(cardId, foil)) ?: if (lentCounts.value != null) 0 else null) +
-            if (availabilityCached && lentCounts.value != null) " (datos guardados)" else ""
+            if (availabilityCached && lentCounts.value != null) str(R.string.loans_vm_datos_guardados) else ""
 
     val busy = MutableLiveData(false)
-    val status = MutableLiveData("Cargando préstamos…")
+    val status = MutableLiveData(str(R.string.loans_vm_cargando_prestamos))
     val draft = MutableLiveData<List<LoanItem>>(emptyList())
     val friend = MutableLiveData<Friend?>(null)
     var composing = false
@@ -46,7 +46,7 @@ class LoansViewModel : ViewModel() {
     val requests = MutableLiveData<List<LoanRequest>>(emptyList())
     private val requestCollection = db.collection("loanRequests")
     private val requestListener = requestCollection.whereArrayContains("participants", uid).addSnapshotListener { snapshot, error ->
-        if (error != null) { requests.value = emptyList(); status.value = "No se pueden cargar las solicitudes de préstamo. Publica las reglas actualizadas y comprueba la conexión." }
+        if (error != null) { requests.value = emptyList(); status.value = str(R.string.loans_vm_no_se_pueden_cargar_las) }
         else if (snapshot != null) {
             try {
                 requests.value = snapshot.documents.sortedByDescending { it.getTimestamp("createdAt")?.seconds ?: 0 }.map { d ->
@@ -58,13 +58,13 @@ class LoansViewModel : ViewModel() {
                     LoanRequest(d.id, d.getString("lenderUid")!!, d.getString("lenderName")!!,
                         d.getString("borrowerUid")!!, d.getString("borrowerName")!!, items, d.getString("status")!!)
                 }
-            } catch (e: Exception) { requests.value = emptyList(); status.value = "Hay una solicitud con datos no válidos." }
+            } catch (e: Exception) { requests.value = emptyList(); status.value = str(R.string.loans_vm_hay_una_solicitud_con_datos) }
         }
     }
     private var draftId = collection.document().id
     private val listener = collection.whereArrayContains("participants", uid)
         .addSnapshotListener(MetadataChanges.INCLUDE) { snapshot, error ->
-            if (error != null) { lentCounts.value = null; status.value = "No se pueden consultar los préstamos. Comprueba la conexión y publica las reglas de Firestore actualizadas." }
+            if (error != null) { lentCounts.value = null; status.value = str(R.string.loans_vm_no_se_pueden_consultar_los) }
             else if (snapshot != null) {
                 try {
                     loans.value = snapshot.documents.map { d ->
@@ -82,8 +82,8 @@ class LoansViewModel : ViewModel() {
                     }.sortedByDescending { (if (it.closed) it.closedAt else it.createdAt)?.seconds ?: 0 }
                     availabilityCached = snapshot.metadata.isFromCache
                     lentCounts.value = LoanAvailability.outstanding(uid, loans.value.orEmpty())
-                    status.value = if (snapshot.metadata.isFromCache) "Vista en caché. Necesitas conexión para crear o cerrar préstamos." else "Préstamos sincronizados con Firebase."
-                } catch (e: Exception) { lentCounts.value = null; status.value = "Hay un préstamo con datos no válidos." }
+                    status.value = if (snapshot.metadata.isFromCache) str(R.string.loans_vm_vista_en_cache_necesitas_conexion) else str(R.string.loans_vm_prestamos_sincronizados_con_firebase)
+                } catch (e: Exception) { lentCounts.value = null; status.value = str(R.string.loans_vm_hay_un_prestamo_con_datos) }
             }
         }
     fun put(item: LoanItem) {
@@ -102,15 +102,15 @@ class LoansViewModel : ViewModel() {
         busy.value = true
         viewModelScope.launch {
             try {
-                check(Session.uid() == uid) { "La sesión ha cambiado" }
+                check(Session.uid() == uid) { str(R.string.loans_vm_la_sesion_ha_cambiado) }
                 block()
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = "No se confirmó la operación: ${e.localizedMessage}. Revisa la conexión y las reglas; puedes reintentar." }
+            catch (e: Exception) { status.value = str(R.string.loans_vm_no_se_confirmo_la_operacion, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
     fun create() = action {
-        val target = requireNotNull(friend.value) { "Elige un amigo" }
+        val target = requireNotNull(friend.value) { str(R.string.loans_vm_elige_un_amigo) }
         val items = draft.value.orEmpty().toList()
         require(target.uid != uid && items.isNotEmpty() && items.size <= 10)
         val ref = collection.document(draftId)
@@ -119,10 +119,10 @@ class LoansViewModel : ViewModel() {
             val existing = tx.get(ref)
             if (!existing.exists()) {
                 val currentFriend = tx.get(db.document("users/$uid/friends/${target.uid}"))
-                require(currentFriend.getString("username") == target.username) { "El usuario ya no está en tu lista de amigos" }
+                require(currentFriend.getString("username") == target.username) { str(R.string.loans_vm_el_usuario_ya_no_esta) }
                 val owned = items.map { tx.get(db.document("users/$uid/collection/${it.key}")) }
                 items.zip(owned).forEach { (item, doc) ->
-                    require(item.quantity in 1..9999 && (doc.getLong("quantity") ?: 0) >= item.quantity) { "No tienes suficientes copias de ${item.name}" }
+                    require(item.quantity in 1..9999 && (doc.getLong("quantity") ?: 0) >= item.quantity) { str(R.string.loans_vm_no_tienes_suficientes_copias_de, item.name) }
                 }
                 tx.set(ref, mapOf("lenderUid" to uid, "lenderName" to Session.username,
                     "borrowerUid" to target.uid, "borrowerName" to target.username,
@@ -131,10 +131,10 @@ class LoansViewModel : ViewModel() {
             }
         }.await()
         draft.value = emptyList(); friend.value = null; composing = false; draftId = collection.document().id
-        status.value = "Préstamo creado. Tú y @${target.username} podéis consultarlo."
+        status.value = str(R.string.loans_vm_prestamo_creado_tu_y_podeis, target.username)
     }
     fun sendRequest() = action {
-        val target = requireNotNull(friend.value) { "Elige un amigo" }
+        val target = requireNotNull(friend.value) { str(R.string.loans_vm_elige_un_amigo) }
         val items = draft.value.orEmpty().toList()
         require(target.uid != uid && items.isNotEmpty() && items.size <= 10)
         val ref = requestCollection.document("request_$draftId")
@@ -142,7 +142,7 @@ class LoansViewModel : ViewModel() {
             if (!tx.get(ref).exists()) {
                 val owned = items.map { tx.get(db.document("users/${target.uid}/collection/${it.key}")) }
                 items.zip(owned).forEach { (item, doc) ->
-                    require(item.quantity in 1..9999 && (doc.getLong("quantity") ?: 0) >= item.quantity) { "Ya no hay suficientes copias de ${item.name}" }
+                    require(item.quantity in 1..9999 && (doc.getLong("quantity") ?: 0) >= item.quantity) { str(R.string.loans_vm_ya_no_hay_suficientes_copias, item.name) }
                 }
                 tx.set(ref, mapOf("lenderUid" to target.uid, "lenderName" to target.username,
                     "borrowerUid" to uid, "borrowerName" to Session.username,
@@ -152,7 +152,7 @@ class LoansViewModel : ViewModel() {
             }
         }.await()
         draft.value = emptyList(); composing = false; draftId = collection.document().id
-        status.value = "Solicitud enviada a @${target.username}. No se reserva ni se mueve ninguna carta."
+        status.value = str(R.string.loans_vm_solicitud_enviada_a_no_se, target.username)
     }
     fun respond(request: LoanRequest, result: String) = action {
         require(result in listOf("accepted", "rejected", "cancelled"))
@@ -163,18 +163,18 @@ class LoansViewModel : ViewModel() {
             if (!current.exists()) {
                 if (result == "accepted") {
                     val existingLoan = tx.get(collection.document(request.id))
-                    require(existingLoan.exists() && existingLoan.getString("lenderUid") == uid) { "La solicitud ya no está disponible" }
+                    require(existingLoan.exists() && existingLoan.getString("lenderUid") == uid) { str(R.string.loans_vm_la_solicitud_ya_no_esta) }
                 }
                 return@runTransaction
             }
             if (current.getString("status") != result) {
-                require(current.getString("status") == "pending") { "La solicitud ya ha sido resuelta" }
+                require(current.getString("status") == "pending") { str(R.string.loans_vm_la_solicitud_ya_ha_sido) }
                 if (result == "accepted") {
                     val loanRef = collection.document(request.id)
-                    require(!tx.get(loanRef).exists()) { "Ya existe un préstamo para esta solicitud" }
+                    require(!tx.get(loanRef).exists()) { str(R.string.loans_vm_ya_existe_un_prestamo_para) }
                     val owned = request.items.map { tx.get(db.document("users/$uid/collection/${it.key}")) }
                     request.items.zip(owned).forEach { (item, doc) ->
-                        require((doc.getLong("quantity") ?: 0) >= item.quantity) { "No tienes suficientes copias de ${item.name}" }
+                        require((doc.getLong("quantity") ?: 0) >= item.quantity) { str(R.string.loans_vm_no_tienes_suficientes_copias_de, item.name) }
                     }
                     tx.set(loanRef, mapOf("lenderUid" to current.getString("lenderUid"), "lenderName" to current.getString("lenderName"),
                         "borrowerUid" to current.getString("borrowerUid"), "borrowerName" to current.getString("borrowerName"),
@@ -191,14 +191,14 @@ class LoansViewModel : ViewModel() {
             }
         }.await()
         status.value = when(result) {
-            "accepted" -> "Solicitud aceptada. El préstamo ya aparece en Activos para ambos."
-            "rejected" -> "Solicitud rechazada."
-            else -> "Solicitud cancelada."
+            "accepted" -> str(R.string.loans_vm_solicitud_aceptada_el_prestamo_ya)
+            "rejected" -> str(R.string.loans_vm_solicitud_rechazada)
+            else -> str(R.string.loans_vm_solicitud_cancelada)
         }
     }
     fun close(loan: Loan) = updateRemaining(loan, loan.items.map { 0 })
     fun updateRemaining(loan: Loan, remaining: List<Int>) = action {
-        require(loan.lenderUid == uid) { "Solo quien presta las cartas puede registrar devoluciones" }
+        require(loan.lenderUid == uid) { str(R.string.loans_vm_solo_quien_presta_las_cartas) }
         require(remaining.size == loan.items.size && remaining.indices.all { remaining[it] in 0..loan.items[it].quantity })
         db.runTransaction { tx ->
             val ref = collection.document(loan.id)
@@ -209,9 +209,9 @@ class LoansViewModel : ViewModel() {
                 (current.get("remaining") as? List<*>)?.map { (it as Number).toInt() } ?: loan.items.map { it.quantity }
             // Absolute quantities make a retry safe, without subtracting twice.
             if (actual != remaining) {
-                require(!closed) { "El préstamo ya está cerrado" }
+                require(!closed) { str(R.string.loans_vm_el_prestamo_ya_esta_cerrado) }
                 require((current.getLong("revision") ?: 0) == loan.revision && actual == loan.remaining) {
-                    "El préstamo ha cambiado en otro dispositivo. Ábrelo de nuevo para revisar las cantidades"
+                    str(R.string.loans_vm_el_prestamo_ha_cambiado_en)
                 }
                 val complete = remaining.all { it == 0 }
                 tx.update(ref, mapOf("remaining" to remaining, "revision" to loan.revision + 1,
@@ -219,8 +219,8 @@ class LoansViewModel : ViewModel() {
                     "closedAt" to if (complete) FieldValue.serverTimestamp() else null))
             }
         }.await()
-        status.value = if (remaining.all { it == 0 }) "Todas las cartas devueltas. Préstamo cerrado en Históricos."
-            else "Devolución actualizada. Quedan ${remaining.sum()} cartas pendientes."
+        status.value = if (remaining.all { it == 0 }) str(R.string.loans_vm_todas_las_cartas_devueltas_prestamo)
+            else str(R.string.loans_vm_devolucion_actualizada_quedan_cartas_pen, remaining.sum())
     }
     override fun onCleared() { listener.remove(); requestListener.remove(); super.onCleared() }
 }

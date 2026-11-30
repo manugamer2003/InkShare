@@ -14,10 +14,10 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withTimeout
 
-class RulesAnswersModel : ViewModel() {
+class RulesAnswersModel(app: android.app.Application) : androidx.lifecycle.AndroidViewModel(app) {
     private val collection = FirebaseFirestore.getInstance().collection("rulesAnswers")
     val entries = MutableLiveData<List<RulesAnswer>>(emptyList())
-    val status = MutableLiveData("Busca una carta o una regla en las respuestas de la comunidad.")
+    val status = MutableLiveData(str(R.string.rules_answers_vm_busca_una_carta_o_una))
     val busy = MutableLiveData(false)
     val more = MutableLiveData(false)
     var text = ""
@@ -38,7 +38,7 @@ class RulesAnswersModel : ViewModel() {
 
     fun askAi(question: String, selectedFormat: String) {
         if (!canAsk(question, selectedFormat)) {
-            status.value = "Selecciona un formato concreto y busca primero esta pregunta en el historial."
+            status.value = str(R.string.rules_answers_vm_selecciona_un_formato_concreto_y)
             return
         }
         val pair = question.trim() to selectedFormat
@@ -49,18 +49,18 @@ class RulesAnswersModel : ViewModel() {
         val uid = Session.uid()
         busy.value = true
         viewModelScope.launch {
-            status.value = "Consultando las reglas oficiales con IA… Puedes volver a los puntos mientras esperas."
+            status.value = str(R.string.rules_answers_vm_consultando_las_reglas_oficiales_con)
             try {
                 val id = RulesAiClient.ask(pair.first, pair.second, requestId)
                 val doc = collection.document(id).get(Source.SERVER).await()
-                check(Session.uid() == uid) { "La sesión ha cambiado." }
-                check(doc.exists()) { "La respuesta todavía no está disponible." }
+                check(Session.uid() == uid) { str(R.string.rules_answers_vm_la_sesion_ha_cambiado) }
+                check(doc.exists()) { str(R.string.rules_answers_vm_la_respuesta_todavia_no_esta) }
                 val answer = decode(doc)
                 selected = answer
                 entries.value = listOf(answer) + entries.value.orEmpty().filter { it.id != id }
-                status.value = "Respuesta de IA pendiente de revisión. Comprueba sus fuentes."
+                status.value = str(R.string.rules_answers_vm_respuesta_de_ia_pendiente_de)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = e.localizedMessage ?: "No se pudo consultar la IA." }
+            catch (e: Exception) { status.value = e.localizedMessage ?: str(R.string.rules_answers_vm_no_se_pudo_consultar_la) }
             finally { busy.value = false }
         }
     }
@@ -71,9 +71,9 @@ class RulesAnswersModel : ViewModel() {
         viewModelScope.launch {
             try {
                 RulesKnowledge.publish(context, uri)
-                status.value = "Base de reglas oficiales actualizada. Las próximas consultas usarán esta versión."
+                status.value = str(R.string.rules_answers_vm_base_de_reglas_oficiales_actualizada)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = "No se pudo importar: ${e.localizedMessage}" }
+            catch (e: Exception) { status.value = str(R.string.rules_answers_vm_no_se_pudo_importar, e.localizedMessage) }
             finally { busy.value = false }
         }
     }
@@ -97,7 +97,7 @@ class RulesAnswersModel : ViewModel() {
         if (next) cursor?.let { query = query.startAfter(it) }
         job = viewModelScope.launch {
             busy.value = true
-            status.value = "Buscando respuestas guardadas…"
+            status.value = str(R.string.rules_answers_vm_buscando_respuestas_guardadas)
             try {
                 val snapshot = try {
                     withTimeout(12_000) { query.get(Source.SERVER).await() }
@@ -107,7 +107,7 @@ class RulesAnswersModel : ViewModel() {
                     if (e.code != com.google.firebase.firestore.FirebaseFirestoreException.Code.UNAVAILABLE) throw e
                     query.get(Source.CACHE).await()
                 }
-                check(Session.uid() == uid) { "La sesión ha cambiado." }
+                check(Session.uid() == uid) { str(R.string.rules_answers_vm_la_sesion_ha_cambiado) }
                 val rows = snapshot.documents.map(::decode).filter { it.format == "GENERAL" || chosenFormat == "ALL" || it.format == chosenFormat }
                 val merged = (if (next) entries.value.orEmpty() else emptyList()) + rows
                 entries.value = merged.distinctBy { it.id }.sortedByDescending { item ->
@@ -119,11 +119,11 @@ class RulesAnswersModel : ViewModel() {
                 if (!snapshot.metadata.isFromCache && !reviewing) searched = searchedText to chosenFormat
                 val count = entries.value.orEmpty().size
                 status.value = if (snapshot.metadata.isFromCache)
-                    "Copia del móvil: $count respuestas. Pueden haber cambiado; vuelve a buscar con conexión."
-                else if (count == 0) "Sin coincidencias en esta página. Prueba otras palabras o carga más resultados."
-                else "$count respuestas. Comprueba que la pregunta y el formato coinciden con tu jugada."
+                    str(R.string.rules_answers_vm_copia_del_movil_respuestas_pueden, count)
+                else if (count == 0) str(R.string.rules_answers_vm_sin_coincidencias_en_esta_pagina)
+                else str(R.string.rules_answers_vm_respuestas_comprueba_que_la_pregunta, count)
             } catch (e: CancellationException) { throw e }
-            catch (e: Exception) { status.value = "No se pudo buscar: ${e.localizedMessage}"; more.value = false }
+            catch (e: Exception) { status.value = str(R.string.rules_answers_vm_no_se_pudo_buscar, e.localizedMessage); more.value = false }
             finally { busy.value = false }
         }
     }
@@ -141,14 +141,14 @@ class RulesAnswersModel : ViewModel() {
                 val url = source["url"] as? String ?: return@mapNotNull null
                 if (RulesAnswer.validSource(url)) title to url else null
             }.orEmpty())
-        suspend fun publish(item: RulesAnswer) {
-            check(CatalogUpdates.isAdmin()) { "Solo el administrador puede publicar." }
+        suspend fun publish(context: android.content.Context, item: RulesAnswer) {
+            check(CatalogUpdates.isAdmin()) { context.str(R.string.rules_answers_vm_solo_el_administrador_puede_publicar) }
             item.validate()
             val db = FirebaseFirestore.getInstance()
             val ref = db.collection("rulesAnswers").document(item.id)
             db.runTransaction { tx ->
                 val old = tx.get(ref)
-                check((old.getLong("revision") ?: 0) == item.revision) { "Esta respuesta ha cambiado. Ábrela de nuevo." }
+                check((old.getLong("revision") ?: 0) == item.revision) { context.str(R.string.rules_answers_vm_esta_respuesta_ha_cambiado_abrela) }
                 tx.set(ref, mapOf("question" to item.question, "answer" to item.answer,
                     "keywords" to item.keywords, "tokens" to RulesAnswer.tokens(item.question + " " + item.keywords),
                     "format" to item.format, "sourceTitle" to item.sourceTitle, "sourceUrl" to item.sourceUrl,

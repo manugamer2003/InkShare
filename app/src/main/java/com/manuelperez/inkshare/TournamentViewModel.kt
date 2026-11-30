@@ -5,10 +5,10 @@ import kotlinx.coroutines.*
 import java.net.URL
 import javax.net.ssl.HttpsURLConnection
 
-class TournamentViewModel : ViewModel() {
+class TournamentViewModel(app: android.app.Application) : androidx.lifecycle.AndroidViewModel(app) {
     var trackedQuery: Triple<String, String, Pair<Int?, Int?>>? = null
     val results = MutableLiveData<List<TournamentPlayer>>(emptyList())
-    val status = MutableLiveData("Pega el enlace de Ravensburger Play y escribe el usuario del jugador.")
+    val status = MutableLiveData(str(R.string.tournament_vm_pega_el_enlace_de_ravensburger))
     val odds = MutableLiveData("")
     val busy = MutableLiveData(false)
     var officialUrl: String? = null
@@ -16,10 +16,10 @@ class TournamentViewModel : ViewModel() {
     fun search(url: String, username: String, roundOverride: Int? = null, cutOverride: Int? = null) {
         if (busy.value == true) return
         results.value = emptyList(); odds.value = ""; officialUrl = null
-        val id = try { TournamentData.eventId(url).also { require(username.trim().length in 1..100) { "Escribe un usuario de 1 a 100 caracteres." } } }
+        val id = try { TournamentData.eventId(url).also { require(username.trim().length in 1..100) { str(R.string.tournament_vm_escribe_un_usuario_de_1) } } }
             catch (e: IllegalArgumentException) { status.value = e.message; return }
         officialUrl = "https://tcg.ravensburgerplay.com/events/$id"
-        busy.value = true; status.value = "Consultando participantes del torneo $id…"
+        busy.value = true; status.value = str(R.string.tournament_vm_consultando_participantes_del_torneo, id)
         viewModelScope.launch {
             try {
                 val context = currentCoroutineContext()
@@ -50,26 +50,26 @@ class TournamentViewModel : ViewModel() {
                 val format = loaded.first
                 val rounds = roundOverride ?: format.rounds
                 val cut = cutOverride ?: format.cut ?: if (all.size <= 16) 4 else 8
-                val assumptions = "Top $cut" + (if (cutOverride != null) " elegido" else if (format.cut == null) " sugerido por participantes; confirma el corte" else " publicado")
+                val assumptions = str(R.string.tournament_vm_top, cut) + (if (cutOverride != null) " elegido" else if (format.cut == null) str(R.string.tournament_vm_sugerido_por_participantes_confirma_el) else " publicado")
                 val target = all.indexOfFirst { it.name.equals(username.trim(), true) }
                 odds.value = when {
-                    !format.activeSwiss -> "Sin estimación: el torneo no está en una fase suiza activa."
-                    rounds == null -> "$assumptions · No hay rondas publicadas. Introduce las rondas suizas totales para calcular."
-                    target < 0 -> "Para calcular, escribe el nombre exacto de uno de los jugadores encontrados."
-                    all.count { it.name.equals(username.trim(), true) } != 1 -> "Hay usuarios con el mismo nombre; no se puede identificar al jugador con seguridad."
+                    !format.activeSwiss -> str(R.string.tournament_vm_sin_estimacion_el_torneo_no)
+                    rounds == null -> str(R.string.tournament_vm_no_hay_rondas_publicadas_introduce, assumptions)
+                    target < 0 -> str(R.string.tournament_vm_para_calcular_escribe_el_nombre)
+                    all.count { it.name.equals(username.trim(), true) } != 1 -> str(R.string.tournament_vm_hay_usuarios_con_el_mismo)
                     else -> try {
                         val estimate = withContext(Dispatchers.Default) { TournamentOdds.estimate(all, target, rounds, cut) }
-                        "$assumptions · $rounds rondas totales" + (if (roundOverride != null) " (indicadas)" else " (publicadas)") +
+                        str(R.string.tournament_vm_rondas_totales, assumptions, rounds) + (if (roundOverride != null) " (indicadas)" else " (publicadas)") +
                             "\nEstimación: ≈${String.format(java.util.Locale.getDefault(), "%.0f", estimate.percent)} % de entrar al Top $cut." +
-                            "\nQuedan ${estimate.remaining} partidas por registrar para este jugador. Máximo alcanzable: ${estimate.maxPoints} puntos." +
-                            "\nModelo orientativo: rivales de fuerza igual, 10 % de empates, emparejamientos aproximados por puntos y desempates aleatorios. No usa emparejamientos oficiales ni garantiza la clasificación."
-                    } catch (_: IllegalArgumentException) { "No se puede estimar con estas rondas o datos. Comprueba el total de rondas, que el jugador siga activo y que todos los resultados de la ronda estén registrados." }
+                            str(R.string.tournament_vm_quedan_partidas_por_registrar_para, estimate.remaining, estimate.maxPoints) +
+                            str(R.string.tournament_vm_modelo_orientativo_rivales_de_fuerza)
+                    } catch (_: IllegalArgumentException) { str(R.string.tournament_vm_no_se_puede_estimar_con) }
                 }
                 results.value = players
-                status.value = if (players.isEmpty()) "No se encontró ese usuario en los participantes públicos del torneo $id."
-                    else "Torneo $id · ${players.size} coincidencia(s). Datos consultados ahora; pulsa Buscar para actualizar."
+                status.value = if (players.isEmpty()) str(R.string.tournament_vm_no_se_encontro_ese_usuario, id)
+                    else str(R.string.tournament_vm_torneo_coincidencia_s_datos_consultados, id, players.size)
             } catch (e: CancellationException) { throw e }
-            catch (_: Exception) { status.value = "No se pudo consultar el torneo. Comprueba Internet y el enlace, o abre la web oficial. Puede que el torneo sea privado o que el servicio haya cambiado." }
+            catch (_: Exception) { status.value = str(R.string.tournament_vm_no_se_pudo_consultar_el) }
             finally { busy.value = false }
         }
     }

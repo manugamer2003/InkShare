@@ -82,7 +82,7 @@ class RulesAnswerAdmin : AppCompatActivity() {
             busy = true; editEnabled(false)
             lifecycleScope.launch {
                 try {
-                    RulesAnswersModel.publish(item)
+                    RulesAnswersModel.publish(this@RulesAnswerAdmin, item)
                     revision++
                     status.text = getString(R.string.rules_answer_admin_guardada_vuelve_al_historial_y)
                     intent.putExtra("answerId", id)
