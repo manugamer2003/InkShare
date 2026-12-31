@@ -32,11 +32,12 @@ class SqlSnapshot(private val context: Context, private val uid: String) {
             "CREATE TABLE wishlist (uid TEXT, carta_id INTEGER)",
             "CREATE TABLE mazos (mazo_id TEXT PRIMARY KEY, uid TEXT, nombre TEXT, formato TEXT, activo INTEGER)",
             "CREATE TABLE mazo_cartas (mazo_id TEXT, carta_id INTEGER, cantidad INTEGER)",
+            "CREATE TABLE prestadas (carta_id INTEGER, foil INTEGER, cantidad INTEGER)",
             "CREATE INDEX coleccion_carta ON coleccion (carta_id)",
             "CREATE INDEX ventas_uid ON ventas (uid, carta_id)",
             "CREATE INDEX wishlist_uid ON wishlist (uid, carta_id)",
         )
-        val tables = listOf("usuarios", "cartas", "coleccion", "amigos", "ventas", "wishlist", "mazos", "mazo_cartas")
+        val tables = listOf("usuarios", "cartas", "coleccion", "amigos", "ventas", "wishlist", "mazos", "mazo_cartas", "prestadas")
     }
 
     private fun cardId(doc: DocumentSnapshot): Int? =
@@ -69,6 +70,8 @@ class SqlSnapshot(private val context: Context, private val uid: String) {
         progress(Texts.get(R.string.sql_progress_own))
         val ownWishlist = me.collection("wishlist").get().await().documents.also { reads += maxOf(1, it.size) }.mapNotNull { cardId(it) }
         val ownSales = me.collection("sales").get().await().documents.also { reads += maxOf(1, it.size) }
+        val loans = db.collection("loans").whereArrayContains("participants", uid).get().await().documents.also { reads += maxOf(1, it.size) }
+        val lent = LoanCounts.fromDocs(uid, loans)
         val friends = me.collection("friends").get().await().documents.also { reads += maxOf(1, it.size) }
             .mapNotNull { doc -> doc.getString("username")?.let { Friend(doc.id, it) } }
 
@@ -137,6 +140,10 @@ class SqlSnapshot(private val context: Context, private val uid: String) {
                         collection(data.friend.uid, data.collection)
                         data.wishlist.forEach { id -> insert("wishlist", ContentValues().apply { put("uid", data.friend.uid); put("carta_id", id) }) }
                         data.sales.forEach { sale(data.friend.uid, it) }
+                    }
+                    lent.forEach { (key, quantity) ->
+                        val entry = CollectionEntry.fromKey(key, quantity)
+                        insert("prestadas", ContentValues().apply { put("carta_id", entry.cardId); put("foil", if (entry.foil) 1 else 0); put("cantidad", quantity) })
                     }
                     decks.forEach { deck ->
                         insert("mazos", ContentValues().apply { put("mazo_id", deck.id); put("uid", uid); put("nombre", deck.name); put("formato", deck.format.name); put("activo", if (deck.active) 1 else 0) })

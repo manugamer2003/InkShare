@@ -1036,7 +1036,7 @@
     <string name="sql_admin_button">Admin: SQL queries</string>
     <string name="sql_title">SQL queries</string>
     <string name="sql_tables">Tables</string>
-    <string name="sql_tables_help">usuarios(uid, usuario, yo) · yo = 1 is your account\ncartas(id, nombre, set_codigo, set_nombre, numero, identificador, tinta, tipo, rareza, coste, tintable)\ncoleccion(uid, carta_id, normales, foil)\namigos(uid, amigo_uid, amigo)\nventas(uid, carta_id, normales, foil) · NULL = old listing without quantity\nwishlist(uid, carta_id)\nmazos(mazo_id, uid, nombre, formato, activo) · only your decks\nmazo_cartas(mazo_id, carta_id, cantidad)\n\nYour account in a query: (SELECT uid FROM usuarios WHERE yo = 1). The data is a copy: tap Refresh data to bring the latest from Firebase.</string>
+    <string name="sql_tables_help">usuarios(uid, usuario, yo) · yo = 1 is your account\ncartas(id, nombre, set_codigo, set_nombre, numero, identificador, tinta, tipo, rareza, coste, tintable)\ncoleccion(uid, carta_id, normales, foil)\namigos(uid, amigo_uid, amigo)\nventas(uid, carta_id, normales, foil) · NULL = old listing without quantity\nwishlist(uid, carta_id)\nmazos(mazo_id, uid, nombre, formato, activo) · only your decks\nmazo_cartas(mazo_id, carta_id, cantidad)\nprestadas(carta_id, foil, cantidad) · your copies on loan now\n\nYour account in a query: (SELECT uid FROM usuarios WHERE yo = 1). The data is a copy: tap Refresh data to bring the latest from Firebase.</string>
     <string name="sql_include_friends">Include friends</string>
     <string name="sql_refresh">Refresh data</string>
     <string name="sql_refresh_message">A copy of your data and, if ticked, your mutual friends\' data will be downloaded. Firebase is only read, nothing is changed. Each card in a friend\'s collection counts as one read of the free plan (50,000 per day).</string>
@@ -1116,4 +1116,26 @@
         <item quantity="one">%1$d line with errors (nothing is applied until fixed):</item>
         <item quantity="other">%1$d lines with errors (nothing is applied until fixed):</item>
     </plurals>
+    <!-- Acciones de la herramienta SQL -->
+    <string name="sql_actions">Actions</string>
+    <string name="sql_action_sell">Put the result up for sale</string>
+    <string name="sql_action_unsell">Remove the result from sale</string>
+    <string name="sql_action_undo">Undo the last action</string>
+    <string name="sql_action_sell_columns">To put cards up for sale, the query must return the columns carta_id, normales and foil (copies to sell of each card). Try the example «To sell: what exceeds the playset».</string>
+    <string name="sql_action_unsell_columns">To remove from sale, the query must return the column carta_id.</string>
+    <string name="sql_action_nothing">There is nothing to change with this result.</string>
+    <string name="sql_action_sell_message">%1$d cards will be put up for sale: %2$d normal and %3$d foil. If a card was already for sale, its quantities are replaced. Your collection does not change. You can undo it.</string>
+    <string name="sql_action_unsell_message">%1$d cards will be removed from sale. You can undo it.</string>
+    <string name="sql_action_undo_message">The cards of the last action will go back to how they were: with their previous listing or without one.</string>
+    <string name="sql_action_truncated">\n\nNote: the result was cut at %1$d rows; only those are used.</string>
+    <string name="sql_action_skipped">\n\n%1$d rows are ignored: %2$s</string>
+    <string name="sql_action_row_not_owned">row %1$d (more copies than you own)</string>
+    <string name="sql_action_row_invalid">row %1$d (invalid data)</string>
+    <string name="sql_action_failed">The action did not complete: %1$s</string>
+    <string name="sql_action_sold">%1$d cards put up for sale (%2$d normal, %3$d foil). Tap Refresh data to see them in queries.</string>
+    <string name="sql_action_unsold">%1$d cards removed from sale. Tap Refresh data to see it in queries.</string>
+    <string name="sql_action_undone">Last action undone (%1$d cards).</string>
+    <string name="sql_example_sell_surplus">To sell: what exceeds the playset</string>
+    <string name="sql_example_four_or_more">My cards with 4 or more copies</string>
+    <string name="sql_example_friends_four">Cards my friends have 4 or more of</string>
 </resources>

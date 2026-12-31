@@ -19,6 +19,8 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.tasks.await
+import androidx.lifecycle.lifecycleScope
 import java.text.DateFormat
 import java.util.Date
 
@@ -95,6 +97,80 @@ class ConsultasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
     private fun resources() = AppLanguage.localized(getApplication()).resources
+
+    // --- Acciones sobre tus ventas (lo único que esta ventana puede cambiar) ---
+    private val uid = Session.uid()
+    private val undoFile get() = java.io.File(getApplication<Application>().filesDir, "consultas-deshacer-${CollectionDisk.accountKey(uid)}.json")
+    fun hasUndo() = undoFile.exists()
+    private val sales get() = com.google.firebase.firestore.FirebaseFirestore.getInstance().collection("users").document(uid).collection("sales")
+    private var knownCards: Set<Int>? = null
+
+    /** Prepara «Poner a la venta» con la colección real del móvil (no con la copia SQL, que puede estar atrasada). */
+    suspend fun planSales(result: SqlResult): SqlSales.Plan? {
+        val ids = knownCards ?: withContext(Dispatchers.IO) { CardCatalog.parse(CatalogUpdates.read(getApplication(), CatalogPackage.CARDS)).map { it.id }.toSet() }.also { knownCards = it }
+        val store = CollectionSync.account(uid); store.load()
+        return SqlSales.plan(result, store.updates.value.counts, ids)
+    }
+
+    /** Guarda cómo estaban los anuncios de esas cartas para poder deshacer (null = no estaba en venta). */
+    private suspend fun saveUndo(ids: Collection<Int>) {
+        val current = sales.get().await().documents.associateBy { it.id }
+        val json = org.json.JSONArray()
+        ids.distinct().forEach { id ->
+            val doc = current[id.toString()]
+            json.put(org.json.JSONObject().put("cardId", id).put("exists", doc != null)
+                .put("normal", doc?.getLong("normal") ?: org.json.JSONObject.NULL).put("foil", doc?.getLong("foil") ?: org.json.JSONObject.NULL))
+        }
+        withContext(Dispatchers.IO) { undoFile.writeText(json.toString()) }
+    }
+
+    private fun commit(writes: List<(com.google.firebase.firestore.WriteBatch) -> Unit>) {
+        val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
+        writes.chunked(400).forEach { part ->
+            val batch = db.batch(); part.forEach { it(batch) }
+            batch.commit().addOnFailureListener { status.value = str(R.string.sql_action_failed, it.localizedMessage.orEmpty()) }
+        }
+    }
+    private fun saleFields(id: Int, normal: Long?, foil: Long?): Map<String, Any> = buildMap {
+        put("cardId", id); put("updatedAt", com.google.firebase.firestore.FieldValue.serverTimestamp())
+        if (normal != null && foil != null && normal + foil > 0) { put("normal", normal); put("foil", foil) }
+    }
+
+    private fun action(block: suspend () -> String) {
+        if (busy.value == true) return
+        busy.value = true
+        viewModelScope.launch {
+            try { status.value = block() }
+            catch (e: CancellationException) { throw e }
+            catch (e: Exception) { status.value = str(R.string.sql_action_failed, e.localizedMessage.orEmpty()) }
+            finally { busy.value = false }
+        }
+    }
+
+    fun sell(plan: SqlSales.Plan) = action {
+        saveUndo(plan.sales.map { it.cardId })
+        commit(plan.sales.map { sale -> { batch: com.google.firebase.firestore.WriteBatch -> batch.set(sales.document(sale.cardId.toString()), saleFields(sale.cardId, sale.normal.toLong(), sale.foil.toLong())) } })
+        str(R.string.sql_action_sold, plan.sales.size, plan.normal, plan.foil)
+    }
+
+    fun unsell(ids: List<Int>) = action {
+        saveUndo(ids)
+        commit(ids.map { id -> { batch: com.google.firebase.firestore.WriteBatch -> batch.delete(sales.document(id.toString())) } })
+        str(R.string.sql_action_unsold, ids.size)
+    }
+
+    fun undo() = action {
+        val rows = org.json.JSONArray(withContext(Dispatchers.IO) { undoFile.readText() })
+        commit((0 until rows.length()).map { i ->
+            val row = rows.getJSONObject(i)
+            val id = row.getInt("cardId")
+            if (!row.getBoolean("exists")) { batch: com.google.firebase.firestore.WriteBatch -> batch.delete(sales.document(id.toString())) }
+            else { batch: com.google.firebase.firestore.WriteBatch -> batch.set(sales.document(id.toString()),
+                saleFields(id, if (row.isNull("normal")) null else row.getLong("normal"), if (row.isNull("foil")) null else row.getLong("foil"))) }
+        })
+        withContext(Dispatchers.IO) { undoFile.delete() }
+        str(R.string.sql_action_undone, rows.length())
+    }
 }
 
 /** Consultas de ejemplo; usan las tablas de SqlSnapshot. La columna usuarios.yo = 1 marca tu cuenta. */
@@ -105,6 +181,32 @@ object Examples {
 FROM coleccion k JOIN cartas c ON c.id = k.carta_id
 WHERE k.uid = $ME AND k.normales + k.foil > 4
 ORDER BY total DESC, c.nombre""",
+        R.string.sql_example_sell_surplus to """-- Columnas carta_id, normales y foil: copias a vender. Usa Acciones > Poner a la venta.
+-- Conserva 4 copias por carta (primero las foil). Sin cartas prestadas ni de mazos activos.
+WITH c AS (
+  SELECT k.carta_id, k.normales AS tengo_normales, k.foil AS tengo_foil,
+    COALESCE((SELECT SUM(p.cantidad) FROM prestadas p WHERE p.carta_id = k.carta_id), 0) AS prestadas,
+    COALESCE((SELECT SUM(mc.cantidad) FROM mazo_cartas mc JOIN mazos m ON m.mazo_id = mc.mazo_id
+              WHERE m.activo = 1 AND mc.carta_id = k.carta_id), 0) AS en_mazos
+  FROM coleccion k WHERE k.uid = $ME)
+SELECT c.carta_id, ca.nombre, ca.set_codigo,
+  MAX(c.tengo_normales - (4 - MIN(c.tengo_foil, 4)), 0) AS normales,
+  MAX(c.tengo_foil - 4, 0) AS foil
+FROM c JOIN cartas ca ON ca.id = c.carta_id
+WHERE c.prestadas = 0 AND c.en_mazos = 0 AND c.tengo_normales + c.tengo_foil > 4
+ORDER BY ca.set_codigo, ca.numero""",
+        R.string.sql_example_four_or_more to """SELECT k.carta_id, c.nombre, c.set_codigo, k.normales AS tengo_normales, k.foil AS tengo_foil, k.normales + k.foil AS total
+FROM coleccion k JOIN cartas c ON c.id = k.carta_id
+WHERE k.uid = $ME AND k.normales + k.foil >= 4
+ORDER BY total DESC, c.nombre""",
+        R.string.sql_example_friends_four to """SELECT u.usuario AS amigo, c.nombre, c.set_codigo, k.normales + k.foil AS total,
+  CASE WHEN v.carta_id IS NULL THEN 'no' ELSE 'sí' END AS en_venta
+FROM coleccion k
+JOIN usuarios u ON u.uid = k.uid AND u.yo = 0
+JOIN cartas c ON c.id = k.carta_id
+LEFT JOIN ventas v ON v.uid = k.uid AND v.carta_id = k.carta_id
+WHERE k.normales + k.foil >= 4
+ORDER BY amigo, total DESC""",
         R.string.sql_example_my_sales to """SELECT c.nombre, c.set_codigo, v.normales, v.foil
 FROM ventas v JOIN cartas c ON c.id = v.carta_id
 WHERE v.uid = $ME
@@ -175,16 +277,54 @@ class Consultas : AppCompatActivity() {
             (getSystemService(CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("InkShare SQL", text))
             Toast.makeText(this, getString(R.string.sql_copied), Toast.LENGTH_SHORT).show()
         }
+        findViewById<Button>(R.id.sqlActions).setOnClickListener { actions() }
         findViewById<Button>(R.id.sqlBack).setOnClickListener { finish() }
         model.status.observe(this) { findViewById<TextView>(R.id.sqlStatus).text = it }
         model.busy.observe(this) { busy ->
             findViewById<ProgressBar>(R.id.sqlProgress).visibility = if (busy) View.VISIBLE else View.GONE
-            listOf(R.id.sqlRefresh, R.id.sqlRun, R.id.sqlExamples).forEach { findViewById<View>(it).isEnabled = !busy }
+            listOf(R.id.sqlRefresh, R.id.sqlRun, R.id.sqlExamples, R.id.sqlActions).forEach { findViewById<View>(it).isEnabled = !busy }
         }
         model.result.observe(this) { render(it) }
     }
 
     private fun dp(value: Int) = (value * resources.displayMetrics.density).toInt()
+
+    /** Acciones sobre tus ventas a partir del resultado. Siempre con resumen y confirmación. */
+    private fun actions() {
+        val result = model.result.value
+        val labels = listOf(getString(R.string.sql_action_sell), getString(R.string.sql_action_unsell)) +
+            if (model.hasUndo()) listOf(getString(R.string.sql_action_undo)) else emptyList()
+        AlertDialog.Builder(this).setTitle(getString(R.string.sql_actions))
+            .setItems(labels.toTypedArray()) { _, index ->
+                when (index) {
+                    0 -> if (result == null || !SqlSales.hasColumns(result, "carta_id", "normales", "foil")) info(getString(R.string.sql_action_sell_columns))
+                        else lifecycleScope.launch {
+                            val plan = try { model.planSales(result) } catch (e: CancellationException) { throw e } catch (e: Exception) { info(e.localizedMessage.orEmpty()); null }
+                            if (plan != null) confirmSell(plan, result.truncated)
+                        }
+                    1 -> {
+                        val ids = result?.let { SqlSales.ids(it) }
+                        if (ids == null) info(getString(R.string.sql_action_unsell_columns))
+                        else if (ids.isEmpty()) info(getString(R.string.sql_action_nothing))
+                        else confirm(getString(R.string.sql_action_unsell), getString(R.string.sql_action_unsell_message, ids.size)) { model.unsell(ids) }
+                    }
+                    else -> confirm(getString(R.string.sql_action_undo), getString(R.string.sql_action_undo_message)) { model.undo() }
+                }
+            }.setNegativeButton(getString(R.string.common_cancelar), null).show()
+    }
+
+    private fun confirmSell(plan: SqlSales.Plan, truncated: Boolean) {
+        if (plan.sales.isEmpty()) { info(getString(R.string.sql_action_nothing) + skipped(plan)); return }
+        val message = getString(R.string.sql_action_sell_message, plan.sales.size, plan.normal, plan.foil) + skipped(plan) +
+            if (truncated) getString(R.string.sql_action_truncated, ConsultasViewModel.MAX_ROWS) else ""
+        confirm(getString(R.string.sql_action_sell), message) { model.sell(plan) }
+    }
+    private fun skipped(plan: SqlSales.Plan): String = if (plan.skipped.isEmpty()) "" else
+        getString(R.string.sql_action_skipped, plan.skipped.size, plan.skipped.take(10).joinToString { (row, problem) ->
+            getString(if (problem == "NOT_OWNED") R.string.sql_action_row_not_owned else R.string.sql_action_row_invalid, row) })
+    private fun info(text: String) = AlertDialog.Builder(this).setTitle(getString(R.string.sql_actions)).setMessage(text).setPositiveButton(getString(R.string.common_cerrar), null).show()
+    private fun confirm(title: String, message: String, action: () -> Unit) = AlertDialog.Builder(this).setTitle(title).setMessage(message)
+        .setPositiveButton(getString(R.string.common_aceptar)) { _, _ -> action() }.setNegativeButton(getString(R.string.common_cancelar), null).show()
 
     /** Tabla con desplazamiento horizontal y vertical; NULL se muestra como «∅». */
     private fun render(result: SqlResult?) {

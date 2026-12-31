@@ -48,29 +48,13 @@ class ProgressViewModel(app: Application) : AndroidViewModel(app) {
         "vaciado-${CollectionDisk.accountKey(uid)}-${set.replace(Regex("[^A-Za-z0-9_-]"), "_")}.json")
     fun hasUndo(set: String) = undoFile(set).exists()
 
-    /** Copias prestadas a amigos (préstamos activos en los que prestas tú), por clave de colección. */
-    private fun lentFrom(docs: List<com.google.firebase.firestore.DocumentSnapshot>): Map<String, Int> {
-        val result = mutableMapOf<String, Int>()
-        docs.filter { it.getString("lenderUid") == uid && it.getString("status") != "closed" }.forEach { doc ->
-            val items = doc.get("items") as? List<*> ?: return@forEach
-            val remaining = doc.get("remaining") as? List<*>
-            items.forEachIndexed { index, raw ->
-                val item = raw as? Map<*, *> ?: return@forEachIndexed
-                val id = (item["cardId"] as? Number)?.toInt() ?: return@forEachIndexed
-                val count = (remaining?.getOrNull(index) as? Number)?.toInt() ?: (item["quantity"] as? Number)?.toInt() ?: 0
-                if (count > 0) result.merge(CollectionStore.key(id, item["foil"] == true), count, Int::plus)
-            }
-        }
-        return result
-    }
-
     /** Calcula qué se quitará. Necesita leer préstamos y ventas (con conexión o la copia guardada de Firebase). */
     suspend fun prepareReset(set: SetProgress): SetResetPlan {
         val db = com.google.firebase.firestore.FirebaseFirestore.getInstance()
         val loans = db.collection("loans").whereArrayContains("participants", uid).get().await().documents
         val sales = db.collection("users").document(uid).collection("sales").get().await().documents
         preparedSales = sales.mapNotNull { doc -> doc.getLong("cardId")?.toInt()?.let { it to (doc.getLong("normal") to doc.getLong("foil")) } }.toMap()
-        return SetReset.plan(cards.filter { it.set == set.set }, counts, lentFrom(loans), preparedSales.keys)
+        return SetReset.plan(cards.filter { it.set == set.set }, counts, LoanCounts.fromDocs(uid, loans), preparedSales.keys)
     }
 
     private fun writeUndo(set: String, deltas: Map<String, Int>, sales: List<Int>) {

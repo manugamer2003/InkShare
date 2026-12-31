@@ -1108,7 +1108,7 @@
     <string name="sql_admin_button">Administrador: consultas SQL</string>
     <string name="sql_title">Consultas SQL</string>
     <string name="sql_tables">Tablas</string>
-    <string name="sql_tables_help">usuarios(uid, usuario, yo) · yo = 1 es tu cuenta\ncartas(id, nombre, set_codigo, set_nombre, numero, identificador, tinta, tipo, rareza, coste, tintable)\ncoleccion(uid, carta_id, normales, foil)\namigos(uid, amigo_uid, amigo)\nventas(uid, carta_id, normales, foil) · NULL = anuncio antiguo sin cantidad\nwishlist(uid, carta_id)\nmazos(mazo_id, uid, nombre, formato, activo) · solo tus mazos\nmazo_cartas(mazo_id, carta_id, cantidad)\n\nTu cuenta en una consulta: (SELECT uid FROM usuarios WHERE yo = 1). Los datos son una copia: pulsa Actualizar datos para traer lo último de Firebase.</string>
+    <string name="sql_tables_help">usuarios(uid, usuario, yo) · yo = 1 es tu cuenta\ncartas(id, nombre, set_codigo, set_nombre, numero, identificador, tinta, tipo, rareza, coste, tintable)\ncoleccion(uid, carta_id, normales, foil)\namigos(uid, amigo_uid, amigo)\nventas(uid, carta_id, normales, foil) · NULL = anuncio antiguo sin cantidad\nwishlist(uid, carta_id)\nmazos(mazo_id, uid, nombre, formato, activo) · solo tus mazos\nmazo_cartas(mazo_id, carta_id, cantidad)\nprestadas(carta_id, foil, cantidad) · tus copias prestadas ahora\n\nTu cuenta en una consulta: (SELECT uid FROM usuarios WHERE yo = 1). Los datos son una copia: pulsa Actualizar datos para traer lo último de Firebase.</string>
     <string name="sql_include_friends">Incluir amigos</string>
     <string name="sql_refresh">Actualizar datos</string>
     <string name="sql_refresh_message">Se descargará una copia de tus datos y, si está marcado, los de tus amigos mutuos. Solo se lee de Firebase, no se cambia nada. Cada carta de la colección de un amigo cuenta como una lectura del plan gratuito (50.000 al día).</string>
@@ -1188,4 +1188,26 @@
         <item quantity="one">%1$d línea con errores (no se aplica nada hasta corregirla):</item>
         <item quantity="other">%1$d líneas con errores (no se aplica nada hasta corregirlas):</item>
     </plurals>
+    <!-- Acciones de la herramienta SQL -->
+    <string name="sql_actions">Acciones</string>
+    <string name="sql_action_sell">Poner a la venta el resultado</string>
+    <string name="sql_action_unsell">Quitar de la venta el resultado</string>
+    <string name="sql_action_undo">Deshacer la última acción</string>
+    <string name="sql_action_sell_columns">Para poner a la venta, la consulta tiene que devolver las columnas carta_id, normales y foil (copias a vender de cada carta). Prueba el ejemplo «Para vender: lo que sobra del playset».</string>
+    <string name="sql_action_unsell_columns">Para quitar de la venta, la consulta tiene que devolver la columna carta_id.</string>
+    <string name="sql_action_nothing">No hay nada que cambiar con este resultado.</string>
+    <string name="sql_action_sell_message">Se pondrán a la venta %1$d cartas: %2$d normales y %3$d foil. Si una carta ya estaba en venta, se sustituyen sus cantidades. Tu colección no cambia. Podrás deshacerlo.</string>
+    <string name="sql_action_unsell_message">Se quitarán de la venta %1$d cartas. Podrás deshacerlo.</string>
+    <string name="sql_action_undo_message">Las cartas de la última acción volverán a estar como antes: con su anuncio anterior o sin anuncio.</string>
+    <string name="sql_action_truncated">\n\nOjo: el resultado se cortó en %1$d filas; solo se usan esas.</string>
+    <string name="sql_action_skipped">\n\nSe ignoran %1$d filas: %2$s</string>
+    <string name="sql_action_row_not_owned">fila %1$d (más copias de las que tienes)</string>
+    <string name="sql_action_row_invalid">fila %1$d (datos no válidos)</string>
+    <string name="sql_action_failed">No se completó la acción: %1$s</string>
+    <string name="sql_action_sold">Puestas a la venta %1$d cartas (%2$d normales, %3$d foil). Pulsa Actualizar datos para verlas en las consultas.</string>
+    <string name="sql_action_unsold">Quitadas de la venta %1$d cartas. Pulsa Actualizar datos para verlo en las consultas.</string>
+    <string name="sql_action_undone">Deshecha la última acción (%1$d cartas).</string>
+    <string name="sql_example_sell_surplus">Para vender: lo que sobra del playset</string>
+    <string name="sql_example_four_or_more">Mis cartas con 4 o más copias</string>
+    <string name="sql_example_friends_four">Cartas de las que mis amigos tienen 4 o más</string>
 </resources>
