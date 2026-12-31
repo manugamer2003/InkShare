@@ -1143,4 +1143,19 @@
         <item quantity="one">%1$d fila</item>
         <item quantity="other">%1$d filas</item>
     </plurals>
+    <!-- Vaciar un set -->
+    <string name="progress_reset_button">Vaciar este set</string>
+    <string name="progress_reset_title">Vaciar %1$s</string>
+    <string name="progress_reset_checking">Comprobando préstamos y ventas…</string>
+    <string name="progress_reset_needs_connection">No se pudieron comprobar los préstamos y ventas. Conéctate y vuelve a intentarlo. %1$s</string>
+    <string name="progress_reset_nothing">No hay nada que vaciar en este set.</string>
+    <string name="progress_reset_summary">Se quitarán %1$d copias (%2$d cartas/acabados) de %3$s de tu colección.\n\nSe conservan %4$d copias que tienes prestadas.\nSe borrarán %5$d anuncios de venta de este set.\n\nDespués podrás volver a escanearlo con el escáner por lotes, y deshacer el vaciado desde aquí si te equivocas.\n\nEscribe «%6$s» para confirmar:</string>
+    <string name="progress_reset_confirm">Vaciar</string>
+    <string name="progress_reset_type_name">Escribe exactamente «%1$s»</string>
+    <string name="progress_reset_done">%1$s vaciado: %2$d copias quitadas. Se sincronizará con Firebase automáticamente.</string>
+    <string name="progress_reset_failed">No se completó el vaciado: %1$s</string>
+    <string name="progress_reset_sales_failed">No se pudieron actualizar los anuncios de venta: %1$s</string>
+    <string name="progress_undo_button">Deshacer vaciado</string>
+    <string name="progress_undo_message">Se volverán a sumar a tu colección las copias de %1$s que quitó el último vaciado y se restaurarán sus anuncios de venta. Si ya has vuelto a escanear cartas, se sumarán encima.</string>
+    <string name="progress_undo_done">Vaciado de %1$s deshecho: %2$d copias devueltas.</string>
 </resources>

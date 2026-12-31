@@ -1071,4 +1071,19 @@
         <item quantity="one">%1$d row</item>
         <item quantity="other">%1$d rows</item>
     </plurals>
+    <!-- Vaciar un set -->
+    <string name="progress_reset_button">Empty this set</string>
+    <string name="progress_reset_title">Empty %1$s</string>
+    <string name="progress_reset_checking">Checking loans and sales…</string>
+    <string name="progress_reset_needs_connection">Could not check loans and sales. Connect and try again. %1$s</string>
+    <string name="progress_reset_nothing">There is nothing to empty in this set.</string>
+    <string name="progress_reset_summary">%1$d copies (%2$d cards/finishes) of %3$s will be removed from your collection.\n\n%4$d copies you have lent are kept.\n%5$d sale listings of this set will be deleted.\n\nYou can then scan it again with batch scanning, and undo the emptying from here if you make a mistake.\n\nType «%6$s» to confirm:</string>
+    <string name="progress_reset_confirm">Empty</string>
+    <string name="progress_reset_type_name">Type exactly «%1$s»</string>
+    <string name="progress_reset_done">%1$s emptied: %2$d copies removed. It will sync with Firebase automatically.</string>
+    <string name="progress_reset_failed">The emptying did not complete: %1$s</string>
+    <string name="progress_reset_sales_failed">Could not update the sale listings: %1$s</string>
+    <string name="progress_undo_button">Undo emptying</string>
+    <string name="progress_undo_message">The %1$s copies removed by the last emptying will be added back to your collection and its sale listings restored. If you have already scanned cards again, they will be added on top.</string>
+    <string name="progress_undo_done">%1$s emptying undone: %2$d copies restored.</string>
 </resources>
