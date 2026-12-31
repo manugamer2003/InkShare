@@ -1162,7 +1162,7 @@
     <string name="list_import_button">Lista</string>
     <string name="list_import_desc">Meter cantidades con una lista</string>
     <string name="list_import_title">Meter cartas con una lista</string>
-    <string name="list_import_help">Una carta por línea, del set elegido:\n12 → 1 copia de la 12\n12 3 → 3 copias normales\n12 x2 foil → 2 foil (también f o *)\n12/RPH 1 → especiales y otras series\n3 Fru Fru - VIP Guest → por nombre en inglés</string>
+    <string name="list_import_help">Una carta por línea, del set elegido:\n12 3 → 3 copias normales de la 12\n12 x2 foil → 2 foil (también f o *)\nFru fru - vip guest x2 x2 foil → 2 normales y 2 foil\nNick Wilde - Inquisitive Harbormaster 9/PD1 x1 → con código\n--epic-- → las siguientes, versión épica (también enchanted, iconic, special, normal)\nSe admiten pequeñas erratas: si hay dudas, te avisa al revisar.</string>
     <string name="list_import_mode_add">Sumar a lo que ya tengo</string>
     <string name="list_import_mode_replace">Fijar estas cantidades (solo las cartas de la lista)</string>
     <string name="list_import_hint">1 3\n2 x2 foil\n15</string>
@@ -1210,4 +1210,16 @@
     <string name="sql_example_sell_surplus">Para vender: lo que sobra del playset</string>
     <string name="sql_example_four_or_more">Mis cartas con 4 o más copias</string>
     <string name="sql_example_friends_four">Cartas de las que mis amigos tienen 4 o más</string>
+    <string name="list_import_error_name_suggest">no se encuentra «%1$s» en este set. ¿Querías decir «%2$s»?</string>
+    <string name="list_import_warning_name">«%1$s» se ha leído como «%2$s».</string>
+    <string name="list_import_error_no_version">no hay esa versión de «%1$s» en este set. Versiones: %2$s.</string>
+    <string name="list_import_warning_variants">Se ha usado %1$s; también existe %2$s. Si era otra, usa su número o una sección como --epic--.</string>
+    <string name="list_import_warning_code">«%1$s» no existe; se ha usado %2$s.</string>
+    <string name="list_import_warning_code_name">El código %1$s es %2$s, pero el nombre escrito es «%3$s». Revísalo.</string>
+    <string name="list_import_warning_section">Sección «%1$s» no reconocida: se buscan versiones normales. Usa --epic--, --enchanted--, --iconic--, --special-- o --normal--.</string>
+    <string name="list_import_warning_only_foil">%1$s solo existe en foil: se cuenta como foil.</string>
+    <plurals name="list_import_warnings">
+        <item quantity="one">%1$d aviso para revisar (no impide aplicar):</item>
+        <item quantity="other">%1$d avisos para revisar (no impiden aplicar):</item>
+    </plurals>
 </resources>

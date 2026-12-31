@@ -312,9 +312,12 @@ class Coleccion : AppCompatActivity() {
             if (result.errors.size > 30) "\n…" else ""
         val summary = if (replace) getString(R.string.list_import_summary_replace, deltas.size, set.setName)
             else getString(R.string.list_import_summary_add, result.total, result.quantities.size, set.setName)
+        val warnings = result.warnings.take(40).joinToString("\n") { (line, message) -> getString(R.string.list_import_error_line, line, message) } +
+            if (result.warnings.size > 40) "\n…" else ""
         val message = buildString {
             append(summary)
             if (result.errors.isNotEmpty()) append("\n\n").append(resources.getQuantityString(R.plurals.list_import_errors, result.errors.size, result.errors.size)).append("\n").append(errors)
+            if (result.warnings.isNotEmpty()) append("\n\n").append(resources.getQuantityString(R.plurals.list_import_warnings, result.warnings.size, result.warnings.size)).append("\n").append(warnings)
             if (lines.isNotEmpty()) append("\n\n").append(lines)
         }
         val builder = AlertDialog.Builder(this).setTitle(getString(R.string.list_import_title))

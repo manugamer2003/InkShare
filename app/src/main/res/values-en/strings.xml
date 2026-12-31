@@ -1090,7 +1090,7 @@
     <string name="list_import_button">List</string>
     <string name="list_import_desc">Enter quantities from a list</string>
     <string name="list_import_title">Add cards from a list</string>
-    <string name="list_import_help">One card per line, from the chosen set:\n12 → 1 copy of card 12\n12 3 → 3 normal copies\n12 x2 foil → 2 foil (also f or *)\n12/RPH 1 → specials and other series\n3 Fru Fru - VIP Guest → by English name</string>
+    <string name="list_import_help">One card per line, from the chosen set:\n12 3 → 3 normal copies of card 12\n12 x2 foil → 2 foil (also f or *)\nFru fru - vip guest x2 x2 foil → 2 normal and 2 foil\nNick Wilde - Inquisitive Harbormaster 9/PD1 x1 → with code\n--epic-- → following lines, epic version (also enchanted, iconic, special, normal)\nSmall typos are accepted: if in doubt, it warns you when reviewing.</string>
     <string name="list_import_mode_add">Add to what I have</string>
     <string name="list_import_mode_replace">Set these quantities (only the cards in the list)</string>
     <string name="list_import_hint">1 3\n2 x2 foil\n15</string>
@@ -1138,4 +1138,16 @@
     <string name="sql_example_sell_surplus">To sell: what exceeds the playset</string>
     <string name="sql_example_four_or_more">My cards with 4 or more copies</string>
     <string name="sql_example_friends_four">Cards my friends have 4 or more of</string>
+    <string name="list_import_error_name_suggest">«%1$s» is not in this set. Did you mean «%2$s»?</string>
+    <string name="list_import_warning_name">«%1$s» was read as «%2$s».</string>
+    <string name="list_import_error_no_version">that version of «%1$s» is not in this set. Versions: %2$s.</string>
+    <string name="list_import_warning_variants">%1$s was used; %2$s also exists. If it was another, use its number or a section such as --epic--.</string>
+    <string name="list_import_warning_code">«%1$s» does not exist; %2$s was used.</string>
+    <string name="list_import_warning_code_name">Code %1$s is %2$s, but the name written is «%3$s». Check it.</string>
+    <string name="list_import_warning_section">Section «%1$s» not recognized: normal versions are used. Use --epic--, --enchanted--, --iconic--, --special-- or --normal--.</string>
+    <string name="list_import_warning_only_foil">%1$s only exists in foil: counted as foil.</string>
+    <plurals name="list_import_warnings">
+        <item quantity="one">%1$d warning to check (does not block applying):</item>
+        <item quantity="other">%1$d warnings to check (do not block applying):</item>
+    </plurals>
 </resources>
