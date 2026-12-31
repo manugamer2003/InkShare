@@ -62,6 +62,24 @@ class ConsultasViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Última consulta ejecutada con éxito; las acciones la repiten completa, sin el límite de filas de la pantalla. */
+    private var lastRun: String? = null
+
+    /** Todas las filas de la última consulta (la pantalla solo enseña las primeras [MAX_ROWS]). */
+    suspend fun fullResult(): SqlResult? {
+        val sql = lastRun ?: return null
+        return withContext(Dispatchers.IO) {
+            SQLiteDatabase.openDatabase(snapshot.file.path, null, SQLiteDatabase.OPEN_READONLY).use { db ->
+                db.rawQuery(sql, null).use { cursor ->
+                    val columns = cursor.columnNames.toList()
+                    val rows = mutableListOf<List<String?>>()
+                    while (cursor.moveToNext()) rows += columns.indices.map { cursor.getString(it) }
+                    SqlResult(columns, rows, false)
+                }
+            }
+        }
+    }
+
     fun run(input: String) {
         if (busy.value == true) return
         lastQuery = input
@@ -90,6 +108,7 @@ class ConsultasViewModel(app: Application) : AndroidViewModel(app) {
                     }
                 }
                 result.value = value
+                lastRun = (checked as SqlGuard.Result.Ok).sql
                 status.value = if (value.truncated) str(R.string.sql_rows_truncated, MAX_ROWS) else resources().getQuantityString(R.plurals.sql_rows, value.rows.size, value.rows.size)
             } catch (e: CancellationException) { throw e }
             catch (e: Exception) { result.value = null; status.value = str(R.string.sql_error_query, e.localizedMessage.orEmpty()) }
@@ -309,24 +328,25 @@ class Consultas : AppCompatActivity() {
                 when (index) {
                     0 -> if (result == null || !SqlSales.hasColumns(result, "carta_id", "normales", "foil")) info(getString(R.string.sql_action_sell_columns))
                         else lifecycleScope.launch {
-                            val plan = try { model.planSales(result) } catch (e: CancellationException) { throw e } catch (e: Exception) { info(e.localizedMessage.orEmpty()); null }
-                            if (plan != null) confirmSell(plan, result.truncated)
+                            // Se usan todas las filas de la consulta, no solo las 500 que se ven.
+                            val plan = try { model.fullResult()?.let { model.planSales(it) } } catch (e: CancellationException) { throw e } catch (e: Exception) { info(e.localizedMessage.orEmpty()); null }
+                            if (plan != null) confirmSell(plan)
                         }
-                    1 -> {
-                        val ids = result?.let { SqlSales.ids(it) }
-                        if (ids == null) info(getString(R.string.sql_action_unsell_columns))
-                        else if (ids.isEmpty()) info(getString(R.string.sql_action_nothing))
-                        else confirm(getString(R.string.sql_action_unsell), getString(R.string.sql_action_unsell_message, ids.size)) { model.unsell(ids) }
-                    }
+                    1 -> if (result == null || SqlSales.ids(result) == null) info(getString(R.string.sql_action_unsell_columns))
+                        else lifecycleScope.launch {
+                            val ids = try { model.fullResult()?.let { SqlSales.ids(it) } } catch (e: CancellationException) { throw e } catch (e: Exception) { info(e.localizedMessage.orEmpty()); null }
+                            if (ids == null) return@launch
+                            if (ids.isEmpty()) info(getString(R.string.sql_action_nothing))
+                            else confirm(getString(R.string.sql_action_unsell), getString(R.string.sql_action_unsell_message, ids.size, Session.username.orEmpty())) { model.unsell(ids) }
+                        }
                     else -> confirm(getString(R.string.sql_action_undo), getString(R.string.sql_action_undo_message)) { model.undo() }
                 }
             }.setNegativeButton(getString(R.string.common_cancelar), null).show()
     }
 
-    private fun confirmSell(plan: SqlSales.Plan, truncated: Boolean) {
+    private fun confirmSell(plan: SqlSales.Plan) {
         if (plan.sales.isEmpty()) { info(getString(R.string.sql_action_nothing) + skipped(plan)); return }
-        val message = getString(R.string.sql_action_sell_message, plan.sales.size, plan.normal, plan.foil) + skipped(plan) +
-            if (truncated) getString(R.string.sql_action_truncated, ConsultasViewModel.MAX_ROWS) else ""
+        val message = getString(R.string.sql_action_sell_message, plan.sales.size, plan.normal, plan.foil, Session.username.orEmpty()) + skipped(plan)
         confirm(getString(R.string.sql_action_sell), message) { model.sell(plan) }
     }
     private fun skipped(plan: SqlSales.Plan): String = if (plan.skipped.isEmpty()) "" else

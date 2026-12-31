@@ -1196,10 +1196,9 @@
     <string name="sql_action_sell_columns">Para poner a la venta, la consulta tiene que devolver las columnas carta_id, normales y foil (copias a vender de cada carta). Prueba el ejemplo «Para vender: lo que sobra del playset».</string>
     <string name="sql_action_unsell_columns">Para quitar de la venta, la consulta tiene que devolver la columna carta_id.</string>
     <string name="sql_action_nothing">No hay nada que cambiar con este resultado.</string>
-    <string name="sql_action_sell_message">Se pondrán a la venta %1$d cartas: %2$d normales y %3$d foil. Si una carta ya estaba en venta, se sustituyen sus cantidades. Tu colección no cambia. Podrás deshacerlo.</string>
-    <string name="sql_action_unsell_message">Se quitarán de la venta %1$d cartas. Podrás deshacerlo.</string>
+    <string name="sql_action_sell_message">Se pondrán a la venta en TU cuenta (@%4$s) %1$d cartas: %2$d normales y %3$d foil.\n\nAunque la consulta sea de otro usuario, solo se cambian tus ventas y nunca más copias de las que tú tienes. Si una carta ya estaba en venta, se sustituyen sus cantidades. Tu colección no cambia. Podrás deshacerlo.</string>
+    <string name="sql_action_unsell_message">Se quitarán de la venta en TU cuenta (@%2$s) %1$d cartas. Podrás deshacerlo.</string>
     <string name="sql_action_undo_message">Las cartas de la última acción volverán a estar como antes: con su anuncio anterior o sin anuncio.</string>
-    <string name="sql_action_truncated">\n\nOjo: el resultado se cortó en %1$d filas; solo se usan esas.</string>
     <string name="sql_action_skipped">\n\nSe ignoran %1$d filas: %2$s</string>
     <string name="sql_action_row_not_owned">fila %1$d (más copias de las que tienes)</string>
     <string name="sql_action_row_invalid">fila %1$d (datos no válidos)</string>

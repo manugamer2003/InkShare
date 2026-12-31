@@ -1124,10 +1124,9 @@
     <string name="sql_action_sell_columns">To put cards up for sale, the query must return the columns carta_id, normales and foil (copies to sell of each card). Try the example «To sell: what exceeds the playset».</string>
     <string name="sql_action_unsell_columns">To remove from sale, the query must return the column carta_id.</string>
     <string name="sql_action_nothing">There is nothing to change with this result.</string>
-    <string name="sql_action_sell_message">%1$d cards will be put up for sale: %2$d normal and %3$d foil. If a card was already for sale, its quantities are replaced. Your collection does not change. You can undo it.</string>
-    <string name="sql_action_unsell_message">%1$d cards will be removed from sale. You can undo it.</string>
+    <string name="sql_action_sell_message">%1$d cards will be put up for sale in YOUR account (@%4$s): %2$d normal and %3$d foil.\n\nEven if the query is about another user, only your sales change and never more copies than you own. If a card was already for sale, its quantities are replaced. Your collection does not change. You can undo it.</string>
+    <string name="sql_action_unsell_message">%1$d cards will be removed from sale in YOUR account (@%2$s). You can undo it.</string>
     <string name="sql_action_undo_message">The cards of the last action will go back to how they were: with their previous listing or without one.</string>
-    <string name="sql_action_truncated">\n\nNote: the result was cut at %1$d rows; only those are used.</string>
     <string name="sql_action_skipped">\n\n%1$d rows are ignored: %2$s</string>
     <string name="sql_action_row_not_owned">row %1$d (more copies than you own)</string>
     <string name="sql_action_row_invalid">row %1$d (invalid data)</string>
