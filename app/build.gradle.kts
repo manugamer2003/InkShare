@@ -27,7 +27,12 @@ android {
         // Solo procesadores de móvil (ARM). Quita las copias x86 del lector de texto (~23 MB);
         // x86 solo lo usan emuladores y algunos Chromebook.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
-        if (pruebaBuild) applicationIdSuffix = ".prueba"
+        if (pruebaBuild) {
+            applicationIdSuffix = ".prueba"
+            // Cada APK de prueba con un número de versión mayor que la anterior (minutos desde una fecha fija),
+            // para que el instalador la trate siempre como una actualización.
+            versionCode = ((System.currentTimeMillis() / 60_000L) - 29_412_000L).toInt().coerceAtLeast(10)
+        }
         manifestPlaceholders["appLabel"] = if (pruebaBuild) "InkShare (prueba)" else "@string/app_name"
     }
 
