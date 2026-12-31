@@ -1032,4 +1032,43 @@
     <string name="torneos_rounds_range">Between 1 and 15 rounds</string>
     <string name="quantity_dialog_copies_desc">%1$s: %2$d copies</string>
     <string name="sales_tile_owned_friend">Has %1$d</string>
+    <!-- Consultas SQL (administrador) -->
+    <string name="sql_admin_button">Admin: SQL queries</string>
+    <string name="sql_title">SQL queries</string>
+    <string name="sql_tables">Tables</string>
+    <string name="sql_tables_help">usuarios(uid, usuario, yo) · yo = 1 is your account\ncartas(id, nombre, set_codigo, set_nombre, numero, identificador, tinta, tipo, rareza, coste, tintable)\ncoleccion(uid, carta_id, normales, foil)\namigos(uid, amigo_uid, amigo)\nventas(uid, carta_id, normales, foil) · NULL = old listing without quantity\nwishlist(uid, carta_id)\nmazos(mazo_id, uid, nombre, formato, activo) · only your decks\nmazo_cartas(mazo_id, carta_id, cantidad)\n\nYour account in a query: (SELECT uid FROM usuarios WHERE yo = 1). The data is a copy: tap Refresh data to bring the latest from Firebase.</string>
+    <string name="sql_include_friends">Include friends</string>
+    <string name="sql_refresh">Refresh data</string>
+    <string name="sql_refresh_message">A copy of your data and, if ticked, your mutual friends\' data will be downloaded. Firebase is only read, nothing is changed. Each card in a friend\'s collection counts as one read of the free plan (50,000 per day).</string>
+    <string name="sql_hint">SELECT … FROM coleccion …</string>
+    <string name="sql_run">Run</string>
+    <string name="sql_examples">Examples</string>
+    <string name="sql_copy">Copy</string>
+    <string name="sql_copied">Result copied (tab-separated, pastes into a spreadsheet).</string>
+    <string name="sql_no_data">No data on the phone yet. Tap «Refresh data».</string>
+    <string name="sql_data_from">Data from %1$s · %2$s</string>
+    <string name="sql_summary">%1$d cards in collections · %2$d for sale · %3$d in wishlists · %4$d friends · %5$d reads</string>
+    <string name="sql_summary_unavailable">" · %1$d friends unavailable"</string>
+    <string name="sql_progress_catalog">Reading the catalog…</string>
+    <string name="sql_progress_own">Downloading your wishlist, sales and friends…</string>
+    <string name="sql_progress_friend">Friend %1$d of %2$d: @%3$s…</string>
+    <string name="sql_progress_writing">Saving the copy on the phone…</string>
+    <string name="sql_error_save">Could not save the copy on the phone.</string>
+    <string name="sql_error_refresh">Could not download the data. The previous copy is kept. %1$s</string>
+    <string name="sql_error_empty">Enter a query.</string>
+    <string name="sql_error_not_select">Only read queries are allowed (SELECT or WITH).</string>
+    <string name="sql_error_multiple">Enter one query at a time.</string>
+    <string name="sql_error_query">Query error: %1$s</string>
+    <string name="sql_rows_truncated">Showing the first %1$d rows. Add LIMIT or filter more.</string>
+    <string name="sql_example_surplus">My surplus (more than 4 copies)</string>
+    <string name="sql_example_my_sales">My cards for sale</string>
+    <string name="sql_example_wishlist_friends">My wishlist cards my friends own</string>
+    <string name="sql_example_friends_want">What my friends want and I own</string>
+    <string name="sql_example_per_user">Collection summary per user</string>
+    <string name="sql_example_sets">My progress per set</string>
+    <string name="sql_example_active_decks">Cards in my active decks</string>
+    <plurals name="sql_rows">
+        <item quantity="one">%1$d row</item>
+        <item quantity="other">%1$d rows</item>
+    </plurals>
 </resources>

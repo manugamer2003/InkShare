@@ -1,0 +1,26 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/main" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="16dp" android:background="@drawable/home_background">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="@string/sql_title" android:textSize="22sp" android:textStyle="bold" android:fontFamily="serif" android:textColor="@color/ink_heading" android:singleLine="true" android:ellipsize="end" />
+        <Button android:id="@+id/sqlTables" android:layout_width="wrap_content" android:layout_height="40dp" android:layout_marginStart="8dp" android:text="@string/sql_tables" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+    </LinearLayout>
+    <!-- Datos: copia local que se actualiza solo al pulsar el botón -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="6dp">
+        <CheckBox android:id="@+id/sqlFriends" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="40dp" android:checked="true" android:textSize="14sp" android:textColor="@color/white" android:text="@string/sql_include_friends" />
+        <Button android:id="@+id/sqlRefresh" android:layout_width="wrap_content" android:layout_height="40dp" android:text="@string/sql_refresh" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+    </LinearLayout>
+    <EditText android:id="@+id/sqlQuery" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:minLines="4" android:maxLines="8" android:gravity="top|start" android:background="@drawable/bg_campo_usuario" android:textColor="@color/white" android:textColorHint="@color/ink_muted" android:textSize="14sp" android:fontFamily="monospace" android:hint="@string/sql_hint" android:inputType="textMultiLine|textNoSuggestions" android:scrollHorizontally="false" android:importantForAutofill="no" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp">
+        <Button android:id="@+id/sqlRun" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:text="@string/sql_run" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+        <Button android:id="@+id/sqlExamples" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:layout_marginStart="6dp" android:text="@string/sql_examples" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+        <Button android:id="@+id/sqlCopy" android:layout_width="0dp" android:layout_weight="1" android:layout_height="40dp" android:layout_marginStart="6dp" android:text="@string/sql_copy" android:enabled="false" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+    </LinearLayout>
+    <ProgressBar android:id="@+id/sqlProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="4dp" android:indeterminate="true" android:visibility="gone" />
+    <TextView android:id="@+id/sqlStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:textColor="@color/ink_muted" android:textSize="12sp" android:accessibilityLiveRegion="polite" />
+    <!-- Resultados: desplazamiento en las dos direcciones -->
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:layout_marginTop="6dp" android:background="@drawable/ink_panel" android:fillViewport="true">
+        <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content">
+            <TableLayout android:id="@+id/sqlTable" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="4dp" />
+        </HorizontalScrollView>
+    </ScrollView>
+    <Button android:id="@+id/sqlBack" android:layout_width="match_parent" android:layout_height="40dp" android:layout_marginTop="6dp" android:text="@string/common_volver" style="@style/InkShare.Button.Compact" android:background="@drawable/ink_button" android:backgroundTint="@null" app:backgroundTint="@null" android:textColor="@color/white" />
+</LinearLayout>

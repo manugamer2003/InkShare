@@ -95,6 +95,10 @@ class Cuenta : AppCompatActivity() {
             }
         }
         findViewById<Button>(R.id.checkAppUpdate).setOnClickListener { startActivity(Intent(this, AppUpdateActivity::class.java)) }
+        findViewById<Button>(R.id.adminSql).apply {
+            visibility = if (CatalogUpdates.isAdmin()) View.VISIBLE else View.GONE
+            setOnClickListener { startActivity(Intent(this@Cuenta, Consultas::class.java)) }
+        }
         findViewById<Button>(R.id.adminRules).apply {
             visibility = if (CatalogUpdates.isAdmin()) View.VISIBLE else View.GONE
             setOnClickListener { RulesAnswersSheet().show(supportFragmentManager, "rulesAnswers") }

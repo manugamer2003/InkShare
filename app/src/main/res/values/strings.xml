@@ -1104,4 +1104,43 @@
     <string name="torneos_rounds_range">Entre 1 y 15 rondas</string>
     <string name="quantity_dialog_copies_desc">%1$s: %2$d copias</string>
     <string name="sales_tile_owned_friend">Tiene %1$d</string>
+    <!-- Consultas SQL (administrador) -->
+    <string name="sql_admin_button">Administrador: consultas SQL</string>
+    <string name="sql_title">Consultas SQL</string>
+    <string name="sql_tables">Tablas</string>
+    <string name="sql_tables_help">usuarios(uid, usuario, yo) · yo = 1 es tu cuenta\ncartas(id, nombre, set_codigo, set_nombre, numero, identificador, tinta, tipo, rareza, coste, tintable)\ncoleccion(uid, carta_id, normales, foil)\namigos(uid, amigo_uid, amigo)\nventas(uid, carta_id, normales, foil) · NULL = anuncio antiguo sin cantidad\nwishlist(uid, carta_id)\nmazos(mazo_id, uid, nombre, formato, activo) · solo tus mazos\nmazo_cartas(mazo_id, carta_id, cantidad)\n\nTu cuenta en una consulta: (SELECT uid FROM usuarios WHERE yo = 1). Los datos son una copia: pulsa Actualizar datos para traer lo último de Firebase.</string>
+    <string name="sql_include_friends">Incluir amigos</string>
+    <string name="sql_refresh">Actualizar datos</string>
+    <string name="sql_refresh_message">Se descargará una copia de tus datos y, si está marcado, los de tus amigos mutuos. Solo se lee de Firebase, no se cambia nada. Cada carta de la colección de un amigo cuenta como una lectura del plan gratuito (50.000 al día).</string>
+    <string name="sql_hint">SELECT … FROM coleccion …</string>
+    <string name="sql_run">Ejecutar</string>
+    <string name="sql_examples">Ejemplos</string>
+    <string name="sql_copy">Copiar</string>
+    <string name="sql_copied">Resultado copiado (separado por tabuladores, se pega en una hoja de cálculo).</string>
+    <string name="sql_no_data">Todavía no hay datos en el móvil. Pulsa «Actualizar datos».</string>
+    <string name="sql_data_from">Datos del %1$s · %2$s</string>
+    <string name="sql_summary">%1$d cartas en colecciones · %2$d en venta · %3$d en wishlists · %4$d amigos · %5$d lecturas</string>
+    <string name="sql_summary_unavailable">" · %1$d amigos no disponibles"</string>
+    <string name="sql_progress_catalog">Leyendo el catálogo…</string>
+    <string name="sql_progress_own">Descargando tu wishlist, ventas y amigos…</string>
+    <string name="sql_progress_friend">Amigo %1$d de %2$d: @%3$s…</string>
+    <string name="sql_progress_writing">Guardando la copia en el móvil…</string>
+    <string name="sql_error_save">No se pudo guardar la copia en el móvil.</string>
+    <string name="sql_error_refresh">No se pudieron descargar los datos. Se conserva la copia anterior. %1$s</string>
+    <string name="sql_error_empty">Escribe una consulta.</string>
+    <string name="sql_error_not_select">Solo se permiten consultas de lectura (SELECT o WITH).</string>
+    <string name="sql_error_multiple">Escribe una sola consulta cada vez.</string>
+    <string name="sql_error_query">Error en la consulta: %1$s</string>
+    <string name="sql_rows_truncated">Se muestran las primeras %1$d filas. Añade LIMIT o filtra más.</string>
+    <string name="sql_example_surplus">Mis sobrantes (más de 4 copias)</string>
+    <string name="sql_example_my_sales">Mis cartas en venta</string>
+    <string name="sql_example_wishlist_friends">Mi wishlist que tienen mis amigos</string>
+    <string name="sql_example_friends_want">Lo que buscan mis amigos y yo tengo</string>
+    <string name="sql_example_per_user">Resumen de colección por usuario</string>
+    <string name="sql_example_sets">Mi progreso por set</string>
+    <string name="sql_example_active_decks">Cartas de mis mazos activos</string>
+    <plurals name="sql_rows">
+        <item quantity="one">%1$d fila</item>
+        <item quantity="other">%1$d filas</item>
+    </plurals>
 </resources>
