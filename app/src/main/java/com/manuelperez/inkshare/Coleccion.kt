@@ -13,6 +13,8 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.widget.doAfterTextChanged
 import coil.load
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.launch
 
 class Coleccion : AppCompatActivity() {
     private val model: CollectionViewModel by viewModels()
@@ -41,6 +43,7 @@ class Coleccion : AppCompatActivity() {
             findViewById<TextView>(R.id.collectionTitle).text = getString(R.string.coleccion_coleccion_de, model.ownerName)
             findViewById<View>(R.id.scanCamera).visibility = View.GONE
             findViewById<View>(R.id.scanGallery).visibility = View.GONE
+            findViewById<View>(R.id.scanList).visibility = View.GONE
             findViewById<CheckBox>(R.id.onlyOwned).apply { isChecked = true; visibility = View.GONE }
             findViewById<TextView>(R.id.empty).text = getString(R.string.coleccion_no_hay_cartas_para_mostrar)
         }
@@ -73,6 +76,7 @@ class Coleccion : AppCompatActivity() {
         findViewById<EditText>(R.id.search).doAfterTextChanged { refresh() }
         findViewById<CheckBox>(R.id.onlyOwned).setOnCheckedChangeListener { _, _ -> refresh() }
         findViewById<Button>(R.id.scanGallery).setOnClickListener { gallery.launch("image/*") }
+        findViewById<Button>(R.id.scanList).setOnClickListener { listImportDialog() }
         findViewById<Button>(R.id.scanCamera).setOnClickListener {
             startActivity(android.content.Intent(this, LiveScanner::class.java))
         }
@@ -91,6 +95,7 @@ class Coleccion : AppCompatActivity() {
             val enabled = !busy && !model.cards.value.isNullOrEmpty()
             findViewById<Button>(R.id.scanCamera).isEnabled = enabled
             findViewById<Button>(R.id.scanGallery).isEnabled = enabled
+            findViewById<Button>(R.id.scanList).isEnabled = enabled
         }
         model.candidates.observe(this) { matches ->
             if (matches != null && candidateDialog == null) {
@@ -252,6 +257,91 @@ class Coleccion : AppCompatActivity() {
             "\n" + entries.joinToString("\n") { "${it.name}: ${it.quantity} copias" } + getString(R.string.coleccion_sin_distinguir_normal_y_foil) else ""
         return summary + activeDecks.status.value.orEmpty().takeIf { it.isNotBlank() }?.let { "\n$it" }.orEmpty()
     }
+    /** Paso 1: elegir set y modo y escribir la lista (una carta por línea). */
+    private fun listImportDialog(initial: String = "", initialSet: String? = null, initialReplace: Boolean = false) {
+        val cards = model.cards.value.orEmpty()
+        if (cards.isEmpty() || model.busy.value == true) return
+        val sets = cards.distinctBy { it.set }.sortedWith(compareByDescending<LorcanaCard> { it.set.toIntOrNull() ?: -1 }.thenBy { it.set })
+        val dp = resources.displayMetrics.density
+        val box = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding((20 * dp).toInt(), (8 * dp).toInt(), (20 * dp).toInt(), 0) }
+        val setPicker = Spinner(this).apply {
+            adapter = ArrayAdapter(this@Coleccion, android.R.layout.simple_spinner_dropdown_item, sets.map { getString(R.string.coleccion_texto, it.set, it.setName) })
+            setSelection(sets.indexOfFirst { it.set == initialSet }.takeIf { it >= 0 } ?: 0)
+        }
+        val mode = RadioGroup(this).apply {
+            orientation = RadioGroup.VERTICAL
+            addView(RadioButton(this@Coleccion).apply { id = View.generateViewId(); text = getString(R.string.list_import_mode_add); isChecked = !initialReplace })
+            addView(RadioButton(this@Coleccion).apply { id = View.generateViewId(); text = getString(R.string.list_import_mode_replace); isChecked = initialReplace })
+        }
+        val field = EditText(this).apply {
+            setText(initial); hint = getString(R.string.list_import_hint)
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE or android.text.InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
+            minLines = 6; maxLines = 12; gravity = android.view.Gravity.TOP or android.view.Gravity.START
+            typeface = android.graphics.Typeface.MONOSPACE
+            filters = arrayOf(android.text.InputFilter.LengthFilter(50000))
+        }
+        box.addView(TextView(this).apply { text = getString(R.string.list_import_help); textSize = 13f })
+        box.addView(setPicker); box.addView(mode); box.addView(field)
+        val dialog = AlertDialog.Builder(this).setTitle(getString(R.string.list_import_title))
+            .setView(ScrollView(this).apply { addView(box) })
+            .setPositiveButton(getString(R.string.list_import_review), null).setNegativeButton(getString(R.string.common_cancelar), null).create()
+        dialog.setOnShowListener { dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+            val set = sets[setPicker.selectedItemPosition]
+            val replace = (mode.getChildAt(1) as RadioButton).isChecked
+            val result = CollectionListImport.parse(field.text.toString(), cards.filter { it.set == set.set })
+            if (result.errors.isEmpty() && result.quantities.isEmpty()) { field.error = getString(R.string.list_import_empty); return@setOnClickListener }
+            dialog.dismiss()
+            reviewListImport(field.text.toString(), set, replace, result)
+        } }
+        dialog.show()
+    }
+
+    /** Paso 2: revisar lo entendido (y los errores) antes de cambiar nada. */
+    private fun reviewListImport(text: String, set: LorcanaCard, replace: Boolean, result: CollectionListImport.Result) {
+        val byId = model.cards.value.orEmpty().associateBy { it.id }
+        val current = model.counts.value.orEmpty()
+        val deltas = CollectionListImport.deltas(result.quantities, current, replace)
+        val lines = result.quantities.entries.joinToString("\n") { (key, quantity) ->
+            val entry = CollectionEntry.fromKey(key, quantity)
+            val card = byId[entry.cardId]
+            getString(R.string.list_import_line, quantity, card?.identifier?.substringBefore(" ").orEmpty(), card?.name.orEmpty(),
+                getString(if (entry.foil) R.string.common_foil else R.string.common_normal)) +
+                if (replace) getString(R.string.list_import_line_now, current[key] ?: 0) else ""
+        }
+        val errors = result.errors.take(30).joinToString("\n") { (line, message) -> getString(R.string.list_import_error_line, line, message) } +
+            if (result.errors.size > 30) "\n…" else ""
+        val summary = if (replace) getString(R.string.list_import_summary_replace, deltas.size, set.setName)
+            else getString(R.string.list_import_summary_add, result.total, result.quantities.size, set.setName)
+        val message = buildString {
+            append(summary)
+            if (result.errors.isNotEmpty()) append("\n\n").append(resources.getQuantityString(R.plurals.list_import_errors, result.errors.size, result.errors.size)).append("\n").append(errors)
+            if (lines.isNotEmpty()) append("\n\n").append(lines)
+        }
+        val builder = AlertDialog.Builder(this).setTitle(getString(R.string.list_import_title))
+            .setMessage(message)
+            .setNegativeButton(getString(R.string.list_import_edit)) { _, _ -> listImportDialog(text, set.set, replace) }
+        if (result.errors.isEmpty() && deltas.isNotEmpty()) builder.setPositiveButton(getString(R.string.list_import_apply)) { _, _ -> applyListImport(deltas, set) }
+        builder.show()
+    }
+
+    /** Paso 3: los cambios van por la sincronización normal (también sin conexión), en lotes de 100. */
+    private fun applyListImport(deltas: Map<String, Int>, set: LorcanaCard) {
+        lifecycleScope.launch {
+            try {
+                val store = CollectionSync.account(Session.uid())
+                SetReset.chunks(deltas).forEachIndexed { index, chunk ->
+                    store.enqueue("lista_${java.util.UUID.randomUUID().toString().replace("-", "")}_$index", chunk)
+                }
+                Toast.makeText(this@Coleccion, getString(R.string.list_import_done, deltas.values.filter { it > 0 }.sum(), set.setName), Toast.LENGTH_LONG).show()
+            } catch (e: kotlinx.coroutines.CancellationException) { throw e }
+            catch (e: Exception) {
+                AlertDialog.Builder(this@Coleccion).setTitle(getString(R.string.list_import_title))
+                    .setMessage(getString(R.string.list_import_failed, e.localizedMessage.orEmpty()))
+                    .setPositiveButton(getString(R.string.common_cerrar), null).show()
+            }
+        }
+    }
+
     private inner class CardsAdapter : BaseAdapter() {
         var rows: List<LorcanaCard> = emptyList()
         override fun getCount() = rows.size

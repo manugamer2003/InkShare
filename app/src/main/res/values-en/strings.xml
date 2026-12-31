@@ -1086,4 +1086,34 @@
     <string name="progress_undo_button">Undo emptying</string>
     <string name="progress_undo_message">The %1$s copies removed by the last emptying will be added back to your collection and its sale listings restored. If you have already scanned cards again, they will be added on top.</string>
     <string name="progress_undo_done">%1$s emptying undone: %2$d copies restored.</string>
+    <!-- Meter cartas con una lista -->
+    <string name="list_import_button">List</string>
+    <string name="list_import_desc">Enter quantities from a list</string>
+    <string name="list_import_title">Add cards from a list</string>
+    <string name="list_import_help">One card per line, from the chosen set:\n12 → 1 copy of card 12\n12 3 → 3 normal copies\n12 x2 foil → 2 foil (also f or *)\n12/RPH 1 → specials and other series\n3 Fru Fru - VIP Guest → by English name</string>
+    <string name="list_import_mode_add">Add to what I have</string>
+    <string name="list_import_mode_replace">Set these quantities (only the cards in the list)</string>
+    <string name="list_import_hint">1 3\n2 x2 foil\n15</string>
+    <string name="list_import_review">Review</string>
+    <string name="list_import_empty">Enter at least one card.</string>
+    <string name="list_import_line">%1$d × %2$s %3$s (%4$s)</string>
+    <string name="list_import_line_now">"  · now %1$d"</string>
+    <string name="list_import_error_line">Line %1$d: %2$s</string>
+    <string name="list_import_summary_add">%1$d copies (%2$d cards/finishes) of %3$s will be added to your collection.</string>
+    <string name="list_import_summary_replace">The quantities of %1$d cards/finishes of %2$s will be set. Cards not in the list do not change.</string>
+    <string name="list_import_edit">Edit</string>
+    <string name="list_import_apply">Apply</string>
+    <string name="list_import_done">List saved on the phone: %1$d copies of %2$s. It will sync automatically.</string>
+    <string name="list_import_failed">Could not save the list: %1$s</string>
+    <string name="list_import_error_format">«%1$s» is not understood. Use number and quantity, for example «12 3».</string>
+    <string name="list_import_error_number">there is no card %1$s in this set.</string>
+    <string name="list_import_error_name">«%1$s» is not in this set. Use the full English name or the number.</string>
+    <string name="list_import_error_ambiguous">«%1$s» has several versions (%2$s). Use the number.</string>
+    <string name="list_import_error_quantity">invalid quantity in «%1$s» (1 to 9999).</string>
+    <string name="list_import_error_no_foil">%1$s does not exist in foil.</string>
+    <string name="list_import_error_no_normal">%1$s only exists in foil: add foil to the line.</string>
+    <plurals name="list_import_errors">
+        <item quantity="one">%1$d line with errors (nothing is applied until fixed):</item>
+        <item quantity="other">%1$d lines with errors (nothing is applied until fixed):</item>
+    </plurals>
 </resources>
