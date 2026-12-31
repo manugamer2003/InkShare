@@ -4,6 +4,12 @@ plugins {
 
 if (file("google-services.json").exists()) { apply(plugin = "com.google.gms.google-services") }
 
+// Versión de prueba que convive con la normal en el mismo teléfono: poner la línea «prueba=true»
+// en local.properties (ese archivo no se sube a GitHub). Necesita registrar en Firebase la app
+// com.manuelperez.inkshare.prueba con la huella del PC donde se compila.
+val pruebaBuild = rootProject.file("local.properties").takeIf { it.exists() }
+    ?.readLines()?.any { it.trim().replace(" ", "") == "prueba=true" } == true
+
 android {
     namespace = "com.manuelperez.inkshare"
     compileSdk {
@@ -21,6 +27,8 @@ android {
         // Solo procesadores de móvil (ARM). Quita las copias x86 del lector de texto (~23 MB);
         // x86 solo lo usan emuladores y algunos Chromebook.
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        if (pruebaBuild) applicationIdSuffix = ".prueba"
+        manifestPlaceholders["appLabel"] = if (pruebaBuild) "InkShare (prueba)" else "@string/app_name"
     }
 
     buildTypes {
