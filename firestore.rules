@@ -352,9 +352,14 @@ service cloud.firestore {
           && request.resource.data.updatedAt == request.time;
       }
       match /sales/{cardId} {
+        // El dueño, o el administrador en la cuenta de un amigo mutuo suyo (herramienta SQL).
+        // Solo ventas: el administrador no puede tocar colecciones ni nada más de otros usuarios.
+        function salesWriter() {
+          return (owner(uid) && hasProfile()) || (catalogAdmin() && mutualFriend(uid));
+        }
         allow read: if (owner(uid) && hasProfile()) || mutualFriend(uid);
-        allow delete: if owner(uid) && hasProfile();
-        allow create, update: if owner(uid) && hasProfile()
+        allow delete: if salesWriter();
+        allow create, update: if salesWriter()
           && request.resource.data.keys().hasOnly(['cardId', 'normal', 'foil', 'updatedAt'])
           && request.resource.data.cardId is int && request.resource.data.cardId > 0
           && request.resource.data.cardId <= 2147483647

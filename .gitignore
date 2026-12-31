@@ -22,3 +22,4 @@ local.properties
 
 # Archivos temporales del compilador de Kotlin
 /.kotlin/
+/firebase-tests/package-lock.json

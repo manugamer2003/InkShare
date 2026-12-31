@@ -615,6 +615,32 @@ test('sales is private, owner writable, and only mutual friends can view', async
   await assertFails(getDocs(collection(b,'users/alice/sales')));
   await assertSucceeds(deleteDoc(ref));
 });
+test('the administrator can write sales only of mutual friends, and nothing else of theirs', async () => {
+  const ADMIN='YK1LvzUJprfmEVsk900U4DjEg2u1';
+  const {a,b,c}=await requestSetup();
+  const admin=google(ADMIN);
+  await register(admin,ADMIN,'admin_1');
+  const sale={cardId:1574,normal:1,foil:0,updatedAt:serverTimestamp()};
+  // Sin amistad mutua: no puede.
+  await assertFails(setDoc(doc(admin,'users/alice/sales/1574'),sale));
+  await seedLegacy(doc(admin,`users/${ADMIN}/friends/alice`),{uid:'alice',username:'alice',createdAt:serverTimestamp()});
+  await assertFails(setDoc(doc(admin,'users/alice/sales/1574'),sale));
+  await seedLegacy(doc(a,`users/alice/friends/${ADMIN}`),{uid:ADMIN,username:'admin_1',createdAt:serverTimestamp()});
+  // Con amistad mutua: crea, cambia y borra ventas con las validaciones normales.
+  await assertSucceeds(setDoc(doc(admin,'users/alice/sales/1574'),sale));
+  await assertSucceeds(setDoc(doc(admin,'users/alice/sales/1574'),{...sale,normal:2,foil:1}));
+  await assertFails(setDoc(doc(admin,'users/alice/sales/1575'),{...sale,cardId:1575,normal:0,foil:0}));
+  await assertFails(setDoc(doc(admin,'users/alice/sales/1576'),{...sale,cardId:1575}));
+  await assertSucceeds(deleteDoc(doc(admin,'users/alice/sales/1574')));
+  // Nada más de la cuenta del amigo: ni colección ni wishlist.
+  await assertFails(setDoc(doc(admin,'users/alice/collection/1574_normal'),{cardId:1574,foil:false,quantity:1,updatedAt:serverTimestamp()}));
+  await assertFails(setDoc(doc(admin,'users/alice/wishlist/1574'),{cardId:1574,updatedAt:serverTimestamp()}));
+  // Otro usuario normal, aunque sea amigo mutuo, no puede.
+  await seedLegacy(doc(b,'users/bob/friends/alice'),{uid:'alice',username:'alice',createdAt:serverTimestamp()});
+  await seedLegacy(doc(a,'users/alice/friends/bob'),{uid:'bob',username:'bob',createdAt:serverTimestamp()});
+  await assertFails(setDoc(doc(b,'users/alice/sales/1574'),sale));
+  await assertFails(setDoc(doc(c,'users/alice/sales/1574'),sale));
+});
 test('sales rejects invalid IDs, spoofed fields and unauthenticated access', async () => {
   const {a}=await requestSetup();
   for (const data of [{cardId:0,updatedAt:serverTimestamp()},{cardId:2,updatedAt:serverTimestamp()},{cardId:1,updatedAt:serverTimestamp(),uid:'bob'},{cardId:1}]) {
