@@ -1222,4 +1222,5 @@
         <item quantity="one">%1$d aviso para revisar (no impide aplicar):</item>
         <item quantity="other">%1$d avisos para revisar (no impiden aplicar):</item>
     </plurals>
+    <string name="sql_example_sell_over_four">Para vender: todo lo que pase de 4 copias</string>
 </resources>

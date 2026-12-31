@@ -1150,4 +1150,5 @@
         <item quantity="one">%1$d warning to check (does not block applying):</item>
         <item quantity="other">%1$d warnings to check (do not block applying):</item>
     </plurals>
+    <string name="sql_example_sell_over_four">To sell: everything above 4 copies</string>
 </resources>

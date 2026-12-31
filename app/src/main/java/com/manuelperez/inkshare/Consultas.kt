@@ -195,6 +195,16 @@ SELECT c.carta_id, ca.nombre, ca.set_codigo,
 FROM c JOIN cartas ca ON ca.id = c.carta_id
 WHERE c.prestadas = 0 AND c.en_mazos = 0 AND c.tengo_normales + c.tengo_foil > 4
 ORDER BY ca.set_codigo, ca.numero""",
+        R.string.sql_example_sell_over_four to """-- Vende lo que pase de 4 copias de cada carta (normales y foil juntas), primero las normales.
+-- 4 → nada · 5 → 1 · 6 normales → 2 · 8 normales → 4 · 5 foil → 1 foil.
+-- Columnas carta_id, normales y foil: usa Acciones > Poner a la venta.
+SELECT k.carta_id, c.nombre, c.set_codigo,
+  MAX(k.normales - (4 - MIN(k.foil, 4)), 0) AS normales,
+  MAX(k.foil - 4, 0) AS foil
+FROM coleccion k
+JOIN cartas c ON c.id = k.carta_id
+WHERE k.uid = $ME AND k.normales + k.foil > 4
+ORDER BY c.set_codigo, c.numero""",
         R.string.sql_example_four_or_more to """SELECT k.carta_id, c.nombre, c.set_codigo, k.normales AS tengo_normales, k.foil AS tengo_foil, k.normales + k.foil AS total
 FROM coleccion k JOIN cartas c ON c.id = k.carta_id
 WHERE k.uid = $ME AND k.normales + k.foil >= 4
